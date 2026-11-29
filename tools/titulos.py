@@ -12,6 +12,13 @@ MARCA = " | TIKITEXTO"
 MAX_T, LIM_T, MAX_D = 62, 65, 155
 
 CAMBIOS = {
+    # páginas en primera página de Google sin clics (29-nov-2026): título que responde a la búsqueda
+    "articulos/trofeos-mas-importantes-del-futbol/": ("¿Cuál es el trofeo más importante del fútbol? Ranking", "El trofeo más importante es la Copa del Mundo; entre clubes, la Champions League, y el premio individual, el Balón de Oro. El orden de prestigio y por qué."),
+    "peques/chistes-de-futbol/": ("40 chistes de fútbol para niños, cortos y limpios", "Chistes cortos de fútbol para niños: de pregunta y respuesta y de conversación, sobre porteros, delanteros y árbitros. Para reír en casa o en el recreo."),
+    "peques/adivinanzas-de-futbol/": ("24 adivinanzas de fútbol para niños, con respuesta", "Adivinanzas de fútbol para niños con la respuesta escondida: el balón, el portero, la red, el árbitro… ¿Cuántas aciertas sin mirar? Para jugar en familia."),
+    "curiosidades/mas-partidos-con-la-seleccion/": ("¿Qué jugador tiene más partidos con su selección?", "Cristiano Ronaldo, con 234 partidos con Portugal, lidera el ranking de internacionalidades; le siguen Messi y Modrić (208). La lista completa, con fuentes."),
+    "articulos/como-es-un-estadio-de-futbol-por-dentro-partes-y-funcionamiento/": ("Partes de un estadio de fútbol y cómo funciona por dentro", "Las partes de un estadio de fútbol: terreno de juego, vestuarios, banquillos, gradas, palcos, iluminación, accesos y seguridad. Cómo funciona un día de partido."),
+    "articulos/quien-es-quien-en-un-partido-arbitros-y-senales/": ("Árbitro, asistentes, cuarto árbitro y VAR: quién es quién", "Qué hace cada miembro del equipo arbitral: el árbitro, los asistentes de banda, el cuarto árbitro y el VAR, y qué significan sus señales durante el partido."),
     "articulos/origenes-del-futbol-moderno-de-1863-a-hoy/": ("¿Cuándo y dónde se inventó el fútbol? Orígenes (1863)", "El fútbol moderno nació en Inglaterra el 26 de octubre de 1863, con la Football Association. Quién lo inventó, sus primeras reglas, la FIFA y el primer Mundial."),
     # estudios de las grandes ligas (29-nov-2026; revisar cifras tras cada temporada)
     "curiosidades/estadisticas-laliga-campeones-1929-2026/": ("Campeones de LaLiga 1929-2026: palmarés y estadísticas", "Todos los campeones de Liga: Real Madrid 36, Barcelona 29, Atlético 11. Títulos por club y década, rachas, sequías y quién ganó cada temporada."),
@@ -31,9 +38,6 @@ CAMBIOS = {
     "en/curiosidades/ballon-dor-winners/": ("Ballon d'Or winners: who has won the most? Full list", "Who has won the most Ballon d'Or awards? Messi 8, Cristiano Ronaldo 5. Full list of winners, top countries and the latest winner, Harry Kane (2026)."),
     "articulos/paises-con-mas-balones-de-oro/": ("¿Qué países tienen más Balones de Oro? Ranking completo", "Qué países han ganado más Balones de Oro: Argentina y Francia (8), Portugal, Alemania y Países Bajos (7), Inglaterra (6). Ranking con sus jugadores."),
     "articulos/champions-europa-league-conference-league-diferencias/": ("Champions, Europa League y Conference League: diferencias", "Las tres competiciones de clubes de la UEFA explicadas: quién juega cada una, cómo se clasifican los equipos y en qué se diferencian."),
-    "articulos/origenes-del-futbol-moderno-de-1863-a-hoy/": ("Orígenes del fútbol moderno: de 1863 a hoy", "Cómo nació el fútbol actual: la Football Association de 1863, el primer internacional de 1872, la FIFA de 1904 y el primer Mundial de 1930."),
-    "peques/adivinanzas-de-futbol/": ("Adivinanzas de fútbol para niños, con respuesta", "Adivinanzas de fútbol para niños con la respuesta escondida. ¿Cuántas aciertas sin mirar? Para jugar en familia o en clase."),
-    "curiosidades/mas-partidos-con-la-seleccion/": ("Jugadores con más partidos con su selección: ranking", "Los futbolistas con más internacionalidades de la historia: Cristiano Ronaldo, Messi, Modrić, Al-Mutawa, Sergio Ramos… ranking actualizado."),
 }
 
 

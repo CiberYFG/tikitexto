@@ -2683,6 +2683,8 @@ try:
     _lp = open(_os.path.join(_raiz, "curiosidades/ligas/index.html"), encoding="utf-8").read()
     check("ligas: la página de fundación de las ligas enlaza los estudios", all(a.split("/")[1] in _lp for a, b in _lig))
     _ser = open(_os.path.join(_raiz, "curiosidades/estadisticas-serie-a-scudetti-1898-2026/index.html"), encoding="utf-8").read()
+    _tit = open(_os.path.join(_raiz, "tools", "titulos.py"), encoding="utf-8").read(); _ks = _rl.findall(r'^\s+"([^"]+/)": \(', _tit, _rl.M)
+    check("titulos.py: sin rutas repetidas en CAMBIOS (una repetida pisa a la otra)", len(_ks) == len(set(_ks)), str([k for k in _ks if _ks.count(k) > 1][:3]))
     check("ligas: concordancia de artículos en español (la Juventus, la Sampdoria)", "la Sampdoria" in _ser and "de la Juventus" in _ser and "el Juventus" not in _ser and "del Juventus" not in _ser)
 except Exception as _ex:
     check("ligas: prueba estática", False, str(_ex)[:200])

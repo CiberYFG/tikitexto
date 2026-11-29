@@ -81,8 +81,8 @@
 },
 "articulos/como-es-un-estadio-de-futbol-por-dentro-partes-y-funcionamiento/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "584fc01c6c2c73e0"
+"mod": "2026-11-29",
+"h": "dfe09ee7d7c4b0f7"
 },
 "articulos/como-funciona-el-var-en-el-futbol/index.html": {
 "pub": "2026-11-09",
@@ -367,7 +367,7 @@
 "articulos/origenes-del-futbol-moderno-de-1863-a-hoy/index.html": {
 "pub": "2026-11-09",
 "mod": "2026-11-29",
-"h": "42100fcd9c496e2e"
+"h": "177bd8b3fbfd9266"
 },
 "articulos/paises-con-mas-balones-de-oro/index.html": {
 "pub": "2026-11-06",
@@ -421,8 +421,8 @@
 },
 "articulos/quien-es-quien-en-un-partido-arbitros-y-senales/index.html": {
 "pub": "2026-11-08",
-"mod": "2026-11-25",
-"h": "22a100f596241fa1"
+"mod": "2026-11-29",
+"h": "b319b0e9b56fd8d0"
 },
 "articulos/reglas-basicas-del-futbol-para-principiantes/index.html": {
 "pub": "2026-11-08",
@@ -456,8 +456,8 @@
 },
 "articulos/trofeos-mas-importantes-del-futbol/index.html": {
 "pub": "2026-11-06",
-"mod": "2026-11-25",
-"h": "c141e6dedadd3d12"
+"mod": "2026-11-29",
+"h": "a781c17bbbd5a92d"
 },
 "articulos/trucos-adivinar-futbolista-6-intentos/index.html": {
 "pub": "2026-11-03",
@@ -726,8 +726,8 @@
 },
 "curiosidades/mas-partidos-con-la-seleccion/index.html": {
 "pub": "2026-11-01",
-"mod": "2026-11-25",
-"h": "ca7886e524d32e95"
+"mod": "2026-11-29",
+"h": "19e9120546f14e89"
 },
 "curiosidades/maximos-goleadores-champions/index.html": {
 "pub": "2026-11-01",
@@ -1406,13 +1406,13 @@
 },
 "peques/adivinanzas-de-futbol/index.html": {
 "pub": "2026-11-05",
-"mod": "2026-11-25",
-"h": "6cbc912aa6f8138f"
+"mod": "2026-11-29",
+"h": "298458bbd5a4b336"
 },
 "peques/chistes-de-futbol/index.html": {
 "pub": "2026-11-05",
-"mod": "2026-11-24",
-"h": "98c9389ad1b21e33"
+"mod": "2026-11-29",
+"h": "b3d7b90bc9692b6f"
 },
 "peques/index.html": {
 "pub": "2026-11-05",
