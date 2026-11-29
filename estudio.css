@@ -90,6 +90,8 @@ tbody tr.est-pin td:first-child { box-shadow: inset 3px 0 0 var(--acento2), inse
 .est-tb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 12px; background: color-mix(in srgb, var(--acento) 6%, var(--caja)); font-size: .82rem; }
 .est-tb input, .est-tb select { font: inherit; font-size: .84rem; color: var(--texto); background: var(--caja); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 10px; min-height: 34px; }
 .est-tb input { flex: 1 1 160px; max-width: 280px; }
+.est-tb label { max-width: 100%; min-width: 0; }
+.est-tb select { min-width: 0; max-width: min(58vw, 280px); text-overflow: ellipsis; }
 .est-tb label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
 .est-tb button { font: inherit; font-size: .8rem; font-weight: 700; color: var(--texto); background: var(--caja); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 11px; min-height: 34px; cursor: pointer; }
 .est-tb button:hover { border-color: var(--acento); } .est-tb button[aria-pressed="true"] { background: var(--acento2); color: #140d00; border-color: var(--acento2); }
