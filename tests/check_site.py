@@ -2678,7 +2678,7 @@ try:
             if "FAQPage" not in _h or "data-filtro" not in _h and "competi" not in _r: _mal.append(f"{_r}: sin FAQ o tabla")
             if f'href="https://tikitexto.com/{_o}"' not in _h: _mal.append(f"{_r}: hreflang no apunta a {_o}")
             if f"<loc>https://tikitexto.com/{_r}</loc>" not in _smx: _mal.append(f"{_r}: no está en el sitemap")
-            if _rl.search(r"\bNone\b|\{[a-z_]+\}|\bnan\b", _t): _mal.append(f"{_r}: texto sin rellenar")
+            if _rl.search(r"\bNone\b(?! of)|\{[a-z_]+\}|\bnan\b", _t): _mal.append(f"{_r}: texto sin rellenar")
     check("ligas: 14 páginas largas, con FAQ, tabla, hreflang es/en y en el sitemap", not _mal, "; ".join(_mal)[:300])
     _ix = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").read(); _ixe = open(_os.path.join(_raiz, "en/curiosidades/index.html"), encoding="utf-8").read()
     check("ligas: el índice de Saber enlaza los 7 estudios (es y en)", all(a in _ix for a, b in _lig) and all(b.replace("en/", "/en/", 1) in _ixe for a, b in _lig))
