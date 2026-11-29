@@ -805,11 +805,11 @@ with sync_playwright() as p:
         hubalto = pv.evaluate("(()=>{const s=document.querySelector('.est-stage'); return [getComputedStyle(s).overflowY, document.documentElement.scrollWidth, innerWidth]})()")
         check("curiosidades (móvil): el panel no tiene scroll interno (se desplaza la página) y no hay scroll horizontal", hubalto[0] == "visible" and hubalto[1] <= hubalto[2] + 1, str(hubalto))
         check("curiosidades: laboratorio con 4 estudios propios enlazados", pv.locator(".est-panel:not([hidden]) a.lab-c").count() == 4)
-        pv.click(".est-tab >> nth=1"); pv.wait_for_timeout(200)
+        pv.locator(".est-tab", has_text="Artículos de análisis").first.click(); pv.wait_for_timeout(200)
         check("curiosidades: la pestaña de artículos muestra sus 7 categorías como enlaces (sin copiar las tarjetas de /articulos/)", pv.locator(".est-panel:not([hidden]) .chips a").count() == 7 and pv.locator(".est-panel:not([hidden]) a.tarjeta").count() == 0, str(pv.locator(".est-panel:not([hidden]) .chips a").count()))
         pv.goto(BASE + "articulos/", wait_until="networkidle", timeout=60000)
         n_art = pv.evaluate("document.querySelectorAll('.est-panel a.tarjeta').length")
-        check("articulos: 81 artículos agrupados en 7 pestañas (la primera, BALÓN DE ORO)", n_art == 81 and pv.locator(".est-tab").count() == 7 and pv.locator(".est-tab.oro").count() == 1, str(n_art))
+        check("articulos: 84 artículos agrupados en 7 pestañas (la primera, BALÓN DE ORO)", n_art == 84 and pv.locator(".est-tab").count() == 7 and pv.locator(".est-tab.oro").count() == 1, str(n_art))
         check("temas/buscador: sin errores de JavaScript", not errs_v, "; ".join(errs_v)[:150])
         cv.close()
     except Exception as e:
@@ -936,14 +936,14 @@ with sync_playwright() as p:
         check("pinball: la partida avanza sin valores inválidos", bool(st) and st["ok"] and st["f"] in ("juego", "saque", "pierde"), str(st))
         res = py.evaluate("""(()=>{const j=TIKI.pinball.juego();
           // bola atrapada en el carril: el muelle debe poder sacarla
-          j.S.fase='juego'; j.S.bolas=[{x:372,y:696,vx:0,vy:0,rot:0,tr:[],vivo:true,dentro:0}]; j.S.cargando=true; j.S.cargaT=0;
-          for(let i=0;i<240;i++) j.actualizar(1/60);
+          j.S.fase='juego'; j.S.pausa=false; j.S.esperando=null; j.S.bolas=[{x:372,y:696,vx:0,vy:0,rot:0,tr:[],vivo:true,dentro:0}]; j.S.cargando=true; j.S.cargaT=0;   // sin bola «en espera» de la jugada anterior
+          for(let i=0;i<200;i++) j.actualizar(1/60);   // 3,33 s de carga: la fuerza oscilante cae en ~0,83 (con 240 caía en 0,19 y el tiro flojo no siempre subía)
           const carga=j.S.carga; j.lanzar(); for(let i=0;i<20;i++) j.actualizar(1/60);
           const sube=j.S.bolas[0]&&j.S.bolas[0].y<600;
           // torneo: ganar las 4 rondas
           j.S.fase='juego'; for(let i=0;i<4;i++) j.rondaGanada();
           return {carga,sube,camp:j.S.campeon}})()""")
-        check("pinball: el muelle saca una bola atrapada y la fuerza oscila", res["sube"] and 0 <= res["carga"] <= 1, str(res))
+        check("pinball: el muelle saca una bola atrapada y la fuerza oscila", res["sube"] and 0.5 <= res["carga"] <= 1, str(res))
         check("pinball: ganar las 4 rondas da el campeonato", res["camp"], str(res))
         py.click("[data-pb=salir]"); py.wait_for_timeout(300)
         check("pinball: salir cierra la pantalla", py.locator(".pb-raiz").count() == 0)
@@ -2652,6 +2652,40 @@ try:
         _bb.close()
 except Exception as _ex:
     check("ranking/compartir: prueba de navegador", False, str(_ex)[:200])
+
+print("3bf) Estudios de las cinco grandes ligas y comparativa (es/en)")
+try:
+    import importlib.util as _iu, re as _rl, html as _hl
+    _spec = _iu.spec_from_file_location("ligas_palmares", _os.path.join(_raiz, "tools", "ligas_palmares.py")); _LP = _iu.module_from_spec(_spec); _spec.loader.exec_module(_LP)
+    check("ligas: los palmarés cuadran con los recuentos oficiales y no hay temporadas sin explicar", _LP.comprobar())
+    check("ligas: campeones 2025-26 (Barcelona, Arsenal, Inter, Bayern, PSG)", [_LP.TEMPORADAS[k][-1][1] for k in ("ESP", "ENG", "ITA", "ALE", "FRA")] == ["Barcelona", "Arsenal", "Inter", "Bayern de Múnich", "París Saint-Germain"])
+    _lig = [("curiosidades/estadisticas-laliga-campeones-1929-2026/", "en/curiosidades/la-liga-champions-statistics-1929-2026/"),
+            ("curiosidades/estadisticas-campeones-liga-inglesa-premier-league-1889-2026/", "en/curiosidades/english-league-champions-premier-league-statistics-1889-2026/"),
+            ("curiosidades/estadisticas-serie-a-scudetti-1898-2026/", "en/curiosidades/serie-a-scudetto-winners-statistics-1898-2026/"),
+            ("curiosidades/estadisticas-bundesliga-campeones-1964-2026/", "en/curiosidades/bundesliga-champions-statistics-1964-2026/"),
+            ("curiosidades/estadisticas-ligue-1-campeones-1933-2026/", "en/curiosidades/ligue-1-champions-statistics-1933-2026/"),
+            ("curiosidades/que-liga-es-mas-competida-comparativa-grandes-ligas/", "en/curiosidades/most-competitive-league-big-five-comparison/")]
+    _smx = open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read()
+    _mal = []
+    for _a, _b in _lig:
+        for _r, _o in ((_a, _b), (_b, _a)):
+            _h = open(_os.path.join(_raiz, _r, "index.html"), encoding="utf-8").read()
+            _m = _rl.search(r"<main[^>]*>(.*?)</main>", _h, _rl.S); _t = _hl.unescape(_rl.sub(r"<[^>]+>", " ", _rl.sub(r"<script.*?</script>|<style.*?</style>", "", _m.group(1), flags=_rl.S)))
+            _pal = len(_t.split())
+            if _pal < (1100 if "competida" in _r or "competitive" in _r else 1500): _mal.append(f"{_r}: {_pal} palabras")
+            if "FAQPage" not in _h or "data-filtro" not in _h and "competi" not in _r: _mal.append(f"{_r}: sin FAQ o tabla")
+            if f'href="https://tikitexto.com/{_o}"' not in _h: _mal.append(f"{_r}: hreflang no apunta a {_o}")
+            if f"<loc>https://tikitexto.com/{_r}</loc>" not in _smx: _mal.append(f"{_r}: no está en el sitemap")
+            if _rl.search(r"\bNone\b|\{[a-z_]+\}|\bnan\b", _t): _mal.append(f"{_r}: texto sin rellenar")
+    check("ligas: 12 páginas largas, con FAQ, tabla, hreflang es/en y en el sitemap", not _mal, "; ".join(_mal)[:300])
+    _ix = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").read(); _ixe = open(_os.path.join(_raiz, "en/curiosidades/index.html"), encoding="utf-8").read()
+    check("ligas: el índice de Saber enlaza los 6 estudios (es y en)", all(a in _ix for a, b in _lig) and all(b.replace("en/", "/en/", 1) in _ixe for a, b in _lig))
+    _lp = open(_os.path.join(_raiz, "curiosidades/ligas/index.html"), encoding="utf-8").read()
+    check("ligas: la página de fundación de las ligas enlaza los estudios", all(a.split("/")[1] in _lp for a, b in _lig))
+    _ser = open(_os.path.join(_raiz, "curiosidades/estadisticas-serie-a-scudetti-1898-2026/index.html"), encoding="utf-8").read()
+    check("ligas: concordancia de artículos en español (la Juventus, la Sampdoria)", "la Sampdoria" in _ser and "de la Juventus" in _ser and "el Juventus" not in _ser and "del Juventus" not in _ser)
+except Exception as _ex:
+    check("ligas: prueba estática", False, str(_ex)[:200])
 
 print(f"\n{len(ok)} correctas, {len(fallos)} con fallo")
 if fallos:
