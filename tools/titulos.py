@@ -12,6 +12,8 @@ MARCA = " | TIKITEXTO"
 MAX_T, LIM_T, MAX_D = 62, 65, 155
 
 CAMBIOS = {
+    "curiosidades/estadisticas-copa-del-rey-campeones-1903-2026/": ("Campeones de la Copa del Rey 1903-2026: palmarés y datos", "Todos los campeones de la Copa: Barcelona 32, Athletic 24, Real Madrid 20, Atlético 10. Rachas, sequías, dobletes con la Liga y cada edición."),
+    "en/curiosidades/copa-del-rey-winners-statistics-1903-2026/": ("Copa del Rey winners 1903–2026: every champion and statistics", "Every Copa del Rey winner: Barcelona 32, Athletic 24, Real Madrid 20, Atlético 10. Streaks, droughts, league-and-cup doubles and every edition."),
     # páginas en primera página de Google sin clics (29-nov-2026): título que responde a la búsqueda
     "articulos/trofeos-mas-importantes-del-futbol/": ("¿Cuál es el trofeo más importante del fútbol? Ranking", "El trofeo más importante es la Copa del Mundo; entre clubes, la Champions League, y el premio individual, el Balón de Oro. El orden de prestigio y por qué."),
     "peques/chistes-de-futbol/": ("40 chistes de fútbol para niños, cortos y limpios", "Chistes cortos de fútbol para niños: de pregunta y respuesta y de conversación, sobre porteros, delanteros y árbitros. Para reír en casa o en el recreo."),

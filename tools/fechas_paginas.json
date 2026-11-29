@@ -582,7 +582,7 @@
 "curiosidades/curiosidades-barcelona/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-11-29",
-"h": "5c8e40840e7d1d6a"
+"h": "abe96233fcac715e"
 },
 "curiosidades/curiosidades-bayern-munich/index.html": {
 "pub": "2026-11-23",
@@ -647,7 +647,7 @@
 "curiosidades/curiosidades-real-madrid/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-11-29",
-"h": "7f5e9a2cc6856c48"
+"h": "3fd01659bebc895c"
 },
 "curiosidades/curiosidades-seleccion-brasil/index.html": {
 "pub": "2026-11-23",
@@ -678,6 +678,11 @@
 "pub": "2026-11-24",
 "mod": "2026-11-25",
 "h": "a2e37a7abd5ed1ca"
+},
+"curiosidades/estadisticas-copa-del-rey-campeones-1903-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "ca576c12b6356940"
 },
 "curiosidades/estadisticas-eurocopa-1960-2024/index.html": {
 "pub": "2026-11-24",
@@ -717,12 +722,12 @@
 "curiosidades/index.html": {
 "pub": "2026-10-31",
 "mod": "2026-11-29",
-"h": "8cee6af6739e057c"
+"h": "6f9443079e7f7151"
 },
 "curiosidades/ligas/index.html": {
 "pub": "2026-10-31",
 "mod": "2026-11-29",
-"h": "cdf927616ea9ae70"
+"h": "82fbf23c3050a0b9"
 },
 "curiosidades/mas-partidos-con-la-seleccion/index.html": {
 "pub": "2026-11-01",
@@ -844,6 +849,11 @@
 "mod": "2026-11-25",
 "h": "19592ef8ca3764cb"
 },
+"en/curiosidades/copa-del-rey-winners-statistics-1903-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "53a7356b30f9c469"
+},
 "en/curiosidades/cristiano-ronaldo-facts/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-11-25",
@@ -887,7 +897,7 @@
 "en/curiosidades/fc-barcelona-facts/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-11-29",
-"h": "fb58c9eaea1c6f2b"
+"h": "0580c27eeff21371"
 },
 "en/curiosidades/football-trivia-by-topic/index.html": {
 "pub": "2026-11-02",
@@ -897,7 +907,7 @@
 "en/curiosidades/index.html": {
 "pub": "2026-10-31",
 "mod": "2026-11-29",
-"h": "95c7aacde3af21a5"
+"h": "ee8e8327544f2a27"
 },
 "en/curiosidades/international-top-scorers/index.html": {
 "pub": "2026-11-01",
@@ -922,7 +932,7 @@
 "en/curiosidades/ligas/index.html": {
 "pub": "2026-10-31",
 "mod": "2026-11-29",
-"h": "8d3b54280a96c677"
+"h": "3de76b5a9e909c94"
 },
 "en/curiosidades/ligue-1-champions-statistics-1933-2026/index.html": {
 "pub": "2026-11-29",
@@ -967,7 +977,7 @@
 "en/curiosidades/real-madrid-facts/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-11-29",
-"h": "898868fc76df0e5d"
+"h": "e581cc8f19d5c329"
 },
 "en/curiosidades/serie-a-scudetto-winners-statistics-1898-2026/index.html": {
 "pub": "2026-11-29",

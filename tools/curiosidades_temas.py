@@ -111,6 +111,10 @@ def bloque_liga(L, t):
     h += f"<p>{e(q)}</p>\n"
     h += '<p class="indice">' + "".join(f'<a href="{url}">{G.temp(y)}</a>' for y in bl) + "</p>\n"
     h += f'<p>📊 <a href="{url}">{e(p["t"][i])}</a></p>\n'
+    if k == "ESP":
+        cdr = [y for y, c in P.CDR if c == club]; ucp = L.url("curiosidades/" + G.COPA[L.lang] + "/")
+        q2 = (f"En la Copa del Rey suma {len(cdr)} títulos, el primero en {cdr[0]} y el último en {cdr[-1]}." if es else f"In the Copa del Rey they have {len(cdr)} titles, the first in {cdr[0]} and the latest in {cdr[-1]}.")
+        h += f'<p>{e(q2)} 🏆 <a href="{ucp}">{e(G.COPA["t"][i].split(":")[0])}</a></p>\n'
     return h
 
 def bloque_calculado(L, t):

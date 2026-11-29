@@ -186,3 +186,41 @@ def comprobar():
 if __name__ == "__main__":
     print("OK" if comprobar() else "error")
     for k, W in TEMPORADAS.items(): print(k, len(W), "títulos,", len({c for y, c in W}), "campeones distintos")
+
+# ── Copa del Rey (Campeonato de España): año de la final de cada edición (la de 2020 se jugó el 3-4-2021) ──
+# 1910 y 1913: dos torneos paralelos, dos campeones reconocidos. 1937-1938: sin Copa (guerra). 1902 (Copa de la Coronación, Vizcaya) no es oficial.
+# Racing de Irún (1913) es antecesor del Real Unión y el Club Ciclista de San Sebastián (1909) de la Real Sociedad: se cuentan aparte, como hace LaLiga.
+# Contrastado con RSSSF (spancuphist) y con el palmarés de LaLiga.com (19-abr-2026) el 29-nov-2026.
+CDR = [(1903, "Athletic Club"), (1904, "Athletic Club"), (1905, "Real Madrid"), (1906, "Real Madrid"), (1907, "Real Madrid"), (1908, "Real Madrid"),
+       (1909, "Club Ciclista de San Sebastián"), (1910, "Athletic Club"), (1910, "Barcelona"), (1911, "Athletic Club"), (1912, "Barcelona"),
+       (1913, "Racing de Irún"), (1913, "Barcelona"), (1914, "Athletic Club"), (1915, "Athletic Club"), (1916, "Athletic Club"), (1917, "Real Madrid"),
+       (1918, "Real Unión"), (1919, "Arenas Club"), (1920, "Barcelona"), (1921, "Athletic Club"), (1922, "Barcelona"), (1923, "Athletic Club"),
+       (1924, "Real Unión"), (1925, "Barcelona"), (1926, "Barcelona"), (1927, "Real Unión"), (1928, "Barcelona"), (1929, "Espanyol"),
+       (1930, "Athletic Club"), (1931, "Athletic Club"), (1932, "Athletic Club"), (1933, "Athletic Club"), (1934, "Real Madrid"), (1935, "Sevilla"),
+       (1936, "Real Madrid"), (1939, "Sevilla"), (1940, "Espanyol"), (1941, "Valencia"), (1942, "Barcelona"), (1943, "Athletic Club"),
+       (1944, "Athletic Club"), (1945, "Athletic Club"), (1946, "Real Madrid"), (1947, "Real Madrid"), (1948, "Sevilla"), (1949, "Valencia"),
+       (1950, "Athletic Club"), (1951, "Barcelona"), (1952, "Barcelona"), (1953, "Barcelona"), (1954, "Valencia"), (1955, "Athletic Club"),
+       (1956, "Athletic Club"), (1957, "Barcelona"), (1958, "Athletic Club"), (1959, "Barcelona"), (1960, "Atlético de Madrid"), (1961, "Atlético de Madrid"),
+       (1962, "Real Madrid"), (1963, "Barcelona"), (1964, "Real Zaragoza"), (1965, "Atlético de Madrid"), (1966, "Real Zaragoza"), (1967, "Valencia"),
+       (1968, "Barcelona"), (1969, "Athletic Club"), (1970, "Real Madrid"), (1971, "Barcelona"), (1972, "Atlético de Madrid"), (1973, "Athletic Club"),
+       (1974, "Real Madrid"), (1975, "Real Madrid"), (1976, "Atlético de Madrid"), (1977, "Real Betis"), (1978, "Barcelona"), (1979, "Valencia"),
+       (1980, "Real Madrid"), (1981, "Barcelona"), (1982, "Real Madrid"), (1983, "Barcelona"), (1984, "Athletic Club"), (1985, "Atlético de Madrid"),
+       (1986, "Real Zaragoza"), (1987, "Real Sociedad"), (1988, "Barcelona"), (1989, "Real Madrid"), (1990, "Barcelona"), (1991, "Atlético de Madrid"),
+       (1992, "Atlético de Madrid"), (1993, "Real Madrid"), (1994, "Real Zaragoza"), (1995, "Deportivo de La Coruña"), (1996, "Atlético de Madrid"), (1997, "Barcelona"),
+       (1998, "Barcelona"), (1999, "Valencia"), (2000, "Espanyol"), (2001, "Real Zaragoza"), (2002, "Deportivo de La Coruña"), (2003, "Mallorca"),
+       (2004, "Real Zaragoza"), (2005, "Real Betis"), (2006, "Espanyol"), (2007, "Sevilla"), (2008, "Valencia"), (2009, "Barcelona"),
+       (2010, "Sevilla"), (2011, "Real Madrid"), (2012, "Barcelona"), (2013, "Atlético de Madrid"), (2014, "Real Madrid"), (2015, "Barcelona"),
+       (2016, "Barcelona"), (2017, "Barcelona"), (2018, "Barcelona"), (2019, "Valencia"), (2020, "Real Sociedad"), (2021, "Barcelona"),
+       (2022, "Real Betis"), (2023, "Real Madrid"), (2024, "Athletic Club"), (2025, "Barcelona"), (2026, "Real Sociedad")]
+CDR_OFICIAL = {"Barcelona": 32, "Athletic Club": 24, "Real Madrid": 20, "Atlético de Madrid": 10, "Valencia": 8, "Real Zaragoza": 6, "Sevilla": 5,
+               "Espanyol": 4, "Real Sociedad": 3, "Real Betis": 3, "Real Unión": 3, "Deportivo de La Coruña": 2, "Mallorca": 1, "Arenas Club": 1,
+               "Club Ciclista de San Sebastián": 1, "Racing de Irún": 1}
+
+def comprobar_cdr():
+    c = {}
+    for y, x in CDR: c[x] = c.get(x, 0) + 1
+    assert c == CDR_OFICIAL, {k: (c.get(k), v) for k, v in CDR_OFICIAL.items() if c.get(k) != v}
+    años = [y for y, x in CDR]
+    for y in range(1903, FIN + 1):
+        assert años.count(y) == (0 if y in (1937, 1938) else 2 if y in (1910, 1913) else 1), y
+    return True

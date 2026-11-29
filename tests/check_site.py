@@ -2664,7 +2664,9 @@ try:
             ("curiosidades/estadisticas-serie-a-scudetti-1898-2026/", "en/curiosidades/serie-a-scudetto-winners-statistics-1898-2026/"),
             ("curiosidades/estadisticas-bundesliga-campeones-1964-2026/", "en/curiosidades/bundesliga-champions-statistics-1964-2026/"),
             ("curiosidades/estadisticas-ligue-1-campeones-1933-2026/", "en/curiosidades/ligue-1-champions-statistics-1933-2026/"),
-            ("curiosidades/que-liga-es-mas-competida-comparativa-grandes-ligas/", "en/curiosidades/most-competitive-league-big-five-comparison/")]
+            ("curiosidades/que-liga-es-mas-competida-comparativa-grandes-ligas/", "en/curiosidades/most-competitive-league-big-five-comparison/"),
+            ("curiosidades/estadisticas-copa-del-rey-campeones-1903-2026/", "en/curiosidades/copa-del-rey-winners-statistics-1903-2026/")]
+    check("ligas: la Copa del Rey cuadra con el palmarés oficial (Barcelona 32, Athletic 24, Real Madrid 20)", _LP.comprobar_cdr())
     _smx = open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read()
     _mal = []
     for _a, _b in _lig:
@@ -2677,9 +2679,9 @@ try:
             if f'href="https://tikitexto.com/{_o}"' not in _h: _mal.append(f"{_r}: hreflang no apunta a {_o}")
             if f"<loc>https://tikitexto.com/{_r}</loc>" not in _smx: _mal.append(f"{_r}: no está en el sitemap")
             if _rl.search(r"\bNone\b|\{[a-z_]+\}|\bnan\b", _t): _mal.append(f"{_r}: texto sin rellenar")
-    check("ligas: 12 páginas largas, con FAQ, tabla, hreflang es/en y en el sitemap", not _mal, "; ".join(_mal)[:300])
+    check("ligas: 14 páginas largas, con FAQ, tabla, hreflang es/en y en el sitemap", not _mal, "; ".join(_mal)[:300])
     _ix = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").read(); _ixe = open(_os.path.join(_raiz, "en/curiosidades/index.html"), encoding="utf-8").read()
-    check("ligas: el índice de Saber enlaza los 6 estudios (es y en)", all(a in _ix for a, b in _lig) and all(b.replace("en/", "/en/", 1) in _ixe for a, b in _lig))
+    check("ligas: el índice de Saber enlaza los 7 estudios (es y en)", all(a in _ix for a, b in _lig) and all(b.replace("en/", "/en/", 1) in _ixe for a, b in _lig))
     _lp = open(_os.path.join(_raiz, "curiosidades/ligas/index.html"), encoding="utf-8").read()
     check("ligas: la página de fundación de las ligas enlaza los estudios", all(a.split("/")[1] in _lp for a, b in _lig))
     _ser = open(_os.path.join(_raiz, "curiosidades/estadisticas-serie-a-scudetti-1898-2026/index.html"), encoding="utf-8").read()

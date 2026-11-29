@@ -7,7 +7,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curiosidades as C
 import curiosidades_datos as D
-from curiosidades import e, cabecera, pie, Idioma, COPA, LIGA
+from curiosidades import e, cabecera, pie, Idioma, LIGA
+from curiosidades import COPA as COPA_IC
 import curiosidades_estadisticas as S
 import ligas_palmares as P
 C.LANGS = ["es", "en"]; LANGS = C.LANGS
@@ -329,6 +330,101 @@ def alemania_completa(L):
                    "Escribe un club o un año para filtrar." if es else "Type a club or a year to filter.")
     return h
 
+COPA = dict(es="estadisticas-copa-del-rey-campeones-1903-2026", en="copa-del-rey-winners-statistics-1903-2026", col="#b45309",
+    t=("Estadísticas de la Copa del Rey 1903-2026: todos los campeones, rachas y décadas", "Copa del Rey statistics 1903–2026: every winner, streaks and decades"),
+    d=("Estudio propio con las 122 ediciones de la Copa del Rey: títulos por club, quién domina cada década, rachas, sequías, campeones de una vez y comparación con la Liga, con tabla filtrable.",
+       "Our own study of all 122 Copa del Rey editions: titles per club, who dominated each decade, streaks, droughts, one-time winners and a comparison with the league, with a filterable table."),
+    ctx=([
+      "La Copa es la competición más antigua del fútbol español: se juega desde 1903, 26 años antes que la Liga, y durante sus primeras décadas su ganador era el campeón de España, de ahí su nombre oficial, Campeonato de España. Ha cambiado de nombre con la jefatura del Estado: Copa del Rey Alfonso XIII hasta 1931, Copa del Presidente de la República entre 1932 y 1936, Copa del Generalísimo entre 1939 y 1976 y, desde 1977, Copa del Rey de nuevo.",
+      "El Athletic Club dominó los inicios: ganó las dos primeras ediciones (1903 y 1904) y cuatro seguidas entre 1930 y 1933. El Barcelona es el club con más Copas y encadenó cuatro entre 2015 y 2018; el Real Madrid, entonces Madrid FC, ganó cuatro seguidas entre 1905 y 1908. En 1910 y 1913 la división entre federaciones hizo que se jugaran dos torneos paralelos, y hoy se reconocen los dos campeones de cada año. La Copa de la Coronación de 1902, que ganó el Vizcaya, se considera la precursora y no cuenta en el palmarés.",
+      "La Copa es mucho más abierta que la Liga: la han ganado clubes que nunca fueron campeones de Liga, como el Zaragoza, el Espanyol, el Mallorca o el Real Unión. Entre las finales recientes más recordadas están la del Athletic en 2024, que volvió a ganarla 40 años después, y la de la Real Sociedad en 2026, que se impuso al Atlético de Madrid en la tanda de penaltis."],
+     ["The Cup is Spanish football's oldest competition: it has been played since 1903, 26 years before the league, and for its first decades the winner was the champion of Spain, hence its official name, Campeonato de España. It has changed name with the head of state: King Alfonso XIII's Cup until 1931, the President of the Republic's Cup between 1932 and 1936, the Generalísimo's Cup between 1939 and 1976 and, since 1977, the King's Cup again.",
+      "Athletic Club dominated the early years: they won the first two editions (1903 and 1904) and four in a row between 1930 and 1933. Barcelona are the club with most Cups and won four in a row between 2015 and 2018; Real Madrid, then Madrid FC, won four in a row between 1905 and 1908. In 1910 and 1913 a split between federations meant two parallel tournaments were played, and both champions of each year are recognised today. The 1902 Coronation Cup, won by Vizcaya, is considered the forerunner and does not count in the roll of honour.",
+      "The Cup is far more open than the league: it has been won by clubs that were never league champions, such as Zaragoza, Espanyol, Mallorca or Real Unión. Among the most memorable recent finals are Athletic's in 2024, who won it again 40 years later, and Real Sociedad's in 2026, who beat Atlético Madrid on penalties."]))
+D.todas_slugs[COPA["es"]] = D.todas_slugs[COPA["en"]] = (COPA["es"], COPA["en"])
+PAGINAS.append(COPA)
+
+def pagina_copa(L):
+    P.comprobar_cdr()
+    es = L.lang == "es"; i = 0 if es else 1; p = COPA; W = list(P.CDR); n = len(W)
+    ruta = "curiosidades/" + p[L.lang] + "/"
+    h = cabecera(L, p["t"][i] + " | TIKITEXTO", p["d"][i], ruta, p["t"][i], COPA_IC)
+    h = D.alinear(L, h, ruta, p[L.lang], (p["es"], p["en"]))
+    h = h.replace(L.ui["checked"], FECHA[i])
+    h = h.replace("</head>", dataset_ld(L, p["t"][i], p["d"][i], ruta, 1903, P.FIN, ["Copas del Rey por club" if es else "Copa del Rey titles per club", "campeón por edición" if es else "winner per edition"]) + "</head>", 1)
+    c = lambda x: cl(L, x); top = cuenta(W); ed = len({y for y, x in W})
+    primera, ultimo = {}, {}
+    for y, x in W: primera.setdefault(x, y); ultimo[x] = y
+    un = [x for x, t in top if t == 1]
+    rs = S.rachas(W, lambda x: x[1]); rmax = rs[0]
+    gaps = sorted(((b - a, x, a, b) for x, t in top for a, b in zip([y for y, z in W if z == x], [y for y, z in W if z == x][1:])), key=lambda g: (-g[0], g[1]))[:6]
+    liga = {x for y, x in P.ESP}; solo_copa = [x for x, t in top if x not in liga and x not in ("Club Ciclista de San Sebastián", "Racing de Irún")]
+    lt = dict(cuenta(P.ESP))
+    por_año = {}
+    for y, x in W: por_año.setdefault(y, set()).add(x)
+    años_ed = sorted(por_año); reval = sum(1 for a, b in zip(años_ed, años_ed[1:]) if por_año[a] & por_año[b])
+    W20 = [x for x in W if x[0] > P.FIN - 20]; t20 = cuenta(W20)
+    dobles = [y for y, x in P.ESP if (y, x) in set(W)]
+    h += f'<div class="caja">{e(p["d"][i])}</div>\n' + S.SCRIPT
+    h += S.h2("Lo más llamativo en 8 datos" if es else "The key findings in 8 numbers")
+    h += S.lista([
+        (f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> tiene {top[0][1]} Copas; {el(c(top[1][0]))} le sigue con {top[1][1]} y {el(c(top[2][0]))} con {top[2][1]}." if es else
+         f"<b>{c(top[0][0])}</b> have {top[0][1]} Cups; {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}."),
+        (f"<b>{len(top)} clubes distintos</b> han ganado la Copa, frente a {len(liga)} campeones de Liga: la Copa está mucho más repartida." if es else
+         f"<b>{len(top)} different clubs</b> have won the Cup, against {len(liga)} league champions: the Cup is far more widely shared."),
+        (f"<b>{len(solo_copa)} clubes</b> ganaron la Copa sin ser nunca campeones de Liga: {', '.join(c(x) for x in solo_copa)}." if es else
+         f"<b>{len(solo_copa)} clubs</b> won the Cup without ever being league champions: {', '.join(c(x) for x in solo_copa)}."),
+        (f"La racha más larga es de <b>{len(rmax)} Copas seguidas</b>: {el(c(rmax[0][1]))}, de {rmax[0][0]} a {rmax[-1][0]}." if es else
+         f"The longest streak is <b>{len(rmax)} Cups in a row</b>: {c(rmax[0][1])}, from {rmax[0][0]} to {rmax[-1][0]}."),
+        (f"El campeón revalidó la Copa al año siguiente {reval} veces en {ed} ediciones." if es else f"The holder retained the Cup the following year {reval} times in {ed} editions."),
+        (f"La espera más larga entre dos Copas del mismo club es la {del_(c(gaps[0][1]))}: <b>{gaps[0][0]} años</b> ({gaps[0][2]} y {gaps[0][3]})." if es else
+         f"The longest wait between two Cups for the same club is {c(gaps[0][1])}'s: <b>{gaps[0][0]} years</b> ({gaps[0][2]} and {gaps[0][3]})."),
+        (f"En las últimas 20 ediciones han ganado <b>{len(t20)} clubes distintos</b> ({el(c(t20[0][0]))}, {t20[0][1]}), más del doble que en la Liga en el mismo periodo." if es else
+         f"In the last 20 editions <b>{len(t20)} different clubs</b> have won ({c(t20[0][0])}, {t20[0][1]}), more than twice as many as in the league over the same period."),
+        (f"<b>{len(dobles)} veces</b> el mismo club ganó Liga y Copa en la misma temporada (el «doblete»)." if es else f"<b>{len(dobles)} times</b> the same club won the league and the Cup in the same season (the 'double')."),
+    ])
+    assert len(t20) >= 2 * len({x for y, x in P.ESP if y > P.FIN - 20})
+    h += S.h2("La historia de la Copa en tres claves" if es else "The history of the Cup in three keys")
+    h += S.par(*p["ctx"][i])
+    h += S.h2(f"Copas por club ({n} títulos en {ed} ediciones)" if es else f"Cups per club ({n} titles in {ed} editions)")
+    h += S.barras("Copas del Rey por club" if es else "Copa del Rey titles per club", [(c(x), t) for x, t in top], color=p["col"])
+    h += C.tabla(("Club", "Copas", "Ligas", "Primera Copa", "Última Copa") if es else ("Club", "Cups", "Leagues", "First Cup", "Latest Cup"),
+                 [(c(x), t, lt.get(x, 0), primera[x], ultimo[x]) for x, t in top])
+    h += S.par(("El Club Ciclista de San Sebastián (1909) es el antecesor de la Real Sociedad y el Racing de Irún (1913), uno de los clubes que se fusionaron para formar el Real Unión; los contamos aparte, como hace el palmarés oficial." if es else
+                "Club Ciclista de San Sebastián (1909) was the forerunner of Real Sociedad and Racing de Irún (1913) one of the clubs that merged to form Real Unión; we count them separately, as the official roll of honour does."))
+    decs = sorted({y // 10 * 10 for y, x in W})
+    h += S.h2("Década a década" if es else "Decade by decade")
+    h += S.columnas("Campeones distintos por década" if es else "Different winners per decade", [(dlab(L, d, True), len({x for y, x in W if y // 10 * 10 == d})) for d in decs], color=p["col"])
+    h += C.tabla(("Década", "Títulos", "Clubes con más Copas", "Campeones distintos") if es else ("Decade", "Titles", "Clubs with most Cups", "Different winners"),
+                 [(dlab(L, d, True), sum(1 for y, x in W if y // 10 * 10 == d), ", ".join(f"{c(x)} ({t})" for x, t in cuenta([w for w in W if w[0] // 10 * 10 == d])[:2]), len({x for y, x in W if y // 10 * 10 == d})) for d in decs])
+    h += S.h2("Las rachas más largas" if es else "The longest streaks")
+    h += C.tabla(("Club", "Copas seguidas", "Años") if es else ("Club", "Cups in a row", "Years"), [(c(x[0][1]), len(x), f"{x[0][0]} - {x[-1][0]}") for x in rs if len(x) >= 3])
+    h += S.h2("Sequías: cuánto se puede tardar en volver a ganarla" if es else "Droughts: how long a club can wait")
+    h += C.tabla(("Club", "Entre las Copas de", "Años de espera") if es else ("Club", "Between the Cups of", "Years waited"), [(c(x), f"{a} y {b}" if es else f"{a} and {b}", g) for g, x, a, b in gaps])
+    h += S.h2("Copa y Liga: el doblete" if es else "Cup and league: the double")
+    dob = cuenta([(y, x) for y, x in P.ESP if (y, x) in set(W)])
+    h += C.tabla(("Club", "Dobletes", "Temporadas") if es else ("Club", "Doubles", "Seasons"), [(c(x), t, ", ".join(temp(y) for y, z in P.ESP if z == x and (y, x) in set(W))) for x, t in dob])
+    h += S.par((f"El doblete es raro: {len(dobles)} en {len(P.ESP)} temporadas de Liga. Lo han logrado {len(dob)} clubes, y {el(c(dob[0][0]))} es quien más veces lo ha hecho." if es else
+                f"The double is rare: {len(dobles)} in {len(P.ESP)} league seasons. {len(dob)} clubs have done it, and {c(dob[0][0])} have done it most often."))
+    h += enlaces_ligas(L, None)
+    h += S.h2(f"Las {ed} ediciones en una tabla filtrable" if es else f"All {ed} editions in a filterable table")
+    cc = {}; filas = []
+    for y, x in W: cc[x] = cc.get(x, 0) + 1; filas.append((y, c(x), cc[x]))
+    h += S.tabla_f(("Año", "Campeón", "Copa nº del club") if es else ("Year", "Winner", "Club's Cup no."), list(reversed(filas)),
+                   "Escribe un club o un año para filtrar; pulsa una cabecera para ordenar." if es else "Type a club or a year to filter; click a header to sort.")
+    h += S.h2("Cómo hemos hecho este estudio" if es else "How we made this study")
+    h += S.par(("Las cifras las calcula un programa a partir de la lista de campeones de cada edición, contrastada con RSSSF y con el palmarés oficial que publica LaLiga. El año es el de la final: la de la edición de 2020 se jugó en abril de 2021 por la pandemia. Las ediciones de 1910 y 1913 tienen dos campeones cada una, y en 1937 y 1938 no hubo Copa por la Guerra Civil." if es else
+                "The figures are computed by a program from the list of winners of each edition, checked against RSSSF and the official roll of honour published by LaLiga. The year is that of the final: the 2020 edition's final was played in April 2021 because of the pandemic. The 1910 and 1913 editions have two winners each, and there was no Cup in 1937 and 1938 because of the Civil War."))
+    h += C.faq(L, [
+        ("¿Quién ha ganado más Copas del Rey?", "Who has won the most Copa del Rey titles?", f"{el(c(top[0][0]), True)}, con {top[0][1]}; le siguen {el(c(top[1][0]))} ({top[1][1]}) y {el(c(top[2][0]))} ({top[2][1]}).", f"{c(top[0][0])}, with {top[0][1]}; then {c(top[1][0])} ({top[1][1]}) and {c(top[2][0])} ({top[2][1]})."),
+        ("¿Quién ganó la Copa del Rey en 2026?", "Who won the 2026 Copa del Rey?", "La Real Sociedad, que venció al Atlético de Madrid en la tanda de penaltis. Fue su tercera Copa (cuarta si se suma la del Club Ciclista de San Sebastián de 1909).", "Real Sociedad, who beat Atlético Madrid on penalties. It was their third Cup (fourth counting Club Ciclista de San Sebastián's in 1909)."),
+        ("¿Cuántos equipos distintos han ganado la Copa del Rey?", "How many different clubs have won the Copa del Rey?", f"{len(top)}, contando por separado al Club Ciclista de San Sebastián y al Racing de Irún.", f"{len(top)}, counting Club Ciclista de San Sebastián and Racing de Irún separately."),
+        ("¿Desde cuándo se juega la Copa del Rey?", "Since when has the Copa del Rey been played?", "Desde 1903. Es la competición más antigua del fútbol español; la Liga empezó en 1929.", "Since 1903. It is Spanish football's oldest competition; the league began in 1929."),
+        ("¿Por qué hay dos campeones en 1910 y 1913?", "Why are there two winners in 1910 and 1913?", "Porque esos años se jugaron dos torneos paralelos organizados por federaciones distintas, y se reconocen los dos.", "Because in those years two parallel tournaments were organised by different federations, and both are recognised.")])
+    src = '<a href="https://www.laliga.com/noticias/palmares-copa-del-rey" rel="noopener" target="_blank">LaLiga.com · palmarés de la Copa del Rey</a> · <a href="https://rsssf.org/tabless/spancuphist.html" rel="noopener" target="_blank">RSSSF</a>'
+    h += f'<p class="fecha">{"Fuentes" if es else "Sources"}: {src}. {e(FECHA[i])}.</p>\n'
+    return ruta, h + pie(L)
+
 # ---------------------------------------------------------------- comparativa
 def calc_comp():
     out = {}
@@ -450,7 +546,7 @@ if __name__ == "__main__":
     out = []
     for lg in LANGS:
         L = Idioma(lg)
-        pags = [pagina_liga(L, k) for k in ORDEN] + [pagina_comp(L)]
+        pags = [pagina_liga(L, k) for k in ORDEN] + [pagina_comp(L), pagina_copa(L)]
         for ruta, cont in pags:
             cont = C.con_huecos(L, cont)
             d = os.path.join(C.RAIZ, L.prefix + ruta); os.makedirs(d, exist_ok=True)
