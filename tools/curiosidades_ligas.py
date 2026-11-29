@@ -549,6 +549,9 @@ if __name__ == "__main__":
         pags = [pagina_liga(L, k) for k in ORDEN] + [pagina_comp(L), pagina_copa(L)]
         for ruta, cont in pags:
             cont = C.con_huecos(L, cont)
+            slug = ruta.rstrip("/").split("/")[-1]
+            if os.path.exists(os.path.join(C.RAIZ, "img", "og", slug + ".png")):   # imagen para compartir propia (tools/og_estudios.py)
+                cont = cont.replace("https://tikitexto.com/icons/og-image.png", "https://tikitexto.com/img/og/" + slug + ".png")
             d = os.path.join(C.RAIZ, L.prefix + ruta); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(cont)
             out.append(L.prefix + ruta)
