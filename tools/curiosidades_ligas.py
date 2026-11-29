@@ -34,6 +34,12 @@ def dlab(L, d, tabla=False):
 def junta(L, xs):
     y = " y " if L.lang == "es" else " and "
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + y + xs[-1]
+def lider(L, tit, art=False, may=False):
+    """club(es) con más títulos (con empate) -> texto"""
+    mx = tit[0][1]; cs = [cl(L, c) for c, n in tit if n == mx]
+    if L.lang == "es" and art: cs = [el(c, may and k == 0) for k, c in enumerate(cs)]
+    return (" y " if L.lang == "es" else " and ").join(cs), mx, len(cs) > 1
+
 def temp(y):
     """año final -> etiqueta de temporada (1929 -> 1928-29; 1900 -> 1899-1900)"""
     return f"{y - 1}-{y}" if y % 100 == 0 else f"{y - 1}-{y % 100:02d}"
@@ -212,8 +218,10 @@ def pagina_liga(L, k):
     h += S.h2("Lo más llamativo en 8 datos" if es else "The key findings in 8 numbers")
     e20 = r["eras"][1]; e10 = r["eras"][2]
     datos = [
-        (f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> tiene {top[0][1]} de los {n} títulos ({pct(L, top[0][1], n)}); {el(c(top[1][0]))} le sigue con {top[1][1]} y {el(c(top[2][0]))} con {top[2][1]}." if es else
-         f"<b>{c(top[0][0])}</b> holds {top[0][1]} of the {n} titles ({pct(L, top[0][1], n)}); {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}."),
+        ((f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> y {el(c(top[1][0]))[:3]}<b>{c(top[1][0])}</b> comparten el récord con {top[0][1]} títulos cada uno de los {n} ({pct(L, top[0][1], n)} cada uno); {el(c(top[2][0]))} es tercero con {top[2][1]}." if es else
+          f"<b>{c(top[0][0])}</b> and <b>{c(top[1][0])}</b> share the record with {top[0][1]} titles each out of {n} ({pct(L, top[0][1], n)} each); {c(top[2][0])} are third with {top[2][1]}.") if top[0][1] == top[1][1] else
+         (f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> tiene {top[0][1]} de los {n} títulos ({pct(L, top[0][1], n)}); {el(c(top[1][0]))} le sigue con {top[1][1]} y {el(c(top[2][0]))} con {top[2][1]}." if es else
+          f"<b>{c(top[0][0])}</b> holds {top[0][1]} of the {n} titles ({pct(L, top[0][1], n)}); {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}.")),
         (f"Solo <b>{r['distintos']} clubes</b> han sido campeones en {n} temporadas; los dos primeros suman {top[0][1] + top[1][1]} títulos ({pct(L, top[0][1] + top[1][1], n)})." if es else
          f"Only <b>{r['distintos']} clubs</b> have been champions in {n} seasons; the top two account for {top[0][1] + top[1][1]} titles ({pct(L, top[0][1] + top[1][1], n)})."),
         (f"La racha más larga es de <b>{len(rc)} títulos seguidos</b>: {el(c(rc[0][1]))}, de {temp(rc[0][0])} a {temp(rc[-1][0])}." if es else
@@ -264,7 +272,7 @@ def pagina_liga(L, k):
     # 8. eras recientes
     h += S.h2("¿Está más repartida que antes?" if es else "Is it more open than it used to be?")
     filas = [(x["etq"][i], x["n"], x["dist"], f"{c(x['top'][0])} ({x['top'][1]})", pct(L, x["top2"], x["n"]), dec(L, x["ef"])) for x in r["eras"]]
-    filas.append(("Toda la historia" if es else "All-time", n, r["distintos"], f"{c(top[0][0])} ({top[0][1]})", pct(L, top[0][1] + top[1][1], n), dec(L, r["ef"])))
+    filas.append(("Toda la historia" if es else "All-time", n, r["distintos"], "%s (%d)" % lider(L, top)[:2], pct(L, top[0][1] + top[1][1], n), dec(L, r["ef"])))
     h += C.tabla(("Periodo", "Temporadas", "Campeones distintos", "Club con más títulos", "Peso de los dos primeros", "Nº efectivo de campeones") if es else
                  ("Period", "Seasons", "Different champions", "Club with most titles", "Share of the top two", "Effective no. of champions"), filas)
     mas = "más" if r["eras"][1]["ef"] < r["ef"] else "menos"
@@ -289,7 +297,8 @@ def pagina_liga(L, k):
     # 11. FAQ
     faqs = [
         (f"¿Quién ha ganado más veces {nom}?", f"Who has won {nom} the most times?",
-         f"{el(c(top[0][0]), True)}, con {top[0][1]} títulos; le siguen {el(c(top[1][0]))} ({top[1][1]}) y {el(c(top[2][0]))} ({top[2][1]}).", f"{c(top[0][0])}, with {top[0][1]} titles; then {c(top[1][0])} ({top[1][1]}) and {c(top[2][0])} ({top[2][1]})."),
+         (f"{el(c(top[0][0]), True)} y {el(c(top[1][0]))}, empatados con {top[0][1]} títulos; les sigue {el(c(top[2][0]))} ({top[2][1]})." if top[0][1] == top[1][1] else f"{el(c(top[0][0]), True)}, con {top[0][1]} títulos; le siguen {el(c(top[1][0]))} ({top[1][1]}) y {el(c(top[2][0]))} ({top[2][1]})."),
+         (f"{c(top[0][0])} and {c(top[1][0])}, level on {top[0][1]} titles; then {c(top[2][0])} ({top[2][1]})." if top[0][1] == top[1][1] else f"{c(top[0][0])}, with {top[0][1]} titles; then {c(top[1][0])} ({top[1][1]}) and {c(top[2][0])} ({top[2][1]}).")),
         (f"¿Cuál es la racha más larga de títulos seguidos en {nom}?", f"What is the longest run of consecutive titles in {nom}?",
          f"{len(rc)}, {del_(c(rc[0][1]))} entre {temp(rc[0][0])} y {temp(rc[-1][0])}.", f"{len(rc)}, by {c(rc[0][1])} between {temp(rc[0][0])} and {temp(rc[-1][0])}."),
         (f"¿Quién ganó {nom} en 2025-26?", f"Who won {nom} in 2025–26?",
@@ -495,7 +504,7 @@ def pagina_comp(L):
                 f"Over the last 20 seasons (2006–07 to 2025–26) the most open is the {NOM[a20]} ({dec(L, R[a20]['ef20'])}) and the most closed, the {NOM[c20]} ({dec(L, R[c20]['ef20'])})."))
     # 5 toda la historia
     h += S.h2("5. Toda la historia" if es else "5. The whole history")
-    filas = [(NOM[k], R[k]["r"]["n"], R[k]["r"]["distintos"], f"{c(R[k]['r']['tit'][0][0])} ({R[k]['r']['tit'][0][1]})", dec(L, R[k]["r"]["ef"]), f"{c(R[k]['r']['ult_nuevo'][0])} ({temp(R[k]['r']['ult_nuevo'][1])})")
+    filas = [(NOM[k], R[k]["r"]["n"], R[k]["r"]["distintos"], "%s (%d)" % lider(L, R[k]["r"]["tit"])[:2], dec(L, R[k]["r"]["ef"]), f"{c(R[k]['r']['ult_nuevo'][0])} ({temp(R[k]['r']['ult_nuevo'][1])})")
              for k in sorted(ORDEN, key=lambda k: -R[k]["r"]["ef"])]
     h += C.tabla(("Liga", "Temporadas", "Campeones distintos", "Club con más títulos", "Nº efectivo", "Último campeón nuevo") if es else
                  ("League", "Seasons", "Different champions", "Club with most titles", "Effective no.", "Last first-time champion"), filas)

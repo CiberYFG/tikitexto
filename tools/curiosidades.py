@@ -596,6 +596,24 @@ def pagina_campeones(L):
     h += f'\n<p class="fecha">{e(u["ch_src"])}</p>'
     return ruta, h + pie(L)
 
+def ligas_resumen(L):
+    """tabla calculada de las cinco grandes ligas (palmarés verificado de tools/ligas_palmares.py)"""
+    import curiosidades_ligas as G
+    es = L.lang == "es"; i = 0 if es else 1
+    nom = {"ESP": "LaLiga", "ENG": "Premier League" if not es else "Liga inglesa / Premier", "ITA": "Serie A", "ALE": "Bundesliga", "FRA": "Ligue 1"}
+    filas = []
+    for k in ("ENG", "ITA", "ESP", "FRA", "ALE"):
+        r = G.calc(k); W = r["W"]
+        mx = r["tit"][0][1]; lid = [G.cl(L, c) for c, n in r["tit"] if n == mx]
+        filas.append((f'<a href="{L.url("curiosidades/" + G.LIGAS[k][L.lang] + "/")}">{e(nom[k])}</a>', "1898" if k == "ITA" else G.temp(W[0][0]), e(G.cl(L, W[0][1])), r["n"], r["distintos"],
+                       e(f"{(' y ' if es else ' and ').join(lid)} ({mx})"), e(G.cl(L, W[-1][1]))))
+    cab = ("Liga", "Primera temporada", "Primer campeón", "Títulos", "Campeones distintos", "Más títulos", "Campeón 2025-26") if es else ("League", "First season", "First champion", "Titles", "Different champions", "Most titles", "2025–26 champion")
+    t = '<div class="tabla-scroll"><table><thead><tr>' + "".join(f"<th>{e(c)}</th>" for c in cab) + "</tr></thead><tbody>"
+    t += "".join("<tr>" + "".join(f"<td>{c}</td>" for c in f) + "</tr>" for f in filas) + "</tbody></table></div>\n"
+    nota = ("Las cinco grandes ligas, de la más antigua a la más reciente, con datos calculados de sus palmarés completos (contrastados con RSSSF). En Alemania se cuenta la Bundesliga, que empezó en 1963-64; el campeonato alemán existe desde 1903." if es else
+            "The big five leagues, from oldest to newest, with figures computed from their complete rolls of honour (checked against RSSSF). For Germany the Bundesliga is counted, which began in 1963–64; the German championship dates back to 1903.")
+    return f'<h2>{"Las cinco grandes ligas, de un vistazo" if es else "The big five leagues at a glance"}</h2>\n<p>{e(nota)}</p>\n' + t
+
 def ligas_enlaces(L):
     import curiosidades_ligas as G
     es = L.lang == "es"; i = 0 if es else 1
@@ -610,6 +628,7 @@ def pagina_ligas(L):
     h += f'<div class="caja">{e(u["li_caja"])}</div>\n'
     if L.lang in ("es", "en"):
         h += ('<div class="caja"><b>' + ("Nuevo: las grandes ligas en datos." if L.lang == "es" else "New: the big leagues in numbers.") + '</b> ' + ligas_enlaces(L) + '</div>\n')
+        h += ligas_resumen(L)
     h += linea_tiempo(list(zip([1888, 1890, 1891, 1898, 1929, 1932, 1934, 1956, 1963, 1971, 1993, 1996], u["li_tl"])), u["li_tl_t"])
     h += '<p class="indice">' + "".join(f'<a href="#l{i}">{e(t)}</a>' for i, t in enumerate(u["li_idx"])) + '</p>\n'
     for i, (_, ano, tit, sub, ps, dato) in enumerate(L.ligas):
@@ -715,9 +734,9 @@ def ligas_panel(L):
     es = L.lang == "es"; i = 0 if es else 1
     h = '<div class="tarjetas">\n'
     for k in G.ORDEN:
-        p = G.LIGAS[k]; r = G.calc(k); top = r["tit"][0]
+        p = G.LIGAS[k]; r = G.calc(k); top = G.lider(L, r["tit"])[:2]
         h += (f'<a class="tarjeta tc" href="{L.url("curiosidades/" + p[L.lang] + "/")}"{_col(p["col"])}>{LIGA}<b>{e(p["t"][i].split(":")[0])}</b>'
-              f'<span>{e(("%d títulos · %d campeones · máximo: %s (%d)" if es else "%d titles · %d champions · leader: %s (%d)") % (r["n"], r["distintos"], G.cl(L, top[0]), top[1]))}</span></a>\n')
+              f'<span>{e(("%d títulos · %d campeones · máximo: %s (%d)" if es else "%d titles · %d champions · leader: %s (%d)") % (r["n"], r["distintos"], top[0], top[1]))}</span></a>\n')
     cp = G.COPA; cc = G.cuenta(G.P.CDR)
     h += (f'<a class="tarjeta tc" href="{L.url("curiosidades/" + cp[L.lang] + "/")}"{_col(cp["col"])}>{COPA}<b>{e(cp["t"][i].split(":")[0])}</b>'
           f'<span>{e(("%d títulos · %d campeones · máximo: %s (%d)" if es else "%d titles · %d winners · leader: %s (%d)") % (len(G.P.CDR), len(cc), G.cl(L, cc[0][0]), cc[0][1]))}</span></a>\n')
