@@ -596,10 +596,19 @@ def pagina_campeones(L):
     h += f'\n<p class="fecha">{e(u["ch_src"])}</p>'
     return ruta, h + pie(L)
 
+def ligas_enlaces(L):
+    import curiosidades_ligas as G
+    es = L.lang == "es"; i = 0 if es else 1
+    ls = [f'<a href="{L.url("curiosidades/" + G.LIGAS[k][L.lang] + "/")}">{e(G.LIGAS[k]["t"][i].split(":")[0].replace("Estadísticas de ", "").replace("Estadísticas de los ", ""))}</a>' for k in G.ORDEN]
+    return (("Todos los campeones, rachas y sequías de: " if es else "Every champion, streak and drought of: ") + ", ".join(ls) + ". " +
+            f'<a href="{L.url("curiosidades/" + G.COMP[L.lang] + "/")}">{e(G.COMP["t"][i].split("?")[0] + "?")}</a>')
+
 def pagina_ligas(L):
     u = L.ui; ruta = "curiosidades/ligas/"
     h = cabecera(L, u["li_title"], u["li_desc"], ruta, u["li_h1"])
     h += f'<div class="caja">{e(u["li_caja"])}</div>\n'
+    if L.lang in ("es", "en"):
+        h += ('<div class="caja"><b>' + ("Nuevo: las grandes ligas en datos." if L.lang == "es" else "New: the big leagues in numbers.") + '</b> ' + ligas_enlaces(L) + '</div>\n')
     h += linea_tiempo(list(zip([1888, 1890, 1891, 1898, 1929, 1932, 1934, 1956, 1963, 1971, 1993, 1996], u["li_tl"])), u["li_tl_t"])
     h += '<p class="indice">' + "".join(f'<a href="#l{i}">{e(t)}</a>' for i, t in enumerate(u["li_idx"])) + '</p>\n'
     for i, (_, ano, tit, sub, ps, dato) in enumerate(L.ligas):
@@ -699,6 +708,19 @@ def lab_panel(L):
               f'{_barras_lab(datos, col)}<p>{e(de if es else dn)}</p><span class="lab-go">{"Abrir el estudio →" if es else "Open the study →"}</span></a>\n')
     return h + '</div>\n'
 
+def ligas_panel(L):
+    """tarjetas de los 5 estudios de ligas + la comparativa (tools/curiosidades_ligas.py)"""
+    import curiosidades_ligas as G
+    es = L.lang == "es"; i = 0 if es else 1
+    h = '<div class="tarjetas">\n'
+    for k in G.ORDEN:
+        p = G.LIGAS[k]; r = G.calc(k); top = r["tit"][0]
+        h += (f'<a class="tarjeta tc" href="{L.url("curiosidades/" + p[L.lang] + "/")}"{_col(p["col"])}>{LIGA}<b>{e(p["t"][i].split(":")[0])}</b>'
+              f'<span>{e(("%d títulos · %d campeones · máximo: %s (%d)" if es else "%d titles · %d champions · leader: %s (%d)") % (r["n"], r["distintos"], G.cl(L, top[0]), top[1]))}</span></a>\n')
+    c = G.COMP
+    h += f'<a class="tarjeta tc" href="{L.url("curiosidades/" + c[L.lang] + "/")}"{_col("#0f172a")}>{LIGA}<b>{e(c["t"][i].split("?")[0] + "?")}</b><span>{e("Comparativa de las cinco con seis medidas" if es else "The five compared with six measures")}</span></a>\n'
+    return h + '</div>\n'
+
 def pagina_indice(L):
     u = L.ui; ruta = "curiosidades/"
     es = L.lang == "es"
@@ -726,6 +748,8 @@ def pagina_indice(L):
     h += f'<h2 class="tema-h">{"Elige un tema" if es else "Pick a topic"}</h2>\n'
     # 0) laboratorio de datos (panel estrella, primero)
     h += tema("#ffc83d", "🧪", "Laboratorio de datos · estudios propios" if es else "Data lab · our own studies", "Cifras que calculamos nosotros con gráficos y tablas interactivas que puedes filtrar, ordenar y descargar." if es else "Figures we compute ourselves, with charts and interactive tables you can filter, sort and download.", "4 " + ("estudios" if es else "studies"), lab_panel(L), clase="lab")
+    # 0b) las grandes ligas en datos (estudios propios calculados con los palmarés completos)
+    h += tema("#e11d48", "🏆", "Las grandes ligas en datos" if es else "The big leagues in numbers", "Todos los campeones de LaLiga, Premier, Serie A, Bundesliga y Ligue 1, con rachas, sequías y décadas, y cuál es la liga más competida." if es else "Every champion of LaLiga, the Premier League, Serie A, the Bundesliga and Ligue 1, with streaks, droughts and decades, and which league is the most competitive.", "6 " + ("estudios" if es else "studies"), ligas_panel(L))
     # 1) artículos (solo español): categorías dentro del tema
     if es:
         from articulos_meta import CATS as _CATS, todos as _todos

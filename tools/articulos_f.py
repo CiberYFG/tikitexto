@@ -38,7 +38,11 @@ ORIGENES = dict(
     ],
     fuentes=[("FIFA.com", "https://www.fifa.com/"), ("IFAB (Reglas de Juego)", "https://www.theifab.com/"), ("UEFA.com", "https://www.uefa.com/")],
     relac=["reglas-basicas-del-futbol-para-principiantes", "historia-del-balon-de-futbol", "liga-de-futbol-mas-antigua-del-mundo"],
-    faq=[("¿Cuándo nació el fútbol moderno?", "", "Se suele situar en 1863, cuando se fundó la Football Association en Londres y se aprobó un código de reglas común.", ""),
+    faq=[("¿Cuándo se inventó el fútbol?", "", "El fútbol moderno nació el 26 de octubre de 1863, cuando se fundó la Football Association en la Freemasons' Tavern de Londres; sus primeras reglas comunes se aprobaron en diciembre de ese año. Los juegos de pelota con los pies son mucho más antiguos.", ""),
+         ("¿Dónde se inventó el fútbol?", "", "En Inglaterra. La FIFA reconoce el cuju, un juego de la antigua China, como la forma más antigua conocida de un juego parecido, pero el fútbol con sus reglas actuales nació en Inglaterra en el siglo XIX.", ""),
+         ("¿Quién inventó el fútbol?", "", "No tiene un único inventor: lo fueron dando forma los colegios y clubes ingleses del siglo XIX. Ebenezer Cobb Morley, fundador del Barnes FC, propuso crear la Football Association y redactó sus primeras reglas.", ""),
+         ("¿Cuántos años tiene el fútbol?", "", "Contando desde la fundación de la Football Association en 1863, el fútbol moderno cumplió 163 años en 2026.", ""),
+         ("¿Cuándo nació el fútbol moderno?", "", "Se suele situar en 1863, cuando se fundó la Football Association en Londres y se aprobó un código de reglas común.", ""),
          ("¿Cuándo se jugó el primer Mundial?", "", "En 1930, en Uruguay. El anfitrión ganó la final por 4-2 a Argentina.", ""),
          ("¿Cuándo se fundó la FIFA?", "", "El 21 de mayo de 1904 en París, con siete asociaciones fundadoras.", "")],
 )

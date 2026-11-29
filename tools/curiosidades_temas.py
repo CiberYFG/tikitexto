@@ -71,6 +71,48 @@ NOM_EN = {"Bayern de Múnich": "Bayern Munich", "Milan": "AC Milan"}
 
 def _pl(n, uno, varios): return uno if n == 1 else varios
 
+LIGA_CLUB = {"curiosidades-real-madrid": ("ESP", "Real Madrid"), "curiosidades-barcelona": ("ESP", "Barcelona"), "curiosidades-manchester-united": ("ENG", "Manchester United"),
+             "curiosidades-liverpool": ("ENG", "Liverpool"), "curiosidades-bayern-munich": ("ALE", "Bayern de Múnich"), "curiosidades-juventus": ("ITA", "Juventus"), "curiosidades-ac-milan": ("ITA", "Milan")}
+LIGA_TEMA = {"curiosidades-laliga": "ESP", "curiosidades-premier-league": "ENG"}
+
+def bloque_liga(L, t):
+    """Títulos de liga del club calculados con tools/ligas_palmares.py + enlace al estudio de su liga (29-nov-2026)."""
+    import ligas_palmares as P, curiosidades_ligas as G, curiosidades_estadisticas as S
+    es = L.lang == "es"; slug = t["es"]; i = 0 if es else 1
+    if slug in LIGA_TEMA:
+        k = LIGA_TEMA[slug]; p = G.LIGAS[k]; r = G.calc(k); top = r["tit"]
+        url = L.url("curiosidades/" + p[L.lang] + "/")
+        txt = (f"Hemos calculado todo el palmarés: {r['n']} temporadas con campeón, {r['distintos']} campeones distintos y {G.cl(L, top[0][0])} al frente con {top[0][1]} títulos. Rachas, sequías y quién ganó cada temporada en el estudio completo." if es else
+               f"We have computed the whole roll of honour: {r['n']} seasons with a champion, {r['distintos']} different champions and {G.cl(L, top[0][0])} on top with {top[0][1]} titles. Streaks, droughts and every season's winner in the full study.")
+        return f'<div class="caja">📊 {e(txt)} <a href="{url}">{e(p["t"][i].split(":")[0])} →</a></div>\n'
+    if slug not in LIGA_CLUB: return ""
+    k, club = LIGA_CLUB[slug]; p = G.LIGAS[k]
+    W = P.TEMPORADAS[k]; ys = [y for y, c in W if c == club]
+    bl = [y for y in ys if y >= P.BUNDESLIGA_DESDE] if k == "ALE" else ys
+    rs = [x for x in S.rachas(W if k != "ALE" else [w for w in W if w[0] >= P.BUNDESLIGA_DESDE], lambda x: x[1]) if x[0][1] == club]
+    rmax = max(rs, key=len) if rs else None
+    tabla = G.cuenta(G.serie(k)); mio = dict(tabla)[club]
+    pos = 1 + sum(1 for c, n_ in tabla if n_ > mio); empat = [c for c, n_ in tabla if n_ == mio and c != club]
+    nom = G.cl(L, club); liga = p["nom"][i]; n = len(bl)
+    dec = {}
+    for y in bl: dec[y // 10 * 10] = dec.get(y // 10 * 10, 0) + 1
+    mejor = max(dec.items(), key=lambda kv: (kv[1], kv[0]))
+    url = L.url("curiosidades/" + p[L.lang] + "/")
+    if es:
+        h = f"<h2>{e(nom)} en {e(liga)}: sus títulos, temporada a temporada</h2>\n"
+        q = (f"{G.el(nom, True)} ha ganado {liga} {n} {_pl(n, 'vez', 'veces')} ({(f'comparte con {G.el(G.cl(L, empat[0]))} el récord de títulos' if empat else 'es el club con más títulos') if pos == 1 else (f'es el {pos}.º club con más títulos' + (f', empatado con {G.el(G.cl(L, empat[0]))}' if empat else ''))}): el primero en {G.temp(bl[0])} y el último, por ahora, en {G.temp(bl[-1])}. "
+             f"Su mejor década fue la de {mejor[0]} ({mejor[0]}-{(mejor[0] + 9) % 100:02d}), con {mejor[1]} {_pl(mejor[1], 'título', 'títulos')}" + (f", y su racha más larga, {len(rmax)} seguidos ({G.temp(rmax[0][0])} a {G.temp(rmax[-1][0])})." if rmax and len(rmax) >= 2 else "."))
+        if k == "ALE": q += " A esos títulos de la Bundesliga se suma el campeonato alemán de 1932: 35 en total."
+    else:
+        h = f"<h2>{e(nom)} in {e(liga)}: their titles, season by season</h2>\n"
+        q = (f"{nom} have won {liga} {n} {_pl(n, 'time', 'times')} ({(f'level with {G.cl(L, empat[0])} for the most titles' if empat else 'the most of any club') if pos == 1 else (f'the {pos}th most of any club' if pos > 3 else ['', '', 'the second most of any club', 'the third most of any club'][pos]) + (f', level with {G.cl(L, empat[0])}' if empat else '')}): the first in {G.temp(bl[0])} and the latest, so far, in {G.temp(bl[-1])}. "
+             f"Their best decade was the {mejor[0]}s, with {mejor[1]} {_pl(mejor[1], 'title', 'titles')}" + (f", and their longest run was {len(rmax)} in a row ({G.temp(rmax[0][0])} to {G.temp(rmax[-1][0])})." if rmax and len(rmax) >= 2 else "."))
+        if k == "ALE": q += " Add the 1932 German championship to those Bundesliga titles: 35 in all."
+    h += f"<p>{e(q)}</p>\n"
+    h += '<p class="indice">' + "".join(f'<a href="{url}">{G.temp(y)}</a>' for y in bl) + "</p>\n"
+    h += f'<p>📊 <a href="{url}">{e(p["t"][i])}</a></p>\n'
+    return h
+
 def bloque_calculado(L, t):
     """Sección con datos calculados desde las listas del propio sitio (campeones de la Copa de Europa / finales de la Eurocopa)."""
     es = L.lang == "es"; slug = t["es"]; h = ""
@@ -120,6 +162,7 @@ def pagina(L, t):
     for i, x in enumerate(t["hechos"]):
         h += entrada(L, ICONOS[t["ic"]], str(i + 1), e(x[k]), [e(x[2 + k])], None, f"h{i}")
     h += bloque_calculado(L, t)
+    h += bloque_liga(L, t)
     h += C.faq(L, FAQ_TEMAS.get(t["es"], []))
     ext, internos = [], []
     for n, u in t["src"]:

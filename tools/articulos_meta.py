@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Color y emoji de cada artículo (sin dependencias). c = (acento claro, acento oscuro)."""
 META = {
+    "historia-de-la-bundesliga-de-1963-a-hoy-bayern-gladbach-dortmund-y-leverkusen": dict(c=('#b91c1c', '#fca5a5'), e="🇩🇪"),
+    "historia-de-la-ligue-1-del-stade-de-reims-al-psg-saint-etienne-marsella-y-lyon": dict(c=('#0e7490', '#67e8f9'), e="🇫🇷"),
+    "como-funcionan-las-cinco-grandes-ligas-equipos-descensos-plazas-europeas-y-calendario": dict(c=('#be123c', '#fda4af'), e="🏟️"),
     "las-mejores-selecciones-de-la-historia-hungria-brasil-paises-bajos-espana-francia": dict(c=('#b91c1c', '#f87171'), e="🌟"),
     "mundial-de-clubes-y-copa-intercontinental-historia-y-formato": dict(c=('#0e7490', '#22d3ee'), e="🌐"),
     "copas-nacionales-fa-cup-copa-del-rey-pokal-coppa-italia-y-coupe-de-france": dict(c=('#a16207', '#facc15'), e="🏆"),
@@ -156,6 +159,9 @@ CATS = [
         'historia-de-la-premier-league-de-1992-a-hoy-invencibles-leicester-y-globalizacion',
         'como-se-elige-la-sede-de-un-mundial-de-futbol-candidaturas-votaciones-y-2026-2030-2034',
         'historia-de-la-serie-a-y-el-calcio-del-catenaccio-al-calciopoli-y-la-actualidad',
+        'historia-de-la-bundesliga-de-1963-a-hoy-bayern-gladbach-dortmund-y-leverkusen',
+        'historia-de-la-ligue-1-del-stade-de-reims-al-psg-saint-etienne-marsella-y-lyon',
+        'como-funcionan-las-cinco-grandes-ligas-equipos-descensos-plazas-europeas-y-calendario',
         'historia-de-la-copa-libertadores-campeones-finales-y-el-fenomeno-brasileno',
     ]),
     ('clubes', '🏟️', 'Clubes, fichajes y estadios', 'Cómo funciona un club, los traspasos, la cantera, el control económico, los estadios y la afición.', '#ea580c', [
@@ -185,5 +191,5 @@ CATS = [
 
 def todos():
     """Todos los artículos (dicts) en orden de publicación."""
-    import articulos_a, articulos_b, articulos_c, articulos_d, articulos_e, articulos_f, articulos_g, articulos_h, articulos_i, articulos_j, articulos_k, articulos_l, articulos_m, articulos_n, articulos_o
-    return (articulos_a.ARTICULOS_A + articulos_b.ARTICULOS_B + articulos_c.ARTICULOS_C + articulos_d.ARTICULOS_D + articulos_e.ARTICULOS_E + articulos_f.ARTICULOS_F + articulos_g.ARTICULOS_G + articulos_h.ARTICULOS_H + articulos_i.ARTICULOS_I + articulos_j.ARTICULOS_J + articulos_k.ARTICULOS_K + articulos_l.ARTICULOS_L + articulos_m.ARTICULOS_M + articulos_n.ARTICULOS_N + articulos_o.ARTICULOS_O)
+    import articulos_a, articulos_b, articulos_c, articulos_d, articulos_e, articulos_f, articulos_g, articulos_h, articulos_i, articulos_j, articulos_k, articulos_l, articulos_m, articulos_n, articulos_o, articulos_p
+    return (articulos_a.ARTICULOS_A + articulos_b.ARTICULOS_B + articulos_c.ARTICULOS_C + articulos_d.ARTICULOS_D + articulos_e.ARTICULOS_E + articulos_f.ARTICULOS_F + articulos_g.ARTICULOS_G + articulos_h.ARTICULOS_H + articulos_i.ARTICULOS_I + articulos_j.ARTICULOS_J + articulos_k.ARTICULOS_K + articulos_l.ARTICULOS_L + articulos_m.ARTICULOS_M + articulos_n.ARTICULOS_N + articulos_o.ARTICULOS_O + articulos_p.ARTICULOS_P)

@@ -76,8 +76,8 @@
 },
 "articulos/champions-europa-league-conference-league-diferencias/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "b898055fd0497529"
+"mod": "2026-11-29",
+"h": "ee45b20bca2f42a2"
 },
 "articulos/como-es-un-estadio-de-futbol-por-dentro-partes-y-funcionamiento/index.html": {
 "pub": "2026-11-09",
@@ -98,6 +98,11 @@
 "pub": "2026-11-09",
 "mod": "2026-11-25",
 "h": "ff6b2acd84f0356d"
+},
+"articulos/como-funcionan-las-cinco-grandes-ligas-equipos-descensos-plazas-europeas-y-calendario/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "e5248e70a064e898"
 },
 "articulos/como-leer-las-estadisticas-de-un-partido/index.html": {
 "pub": "2026-11-09",
@@ -126,8 +131,8 @@
 },
 "articulos/como-se-elige-la-sede-de-un-mundial-de-futbol-candidaturas-votaciones-y-2026-2030-2034/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "861f6758546f28be"
+"mod": "2026-11-29",
+"h": "598e94a825fbf174"
 },
 "articulos/como-se-ficha-a-un-futbolista-paso-a-paso/index.html": {
 "pub": "2026-11-09",
@@ -146,8 +151,8 @@
 },
 "articulos/copas-nacionales-fa-cup-copa-del-rey-pokal-coppa-italia-y-coupe-de-france/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "5bd641d5716e1bff"
+"mod": "2026-11-29",
+"h": "49da641fa21f240b"
 },
 "articulos/cultura-de-grada-canticos-penas-y-rituales-del-aficionado/index.html": {
 "pub": "2026-11-09",
@@ -171,8 +176,8 @@
 },
 "articulos/derbis-y-rivalidades-mas-famosas-del-futbol/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "17db8c78aa9ef217"
+"mod": "2026-11-29",
+"h": "0cde8e4ab09a3adb"
 },
 "articulos/edad-de-los-ganadores-del-balon-de-oro-jovenes-y-veteranos/index.html": {
 "pub": "2026-11-15",
@@ -239,55 +244,65 @@
 "mod": "2026-11-25",
 "h": "a46362db169bb51e"
 },
+"articulos/historia-de-la-bundesliga-de-1963-a-hoy-bayern-gladbach-dortmund-y-leverkusen/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "6722b9a2392c6a80"
+},
 "articulos/historia-de-la-champions-league-de-la-copa-de-europa-a-hoy/index.html": {
 "pub": "2026-11-13",
-"mod": "2026-11-25",
-"h": "fbf0038200c176d3"
+"mod": "2026-11-29",
+"h": "19699344bb8ba822"
 },
 "articulos/historia-de-la-copa-libertadores-campeones-finales-y-el-fenomeno-brasileno/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "343840ddfdff4b42"
+"mod": "2026-11-29",
+"h": "4f1ed3dccb18414d"
 },
 "articulos/historia-de-la-eurocopa-de-1960-a-hoy-formato-y-campeones/index.html": {
 "pub": "2026-11-13",
-"mod": "2026-11-25",
-"h": "c178832e52fb22e1"
+"mod": "2026-11-29",
+"h": "5cbe8c4ffc6dae8b"
+},
+"articulos/historia-de-la-ligue-1-del-stade-de-reims-al-psg-saint-etienne-marsella-y-lyon/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "57d840734cac1353"
 },
 "articulos/historia-de-la-premier-league-de-1992-a-hoy-invencibles-leicester-y-globalizacion/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "e0bfbfd909034682"
+"mod": "2026-11-29",
+"h": "c197436459c9b26b"
 },
 "articulos/historia-de-la-serie-a-y-el-calcio-del-catenaccio-al-calciopoli-y-la-actualidad/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "5c778c0a8b2ae6be"
+"mod": "2026-11-29",
+"h": "9714fc73e9a4fa04"
 },
 "articulos/historia-de-las-camisetas-de-futbol-colores-dorsales-y-patrocinios/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "6a6e1617e542fb42"
+"mod": "2026-11-29",
+"h": "9c8223f37c24d868"
 },
 "articulos/historia-de-los-mundiales-de-futbol-por-etapas-de-1930-a-2026/index.html": {
 "pub": "2026-11-13",
-"mod": "2026-11-25",
-"h": "c731b80ae1e70af3"
+"mod": "2026-11-29",
+"h": "3084bc3243a15d31"
 },
 "articulos/historia-del-balon-de-futbol/index.html": {
 "pub": "2026-11-08",
-"mod": "2026-11-25",
-"h": "e04994121ec98b72"
+"mod": "2026-11-29",
+"h": "5ad7eb395d8f67b1"
 },
 "articulos/historia-del-futbol-en-espana-de-los-primeros-clubes-a-laliga/index.html": {
 "pub": "2026-11-13",
-"mod": "2026-11-25",
-"h": "67630becaf94639a"
+"mod": "2026-11-29",
+"h": "e9928f4deed6c16e"
 },
 "articulos/historia-del-futbol-femenino-de-los-origenes-a-hoy/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "08bff64ab3fef784"
+"mod": "2026-11-29",
+"h": "cefc86acfabe8e21"
 },
 "articulos/historia-tandas-de-penaltis/index.html": {
 "pub": "2026-11-03",
@@ -301,13 +316,13 @@
 },
 "articulos/index.html": {
 "pub": "2026-11-03",
-"mod": "2026-11-25",
-"h": "8758ab4b5fe3e522"
+"mod": "2026-11-29",
+"h": "a340f32d6df0c43b"
 },
 "articulos/las-mejores-selecciones-de-la-historia-hungria-brasil-paises-bajos-espana-francia/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "b8a0786b7470f6a9"
+"mod": "2026-11-29",
+"h": "5d63c56a5be3832d"
 },
 "articulos/lesiones-mas-comunes-en-el-futbol-y-como-prevenirlas/index.html": {
 "pub": "2026-11-18",
@@ -321,8 +336,8 @@
 },
 "articulos/liga-de-futbol-mas-antigua-del-mundo/index.html": {
 "pub": "2026-11-06",
-"mod": "2026-11-25",
-"h": "8d8e0afbc4bde310"
+"mod": "2026-11-29",
+"h": "aac075dd6e0033b9"
 },
 "articulos/los-clubes-de-futbol-mas-antiguos-del-mundo-sheffield-notts-county-y-los-pioneros/index.html": {
 "pub": "2026-11-23",
@@ -336,8 +351,8 @@
 },
 "articulos/mundial-de-clubes-y-copa-intercontinental-historia-y-formato/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "53a02395b3dc5263"
+"mod": "2026-11-29",
+"h": "ebf74fb7d0a84755"
 },
 "articulos/mundial-fase-de-grupos-desempates-y-formato-2026/index.html": {
 "pub": "2026-11-03",
@@ -346,13 +361,13 @@
 },
 "articulos/numeros-camiseta-dorsales-historia/index.html": {
 "pub": "2026-11-03",
-"mod": "2026-11-25",
-"h": "d228e63e7f907af3"
+"mod": "2026-11-29",
+"h": "25f7c9c446f8243b"
 },
 "articulos/origenes-del-futbol-moderno-de-1863-a-hoy/index.html": {
 "pub": "2026-11-09",
-"mod": "2026-11-25",
-"h": "e22234846e5b62b1"
+"mod": "2026-11-29",
+"h": "42100fcd9c496e2e"
 },
 "articulos/paises-con-mas-balones-de-oro/index.html": {
 "pub": "2026-11-06",
@@ -416,8 +431,8 @@
 },
 "articulos/remontadas-historicas-champions-league/index.html": {
 "pub": "2026-11-03",
-"mod": "2026-11-25",
-"h": "1feb22aa64a54f9f"
+"mod": "2026-11-29",
+"h": "1ee9278b254d649f"
 },
 "articulos/sentencia-bosman-clausulas-de-rescision-y-traspasos/index.html": {
 "pub": "2026-11-03",
@@ -431,8 +446,8 @@
 },
 "articulos/torneos-continentales-de-selecciones-copa-america-copa-africana-y-copa-asiatica/index.html": {
 "pub": "2026-11-13",
-"mod": "2026-11-25",
-"h": "fe07aa5a465a8b60"
+"mod": "2026-11-29",
+"h": "398d7623ccc5844d"
 },
 "articulos/trofeos-de-la-gala-del-balon-de-oro-kopa-yashin-gerd-muller/index.html": {
 "pub": "2026-11-15",
@@ -556,8 +571,8 @@
 },
 "curiosidades/curiosidades-ac-milan/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-24",
-"h": "8447da981b9b72c3"
+"mod": "2026-11-29",
+"h": "dd57879435f0d0a5"
 },
 "curiosidades/curiosidades-balon-de-oro/index.html": {
 "pub": "2026-11-02",
@@ -566,13 +581,13 @@
 },
 "curiosidades/curiosidades-barcelona/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "471cd15d6c6cc89a"
+"mod": "2026-11-29",
+"h": "5c8e40840e7d1d6a"
 },
 "curiosidades/curiosidades-bayern-munich/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-24",
-"h": "49ee4ea8532108ce"
+"mod": "2026-11-29",
+"h": "2de4b38bcf17da0f"
 },
 "curiosidades/curiosidades-champions-league/index.html": {
 "pub": "2026-11-02",
@@ -591,23 +606,23 @@
 },
 "curiosidades/curiosidades-juventus/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-24",
-"h": "c9f3df051494f5d3"
+"mod": "2026-11-29",
+"h": "3719fe9e7dce9c5b"
 },
 "curiosidades/curiosidades-laliga/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "e2755032f241a097"
+"mod": "2026-11-29",
+"h": "850bae2f221d7515"
 },
 "curiosidades/curiosidades-liverpool/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-25",
-"h": "0de66b145e97ac5e"
+"mod": "2026-11-29",
+"h": "b5fac131dc1e18de"
 },
 "curiosidades/curiosidades-manchester-united/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "3d43614d9b04a7e5"
+"mod": "2026-11-29",
+"h": "038fff3ca6630b4d"
 },
 "curiosidades/curiosidades-messi/index.html": {
 "pub": "2026-11-02",
@@ -626,13 +641,13 @@
 },
 "curiosidades/curiosidades-premier-league/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "437fec9dfc48a137"
+"mod": "2026-11-29",
+"h": "f16d36eb8ad399ba"
 },
 "curiosidades/curiosidades-real-madrid/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-25",
-"h": "1b32b9a4df6d2d83"
+"mod": "2026-11-29",
+"h": "7f5e9a2cc6856c48"
 },
 "curiosidades/curiosidades-seleccion-brasil/index.html": {
 "pub": "2026-11-23",
@@ -649,6 +664,16 @@
 "mod": "2026-11-25",
 "h": "1225e5a3b4a71d9c"
 },
+"curiosidades/estadisticas-bundesliga-campeones-1964-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "33e9ca5ef925a04a"
+},
+"curiosidades/estadisticas-campeones-liga-inglesa-premier-league-1889-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "ab8d560b3d6c9409"
+},
 "curiosidades/estadisticas-copa-de-europa-champions-1956-2026/index.html": {
 "pub": "2026-11-24",
 "mod": "2026-11-25",
@@ -664,10 +689,25 @@
 "mod": "2026-11-25",
 "h": "8804377ed21885a7"
 },
+"curiosidades/estadisticas-laliga-campeones-1929-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "fb1bb70cab56b133"
+},
+"curiosidades/estadisticas-ligue-1-campeones-1933-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "71bbb490649c3963"
+},
 "curiosidades/estadisticas-mundiales/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-25",
 "h": "fed984facb924016"
+},
+"curiosidades/estadisticas-serie-a-scudetti-1898-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "34bf7018ff702e78"
 },
 "curiosidades/eurocopa-campeones-y-goleadores/index.html": {
 "pub": "2026-11-01",
@@ -676,13 +716,13 @@
 },
 "curiosidades/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-11-25",
-"h": "645b75908473924b"
+"mod": "2026-11-29",
+"h": "8cee6af6739e057c"
 },
 "curiosidades/ligas/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-11-25",
-"h": "646f90ba30d37eb7"
+"mod": "2026-11-29",
+"h": "cdf927616ea9ae70"
 },
 "curiosidades/mas-partidos-con-la-seleccion/index.html": {
 "pub": "2026-11-01",
@@ -714,6 +754,11 @@
 "mod": "2026-11-25",
 "h": "38eab343c6f66eee"
 },
+"curiosidades/que-liga-es-mas-competida-comparativa-grandes-ligas/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "b9312c4728e137d7"
+},
 "curiosidades/trofeos/index.html": {
 "pub": "2026-10-31",
 "mod": "2026-11-25",
@@ -741,8 +786,8 @@
 },
 "en/curiosidades/ac-milan-facts/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-24",
-"h": "3b3413be3489a048"
+"mod": "2026-11-29",
+"h": "0f5d757cf415cbfe"
 },
 "en/curiosidades/ballon-dor-facts/index.html": {
 "pub": "2026-11-02",
@@ -756,13 +801,18 @@
 },
 "en/curiosidades/bayern-munich-facts/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-24",
-"h": "52db6a81dd9a6cb6"
+"mod": "2026-11-29",
+"h": "abf18f216f6298b6"
 },
 "en/curiosidades/brazil-national-team-facts/index.html": {
 "pub": "2026-11-23",
 "mod": "2026-11-24",
 "h": "60d6b888070b7660"
+},
+"en/curiosidades/bundesliga-champions-statistics-1964-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "99fedc604e95d6dd"
 },
 "en/curiosidades/campeones/index.html": {
 "pub": "2026-10-31",
@@ -804,6 +854,11 @@
 "mod": "2026-11-25",
 "h": "815303a58eb63770"
 },
+"en/curiosidades/english-league-champions-premier-league-statistics-1889-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "c95f841546f2f3cd"
+},
 "en/curiosidades/european-championship-statistics-1960-2024/index.html": {
 "pub": "2026-11-24",
 "mod": "2026-11-25",
@@ -831,8 +886,8 @@
 },
 "en/curiosidades/fc-barcelona-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "3798cbed45683dd1"
+"mod": "2026-11-29",
+"h": "fb58c9eaea1c6f2b"
 },
 "en/curiosidades/football-trivia-by-topic/index.html": {
 "pub": "2026-11-02",
@@ -841,8 +896,8 @@
 },
 "en/curiosidades/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-11-24",
-"h": "a3bb36fa28f9fc47"
+"mod": "2026-11-29",
+"h": "95c7aacde3af21a5"
 },
 "en/curiosidades/international-top-scorers/index.html": {
 "pub": "2026-11-01",
@@ -851,18 +906,28 @@
 },
 "en/curiosidades/juventus-facts/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-11-25",
-"h": "438cab7f2dcd5146"
+"mod": "2026-11-29",
+"h": "4020f20a8971c8aa"
+},
+"en/curiosidades/la-liga-champions-statistics-1929-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "666fd4ce5a43430c"
 },
 "en/curiosidades/la-liga-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "9d7ccb01604245c6"
+"mod": "2026-11-29",
+"h": "9c4c96df4ef38d1c"
 },
 "en/curiosidades/ligas/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-11-25",
-"h": "41b1a7b22ed8ab90"
+"mod": "2026-11-29",
+"h": "8d3b54280a96c677"
+},
+"en/curiosidades/ligue-1-champions-statistics-1933-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "3f170bbf57c02869"
 },
 "en/curiosidades/lionel-messi-facts/index.html": {
 "pub": "2026-11-02",
@@ -871,13 +936,18 @@
 },
 "en/curiosidades/liverpool-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-25",
-"h": "ec493f99b21337db"
+"mod": "2026-11-29",
+"h": "837f744349f1ea0c"
 },
 "en/curiosidades/manchester-united-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "12ef194c20c20e46"
+"mod": "2026-11-29",
+"h": "a285463e1fab4d32"
+},
+"en/curiosidades/most-competitive-league-big-five-comparison/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "a0033dde2af6ced7"
 },
 "en/curiosidades/most-international-caps/index.html": {
 "pub": "2026-11-01",
@@ -891,13 +961,18 @@
 },
 "en/curiosidades/premier-league-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-25",
-"h": "f88ce1e9644c485c"
+"mod": "2026-11-29",
+"h": "b539e5d0aa1d082f"
 },
 "en/curiosidades/real-madrid-facts/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-11-24",
-"h": "94f97b3cf68cdd60"
+"mod": "2026-11-29",
+"h": "898868fc76df0e5d"
+},
+"en/curiosidades/serie-a-scudetto-winners-statistics-1898-2026/index.html": {
+"pub": "2026-11-29",
+"mod": "2026-11-29",
+"h": "ec4318a3fe5e616a"
 },
 "en/curiosidades/trofeos/index.html": {
 "pub": "2026-10-31",

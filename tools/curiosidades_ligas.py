@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""Estudios PROPIOS de las cinco grandes ligas (es/en) + comparativa «¿qué liga es más competida?».
+Todas las cifras se CALCULAN aquí a partir de tools/ligas_palmares.py (contrastado con RSSSF y con los recuentos oficiales);
+lo único escrito a mano es el contexto histórico (hechos estables) y la interpretación.
+Orden: curiosidades.py -> ... -> curiosidades_estadisticas.py -> curiosidades_ligas.py -> curiosidades_temas.py -> ... -> seo.py"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curiosidades as C
+import curiosidades_datos as D
+from curiosidades import e, cabecera, pie, Idioma, COPA, LIGA
+import curiosidades_estadisticas as S
+import ligas_palmares as P
+C.LANGS = ["es", "en"]; LANGS = C.LANGS
+P.comprobar()
+FECHA = ("Datos cerrados con la temporada 2025-26 · revisado el 29 de noviembre de 2026", "Data closed with the 2025–26 season · reviewed on 29 November 2026")
+
+# nombres en inglés de los clubes que en español se escriben distinto
+CLUB_EN = {"Atlético de Madrid": "Atlético Madrid", "Deportivo de La Coruña": "Deportivo La Coruña", "Bayern de Múnich": "Bayern Munich",
+           "Núremberg": "1. FC Nürnberg", "Hamburgo": "Hamburger SV", "Colonia": "1. FC Köln", "Kaiserslautern": "1. FC Kaiserslautern",
+           "Eintracht Fráncfort": "Eintracht Frankfurt", "1860 Múnich": "1860 Munich", "Wolfsburgo": "VfL Wolfsburg", "Rapid de Viena": "Rapid Vienna",
+           "Union 92 Berlín": "Union 92 Berlin", "Viktoria 89 Berlín": "Viktoria 89 Berlin", "Hertha Berlín": "Hertha BSC",
+           "Olympique de Marsella": "Marseille", "Girondins de Burdeos": "Bordeaux", "Niza": "Nice", "Mónaco": "Monaco", "Estrasburgo": "Strasbourg",
+           "Racing Club de París": "Racing Club de Paris", "París Saint-Germain": "Paris Saint-Germain", "Olympique de Lyon": "Lyon", "Stade de Reims": "Reims"}
+def cl(L, c): return c if L.lang == "es" else CLUB_EN.get(c, c)
+FEM = {"Juventus", "Real Sociedad", "Fiorentina", "Sampdoria", "Lazio", "Roma", "Novese", "Pro Vercelli"}
+def el(x, may=False):
+    a = ("La " if may else "la ") if x in FEM else ("El " if may else "el ")
+    return a + x
+def del_(x): return ("de la " if x in FEM else "del ") + x
+def dlab(L, d, tabla=False):
+    if L.lang != "es": return f"{d}s"
+    return f"{d}-{(d + 9) % 100:02d}" if tabla else f"la década de {d}"
+def junta(L, xs):
+    y = " y " if L.lang == "es" else " and "
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + y + xs[-1]
+def temp(y):
+    """año final -> etiqueta de temporada (1929 -> 1928-29; 1900 -> 1899-1900)"""
+    return f"{y - 1}-{y}" if y % 100 == 0 else f"{y - 1}-{y % 100:02d}"
+
+# ---------------------------------------------------------------- las ligas
+LIGAS = {
+ "ESP": dict(es="estadisticas-laliga-campeones-1929-2026", en="la-liga-champions-statistics-1929-2026", col="#e11d48",
+    nom=("LaLiga", "LaLiga"), pais=("España", "Spain"), arranque=1929,
+    t=("Estadísticas de LaLiga 1929-2026: todos los campeones, rachas, sequías y décadas", "LaLiga statistics 1929–2026: every champion, streaks, droughts and decades"),
+    d=("Estudio propio con las 95 Ligas españolas: títulos por club, quién domina cada década, las rachas más largas, las sequías y los campeones de una sola vez, con gráficos y tabla filtrable.",
+       "Our own study of all 95 Spanish league titles: titles per club, who dominated each decade, the longest streaks, droughts and one-time winners, with charts and a filterable table."),
+    fuente=("https://www.laliga.com/laliga-easports/historico", "LaLiga.com · histórico", "LaLiga.com · history"), rsssf="https://rsssf.org/tabless/spanchamp.html",
+    ctx=([
+      "La Liga nació en febrero de 1929 con diez equipos y un formato de todos contra todos que hoy parece obvio, pero que entonces era una novedad: hasta ese año el campeón de España se decidía en la Copa. El Barcelona ganó aquella primera edición y el Athletic Club, con jugadores formados en su entorno, dominó los años 30. La Guerra Civil interrumpió el campeonato tres temporadas (1936-37 a 1938-39).",
+      "La gran historia de la Liga es la de dos ciclos del Real Madrid de cinco títulos seguidos (1960-61 a 1964-65 y 1985-86 a 1989-90, la época de la «Quinta del Buitre») y la del Barcelona de Johan Cruyff, que ganó cuatro seguidas entre 1990-91 y 1993-94. Desde entonces, el reparto se ha vuelto casi un duelo: Real Madrid y Barcelona suman la gran mayoría de los títulos de los últimos treinta años.",
+      "Las excepciones son las que dan sabor al palmarés: la Real Sociedad ganó dos Ligas seguidas (1980-81 y 1981-82), el Deportivo de La Coruña firmó su único título en 1999-2000, el Valencia ganó dos en tres años (2001-02 y 2003-04) y el Atlético de Madrid rompió el duopolio en 2013-14 y 2020-21. Athletic Club, Real Madrid y Barcelona son, además, los tres clubes que nunca han descendido de Primera."],
+     ["The Spanish league began in February 1929 with ten teams and a round-robin format that seems obvious today but was new then: until that year the Spanish champion was decided in the Cup. Barcelona won that first edition and Athletic Club, with players developed in its own region, dominated the 1930s. The Civil War interrupted the championship for three seasons (1936–37 to 1938–39).",
+      "The big story of LaLiga is two Real Madrid cycles of five titles in a row (1960–61 to 1964–65 and 1985–86 to 1989–90, the 'Quinta del Buitre' era) and Johan Cruyff's Barcelona, who won four in a row between 1990–91 and 1993–94. Since then the title race has become almost a two-horse affair: Real Madrid and Barcelona account for the vast majority of the titles of the last thirty years.",
+      "The exceptions give the roll of honour its flavour: Real Sociedad won back-to-back titles (1980–81 and 1981–82), Deportivo La Coruña won their only title in 1999–2000, Valencia won two in three years (2001–02 and 2003–04) and Atlético Madrid broke the duopoly in 2013–14 and 2020–21. Athletic Club, Real Madrid and Barcelona are also the only three clubs that have never been relegated from the top flight."])),
+ "ENG": dict(es="estadisticas-campeones-liga-inglesa-premier-league-1889-2026", en="english-league-champions-premier-league-statistics-1889-2026", col="#7c3aed",
+    nom=("la liga inglesa", "the English league"), pais=("Inglaterra", "England"), arranque=1889,
+    t=("Estadísticas de los campeones de Inglaterra 1889-2026: First Division y Premier League", "English champions statistics 1889–2026: First Division and Premier League"),
+    d=("Estudio propio con los 127 campeones de la máxima categoría inglesa desde 1888-89: títulos por club, la era Premier League, rachas, sequías, campeones recién ascendidos y tabla filtrable.",
+       "Our own study of the 127 English top-flight champions since 1888–89: titles per club, the Premier League era, streaks, droughts, newly promoted champions and a filterable table."),
+    fuente=("https://www.premierleague.com/history", "PremierLeague.com · historia", "PremierLeague.com · history"), rsssf="https://rsssf.org/tablese/engchamp.html",
+    ctx=([
+      "La Football League echó a andar en 1888 por iniciativa de William McGregor, directivo del Aston Villa, y es la liga más antigua del mundo. Su primer campeón, el Preston North End, terminó la temporada 1888-89 sin perder ningún partido. En 1992 los clubes de la primera división se separaron para crear la Premier League, pero el campeonato es el mismo: por eso este estudio cuenta todos los títulos de la máxima categoría desde 1888-89.",
+      "Inglaterra es la gran liga con más campeones distintos, y su historia está hecha de dinastías que se suceden: el Huddersfield de Herbert Chapman ganó tres seguidas en los años 20 y el Arsenal lo repitió en los 30; el Liverpool dominó los 70 y los 80; el Manchester United de Alex Ferguson, los primeros veinte años de la Premier; y el Manchester City encadenó cuatro títulos seguidos entre 2020-21 y 2023-24, algo que nadie había hecho antes en la máxima categoría inglesa.",
+      "También es la liga de las sorpresas: el Ipswich Town (1961-62) y el Nottingham Forest (1977-78) fueron campeones en su primera temporada tras subir, y el Leicester City ganó la Premier de 2015-16 cuando casi nadie lo creía posible. En 2025-26 el Arsenal volvió a ganar la liga 22 años después de su temporada sin derrotas de 2003-04."],
+     ["The Football League kicked off in 1888 on the initiative of William McGregor, an Aston Villa director, and it is the oldest league in the world. Its first champions, Preston North End, went through the 1888–89 season unbeaten. In 1992 the top-division clubs broke away to form the Premier League, but it is the same championship: that is why this study counts every top-flight title since 1888–89.",
+      "England is the big league with the most different champions, and its history is a succession of dynasties: Herbert Chapman's Huddersfield won three in a row in the 1920s and Arsenal repeated the feat in the 1930s; Liverpool dominated the 1970s and 1980s; Alex Ferguson's Manchester United, the first twenty years of the Premier League; and Manchester City won four in a row between 2020–21 and 2023–24, something nobody had done before in the English top flight.",
+      "It is also the league of surprises: Ipswich Town (1961–62) and Nottingham Forest (1977–78) were champions in their first season after promotion, and Leicester City won the 2015–16 Premier League when almost nobody thought it possible. In 2025–26 Arsenal won the league again, 22 years after their unbeaten 2003–04 season."])),
+ "ITA": dict(es="estadisticas-serie-a-scudetti-1898-2026", en="serie-a-scudetto-winners-statistics-1898-2026", col="#2563eb",
+    nom=("la Serie A", "Serie A"), pais=("Italia", "Italy"), arranque=1898,
+    t=("Estadísticas de la Serie A 1898-2026: todos los scudetti, rachas, sequías y títulos revocados", "Serie A statistics 1898–2026: every scudetto, streaks, droughts and revoked titles"),
+    d=("Estudio propio con los 122 scudetti del fútbol italiano: títulos por club, la era de grupo único desde 1929-30, las rachas de Juventus y Torino, los títulos revocados y tabla filtrable.",
+       "Our own study of the 122 Italian league titles: titles per club, the single-group era since 1929–30, the Juventus and Torino streaks, revoked titles and a filterable table."),
+    fuente=("https://www.legaseriea.it/it/serie-a/albo-d-oro", "Lega Serie A · albo d'oro", "Lega Serie A · roll of honour"), rsssf="https://rsssf.org/tablesi/italchamp.html",
+    ctx=([
+      "El primer campeonato italiano se jugó en un solo día, el 8 de mayo de 1898 en Turín, y lo ganó el Genoa. Durante tres décadas el título se decidió por eliminatorias y grupos regionales; la Serie A de grupo único, todos contra todos, empezó en 1929-30. La federación reconoce todos esos títulos, y por eso el recuento oficial de scudetti incluye los de antes de 1929 (Genoa, Pro Vercelli y Casale ganaron casi todos los suyos en esa época).",
+      "Italia tiene dos particularidades en su palmarés. En 1921-22 hubo dos campeonatos paralelos y la federación reconoce a los dos campeones (Pro Vercelli y Novese). Y dos títulos fueron revocados: el de 1926-27 al Torino (caso Allemandi) y el de 2004-05 a la Juventus por el escándalo «Calciopoli», que además supuso asignar el de 2005-06 al Inter. Las temporadas de las dos guerras mundiales no tienen campeón.",
+      "Las rachas definen la historia del scudetto: la Juventus ganó cinco seguidos en los años 30 y nueve seguidos entre 2011-12 y 2019-20, el récord italiano; el «Gran Torino» ganó cinco seguidos (contando 1942-43 y las cuatro temporadas de 1945-46 a 1948-49) antes de la tragedia de Superga en 1949. Cada diez títulos un club luce una estrella en la camiseta: la Juventus tiene tres y el Inter, que ganó el de 2025-26, dos."],
+     ["The first Italian championship was played in a single day, 8 May 1898 in Turin, and was won by Genoa. For three decades the title was decided by knockout rounds and regional groups; the single-group Serie A, everyone against everyone, began in 1929–30. The federation recognises all those titles, which is why the official scudetto count includes those before 1929 (Genoa, Pro Vercelli and Casale won almost all of theirs in that period).",
+      "Italy's roll of honour has two quirks. In 1921–22 there were two parallel championships and the federation recognises both champions (Pro Vercelli and Novese). And two titles were revoked: Torino's 1926–27 title (the Allemandi case) and Juventus's 2004–05 title in the 'Calciopoli' scandal, which also meant the 2005–06 title was awarded to Inter. The seasons of the two World Wars have no champion.",
+      "Streaks define the history of the scudetto: Juventus won five in a row in the 1930s and nine in a row between 2011–12 and 2019–20, the Italian record; 'Il Grande Torino' won five in a row (counting 1942–43 and the four seasons from 1945–46 to 1948–49) before the Superga air disaster of 1949. Every ten titles a club wears a star on its shirt: Juventus have three and Inter, who won the 2025–26 title, two."])),
+ "ALE": dict(es="estadisticas-bundesliga-campeones-1964-2026", en="bundesliga-champions-statistics-1964-2026", col="#dc2626",
+    nom=("la Bundesliga", "the Bundesliga"), pais=("Alemania", "Germany"), arranque=1964,
+    t=("Estadísticas de la Bundesliga 1964-2026: campeones, la era del Bayern y el campeonato alemán desde 1903", "Bundesliga statistics 1964–2026: champions, the Bayern era and the German championship since 1903"),
+    d=("Estudio propio con las 63 Bundesligas y los 114 campeonatos alemanes desde 1903: títulos por club, la racha de 11 del Bayern, quién le ha ganado, campeones de una vez y tabla filtrable.",
+       "Our own study of the 63 Bundesliga seasons and the 114 German championships since 1903: titles per club, Bayern's run of 11, who has beaten them, one-time winners and a filterable table."),
+    fuente=("https://www.bundesliga.com/en/bundesliga/stats/champions", "Bundesliga.com · campeones", "Bundesliga.com · champions"), rsssf="https://rsssf.org/tablesd/duitchamp.html",
+    ctx=([
+      "Hasta 1963 Alemania no tenía una liga nacional: el campeón salía de una fase final entre los ganadores de los campeonatos regionales, que empezó en 1903 con el VfB Leipzig como primer campeón. La federación alemana (DFB) aprobó la Bundesliga en julio de 1962, tras un Mundial decepcionante, y la liga arrancó en agosto de 1963 con 16 clubes. Su primer campeón fue el 1. FC Köln en 1963-64. Este estudio analiza sobre todo la Bundesliga, pero incluye al final el palmarés completo del campeonato alemán.",
+      "La historia de la Bundesliga se divide en antes y después del Bayern. En los años 70 el título se lo repartían el Bayern y el Borussia Mönchengladbach; en los 80 y 90 aparecieron el Hamburgo, el Werder Bremen, el Stuttgart, el Kaiserslautern (campeón en 1997-98 nada más ascender) y el Borussia Dortmund. Desde 2012-13 el Bayern ganó once títulos seguidos, un récord en las grandes ligas europeas, hasta que el Bayer Leverkusen de Xabi Alonso lo cortó en 2023-24 sin perder un solo partido de liga.",
+      "El Bayern cuenta 35 títulos de campeón de Alemania: 34 en la Bundesliga y el de 1932. Detrás, el Núremberg (9) y el Dortmund (8) lideran el palmarés histórico. Una rareza: el Rapid de Viena figura como campeón alemán de 1941, cuando Austria estaba anexionada al Reich."],
+     ["Until 1963 Germany had no national league: the champion came from a final round between the winners of the regional championships, which started in 1903 with VfB Leipzig as the first champions. The German federation (DFB) approved the Bundesliga in July 1962, after a disappointing World Cup, and the league kicked off in August 1963 with 16 clubs. Its first champions were 1. FC Köln in 1963–64. This study focuses on the Bundesliga, but it includes the complete German championship roll of honour at the end.",
+      "The history of the Bundesliga divides into before and after Bayern. In the 1970s Bayern and Borussia Mönchengladbach shared the titles; in the 1980s and 1990s came Hamburger SV, Werder Bremen, Stuttgart, Kaiserslautern (champions in 1997–98 straight after promotion) and Borussia Dortmund. From 2012–13 Bayern won eleven titles in a row, a record in Europe's big leagues, until Xabi Alonso's Bayer Leverkusen ended it in 2023–24 without losing a single league match.",
+      "Bayern count 35 German titles: 34 in the Bundesliga and the 1932 title. Behind them, Nürnberg (9) and Dortmund (8) lead the all-time list. A curiosity: Rapid Vienna are listed as German champions in 1941, when Austria had been annexed to the Reich."])),
+ "FRA": dict(es="estadisticas-ligue-1-campeones-1933-2026", en="ligue-1-champions-statistics-1933-2026", col="#0891b2",
+    nom=("la Ligue 1", "Ligue 1"), pais=("Francia", "France"), arranque=1933,
+    t=("Estadísticas de la Ligue 1 1933-2026: campeones, la era del PSG, rachas y sequías", "Ligue 1 statistics 1933–2026: champions, the PSG era, streaks and droughts"),
+    d=("Estudio propio con los 87 campeonatos profesionales de Francia: títulos por club, del Saint-Étienne y el Lyon al PSG, el título retirado de 1993, rachas, sequías y tabla filtrable.",
+       "Our own study of France's 87 professional championships: titles per club, from Saint-Étienne and Lyon to PSG, the stripped 1993 title, streaks, droughts and a filterable table."),
+    fuente=("https://ligue1.com/fr/competitions/ligue1mcdonalds/palmares", "Ligue1.com · palmarés", "Ligue1.com · roll of honour"), rsssf="https://rsssf.org/tablesf/franchamp.html",
+    ctx=([
+      "El campeonato profesional francés empezó en 1932-33 con el nombre de Division Nationale y lo ganó el Olympique Lillois. Los campeonatos que se jugaron durante la Segunda Guerra Mundial no son oficiales, y el título de 1992-93 se retiró al Olympique de Marsella por el caso de compra de un partido (VA-OM) y quedó sin adjudicar. Desde 2002 se llama Ligue 1 y desde 2023-24 la juegan 18 equipos.",
+      "Francia ha tenido varias eras muy distintas: el Stade de Reims de Raymond Kopa en los años 50, el Saint-Étienne de los 60 y 70 (diez títulos, récord durante décadas), el Olympique de Marsella de finales de los 80 y principios de los 90, y el Olympique de Lyon, que ganó siete seguidos entre 2001-02 y 2007-08.",
+      "Desde que Qatar Sports Investments compró el club en 2011, el París Saint-Germain se ha convertido en el gran dominador: en 2025-26 ganó su 14.º título, el quinto seguido, y superó al Saint-Étienne como club con más campeonatos. Entre medias solo lo frenaron el Montpellier (2011-12), el Mónaco (2016-17) y el Lille (2020-21)."],
+     ["The French professional championship began in 1932–33 under the name Division Nationale and was won by Olympique Lillois. The championships played during the Second World War are not official, and the 1992–93 title was stripped from Olympique de Marseille over a match-fixing case (VA-OM) and left unawarded. It has been called Ligue 1 since 2002 and has had 18 clubs since 2023–24.",
+      "France has had several very different eras: Raymond Kopa's Stade de Reims in the 1950s, the Saint-Étienne of the 1960s and 1970s (ten titles, a record for decades), Olympique de Marseille in the late 1980s and early 1990s, and Olympique Lyonnais, who won seven in a row between 2001–02 and 2007–08.",
+      "Since Qatar Sports Investments bought the club in 2011, Paris Saint-Germain have become the dominant force: in 2025–26 they won their 14th title, their fifth in a row, and overtook Saint-Étienne as the club with most championships. In between, only Montpellier (2011–12), Monaco (2016–17) and Lille (2020–21) stopped them."])),
+}
+COMP = dict(es="que-liga-es-mas-competida-comparativa-grandes-ligas", en="most-competitive-league-big-five-comparison", ic=LIGA,
+    t=("¿Qué liga es más competida? Comparativa de LaLiga, Premier, Serie A, Bundesliga y Ligue 1", "Which league is the most competitive? LaLiga, Premier League, Serie A, Bundesliga and Ligue 1 compared"),
+    d=("Estudio propio que mide con los palmarés completos cuánto se reparte el título en las cinco grandes ligas: campeones distintos, peso del club dominante, rachas, cambios de campeón y últimos campeones nuevos.",
+       "Our own study that uses the complete rolls of honour to measure how widely the title is shared in Europe's big five leagues: different champions, weight of the dominant club, streaks, changes of champion and the latest first-time champions."))
+ORDEN = ["ENG", "ESP", "ITA", "ALE", "FRA"]
+for _k, _p in LIGAS.items(): D.todas_slugs[_p["es"]] = D.todas_slugs[_p["en"]] = (_p["es"], _p["en"])
+D.todas_slugs[COMP["es"]] = D.todas_slugs[COMP["en"]] = (COMP["es"], COMP["en"])
+PAGINAS = [LIGAS[k] for k in ORDEN] + [COMP]   # para seo.py (sitemap) y el índice de curiosidades
+
+# ---------------------------------------------------------------- cálculos
+def serie(k):
+    """temporadas que se analizan: en Alemania, solo la Bundesliga"""
+    W = P.TEMPORADAS[k]
+    return [x for x in W if x[0] >= P.BUNDESLIGA_DESDE] if k == "ALE" else list(W)
+
+def cuenta(W):
+    t = {}
+    for y, c in W: t[c] = t.get(c, 0) + 1
+    return sorted(t.items(), key=lambda kv: (-kv[1], [y for y, x in W if x == kv[0]][0]))
+
+def efectivo(W):
+    """número efectivo de campeones (inverso del índice de Herfindahl): cuántos campeones «iguales» equivaldrían al reparto real"""
+    n = len(W); return 1 / sum((v / n) ** 2 for _, v in cuenta(W))
+
+def ventana(W, desde):
+    return [x for x in W if x[0] >= desde]
+
+def calc(k):
+    W = serie(k); n = len(W); r = {"W": W, "n": n, "k": k}
+    r["tit"] = cuenta(W); r["distintos"] = len(r["tit"])
+    primera = {}
+    for y, c in W: primera.setdefault(c, y)
+    r["primera"] = primera
+    r["nuevos"] = sorted(primera.items(), key=lambda kv: kv[1])
+    r["ult_nuevo"] = r["nuevos"][-1]
+    ultimo = {}
+    for y, c in W: ultimo[c] = y
+    r["ultimo"] = ultimo
+    r["unicos"] = [c for c, t in r["tit"] if t == 1]
+    decs = sorted({y // 10 * 10 for y, c in W}); r["decs"] = decs
+    r["dec"] = {}
+    for d in decs:
+        Wd = [x for x in W if x[0] // 10 * 10 == d]
+        r["dec"][d] = dict(n=len(Wd), dist=len({c for y, c in Wd}), top=cuenta(Wd), nuevos=sum(1 for y, c in Wd if primera[c] == y))
+    rs = S.rachas(W, lambda x: x[1])
+    r["rachas"] = [x for x in rs if len(x) >= 3][:8]
+    r["racha_max"] = rs[0]
+    r["revalida"] = sum(1 for a, b in zip(W, W[1:]) if a[1] == b[1])
+    gaps = []
+    for c, t in r["tit"]:
+        ys = [y for y, x in W if x == c]
+        for a, b in zip(ys, ys[1:]): gaps.append((b - a, c, a, b))
+    r["gaps"] = sorted(gaps, key=lambda g: (-g[0], g[1]))[:6]
+    r["espera"] = sorted(((P.FIN - ultimo[c], c, ultimo[c], t) for c, t in r["tit"] if t >= 2 and P.FIN - ultimo[c] >= 10), key=lambda x: (-x[0], x[1]))[:8]
+    num_t = []; cc = {}
+    for y, c in W: cc[c] = cc.get(c, 0) + 1; num_t.append(cc[c])
+    r["num"] = num_t
+    r["ef"] = efectivo(W)
+    r["eras"] = []
+    for etq, desde in ((("Desde 1992-93", "Since 1992–93"), 1993), (("Últimas 20 temporadas", "Last 20 seasons"), P.FIN - 19), (("Últimas 10 temporadas", "Last 10 seasons"), P.FIN - 9)):
+        Wv = ventana(W, desde); tv = cuenta(Wv)
+        r["eras"].append(dict(etq=etq, n=len(Wv), dist=len(tv), top=tv[0], ef=efectivo(Wv), top2=sum(v for _, v in tv[:2])))
+    return r
+
+def num(L, x): return S.num(L, x)
+def dec(L, x, d=1): return S.dec(L, x, d)
+def pct(L, a, b): return dec(L, 100 * a / b, 0) + " %"
+
+
+import json as _json
+def dataset_ld(L, titulo, desc, ruta, desde, hasta, variables):
+    """JSON-LD Dataset (Google Dataset Search) para los estudios de datos"""
+    d = {"@context": "https://schema.org", "@type": "Dataset", "name": titulo, "description": desc,
+         "url": "https://tikitexto.com/" + L.prefix + ruta, "inLanguage": L.lang, "isAccessibleForFree": True,
+         "temporalCoverage": f"{desde}/{hasta}", "variableMeasured": variables,
+         "creator": {"@type": "Organization", "name": "TIKITEXTO", "url": "https://tikitexto.com/"},
+         "isBasedOn": ["https://www.rsssf.org/"], "dateModified": "2026-11-29"}
+    return '<script type="application/ld+json">' + _json.dumps(d, ensure_ascii=False) + '</script>\n'
+
+# ---------------------------------------------------------------- páginas por liga
+def enlaces_ligas(L, actual):
+    es = L.lang == "es"
+    out = []
+    for k in ORDEN:
+        p = LIGAS[k]
+        if k == actual: continue
+        out.append(f'<a href="{L.url("curiosidades/" + p[L.lang] + "/")}">{e(p["t"][0 if es else 1].split(":")[0])}</a>')
+    out.append(f'<a href="{L.url("curiosidades/" + COMP[L.lang] + "/")}"><b>{e(COMP["t"][0 if es else 1].split("?")[0] + "?")}</b></a>')
+    return '<p class="indice">' + "".join(out) + "</p>\n"
+
+def pagina_liga(L, k):
+    es = L.lang == "es"; i = 0 if es else 1; p = LIGAS[k]; r = calc(k); W = r["W"]; n = r["n"]
+    ruta = "curiosidades/" + p[L.lang] + "/"
+    h = cabecera(L, p["t"][i] + " | TIKITEXTO", p["d"][i], ruta, p["t"][i], LIGA)
+    h = D.alinear(L, h, ruta, p[L.lang], (p["es"], p["en"]))
+    h = h.replace(L.ui["checked"], FECHA[i])
+    h = h.replace("</head>", dataset_ld(L, p["t"][i], p["d"][i], ruta, W[0][0] - 1, W[-1][0], ["títulos de liga por club" if es else "league titles per club", "campeón por temporada" if es else "champion per season"]) + "</head>", 1)
+    c = lambda x: cl(L, x); top = r["tit"]; rc = r["racha_max"]; gap = r["gaps"][0]; un = r["unicos"]
+    nom = p["nom"][i]
+    h += f'<div class="caja">{e(p["d"][i])}</div>\n' + S.SCRIPT
+    # 1. hallazgos
+    h += S.h2("Lo más llamativo en 8 datos" if es else "The key findings in 8 numbers")
+    e20 = r["eras"][1]; e10 = r["eras"][2]
+    datos = [
+        (f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> tiene {top[0][1]} de los {n} títulos ({pct(L, top[0][1], n)}); {el(c(top[1][0]))} le sigue con {top[1][1]} y {el(c(top[2][0]))} con {top[2][1]}." if es else
+         f"<b>{c(top[0][0])}</b> holds {top[0][1]} of the {n} titles ({pct(L, top[0][1], n)}); {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}."),
+        (f"Solo <b>{r['distintos']} clubes</b> han sido campeones en {n} temporadas; los dos primeros suman {top[0][1] + top[1][1]} títulos ({pct(L, top[0][1] + top[1][1], n)})." if es else
+         f"Only <b>{r['distintos']} clubs</b> have been champions in {n} seasons; the top two account for {top[0][1] + top[1][1]} titles ({pct(L, top[0][1] + top[1][1], n)})."),
+        (f"La racha más larga es de <b>{len(rc)} títulos seguidos</b>: {el(c(rc[0][1]))}, de {temp(rc[0][0])} a {temp(rc[-1][0])}." if es else
+         f"The longest streak is <b>{len(rc)} titles in a row</b>: {c(rc[0][1])}, from {temp(rc[0][0])} to {temp(rc[-1][0])}."),
+        (f"El campeón repitió título la temporada siguiente <b>{r['revalida']} veces</b> de {n - 1} ({pct(L, r['revalida'], n - 1)})." if es else
+         f"The champion retained the title the following season <b>{r['revalida']} times</b> out of {n - 1} ({pct(L, r['revalida'], n - 1)})."),
+        (f"En las últimas 20 temporadas han ganado <b>{e20['dist']} clubes distintos</b>, y {el(c(e20['top'][0]))} se llevó {e20['top'][1]}; en las últimas 10, {e10['dist']} ({c(e10['top'][0])}, {e10['top'][1]})." if es else
+         f"In the last 20 seasons <b>{e20['dist']} different clubs</b> have won, with {c(e20['top'][0])} taking {e20['top'][1]}; in the last 10, {e10['dist']} ({c(e10['top'][0])}, {e10['top'][1]})."),
+        (f"El último campeón por primera vez fue {el(c(r['ult_nuevo'][0]))[:3]}<b>{c(r['ult_nuevo'][0])} en {temp(r['ult_nuevo'][1])}</b>, hace {P.FIN - r['ult_nuevo'][1]} temporadas." if es else
+         f"The last first-time champion was <b>{c(r['ult_nuevo'][0])} in {temp(r['ult_nuevo'][1])}</b>, {P.FIN - r['ult_nuevo'][1]} seasons ago."),
+        (f"La espera más larga entre dos títulos del mismo club es la {del_(c(gap[1]))[:-len(c(gap[1]))]}<b>{c(gap[1])}: {gap[0]} años</b> ({temp(gap[2])} y {temp(gap[3])})." if es else
+         f"The longest wait between two titles of the same club is <b>{c(gap[1])}'s: {gap[0]} years</b> ({temp(gap[2])} and {temp(gap[3])})."),
+        (f"<b>{len(un)} clubes</b> han ganado {nom} una sola vez: {', '.join(c(x) for x in un)}." if es else
+         f"<b>{len(un)} clubs</b> have won {nom} only once: {', '.join(c(x) for x in un)}.") if un else
+        (f"Ningún campeón lo ha sido una sola vez: todos han repetido al menos un título." if es else "No champion has won only once: all have repeated at least once."),
+    ]
+    h += S.lista(datos)
+    # 2. contexto
+    h += S.h2(f"La historia de {nom} en tres claves" if es else f"The history of {nom} in three keys")
+    h += S.par(*p["ctx"][i])
+    # 3. títulos por club
+    h += S.h2(f"Títulos por club ({n} temporadas)" if es else f"Titles per club ({n} seasons)")
+    h += S.barras("Títulos por club" if es else "Titles per club", [(c(x), t) for x, t in top], color=p["col"])
+    h += C.tabla(("Club", "Títulos", "Primer título", "Último título") if es else ("Club", "Titles", "First title", "Latest title"),
+                 [(c(x), t, temp(r["primera"][x]), temp(r["ultimo"][x])) for x, t in top])
+    tres = [x for x, t in top if t >= 3]
+    h += S.par((f"{len(tres)} clubes tienen tres o más títulos y entre ellos reúnen {sum(t for x, t in top if t >= 3)} de los {n} ({pct(L, sum(t for x, t in top if t >= 3), n)}). El número efectivo de campeones —cuántos clubes con el mismo número de títulos darían un reparto igual de concentrado— es de {dec(L, r['ef'])}." if es else
+                f"{len(tres)} clubs have three or more titles and between them they hold {sum(t for x, t in top if t >= 3)} of the {n} ({pct(L, sum(t for x, t in top if t >= 3), n)}). The effective number of champions —how many clubs with the same number of titles would give an equally concentrated split— is {dec(L, r['ef'])}."))
+    # 4. décadas
+    h += S.h2("Década a década" if es else "Decade by decade")
+    h += S.columnas("Campeones distintos por década" if es else "Different champions per decade", [(dlab(L, d, True), r["dec"][d]["dist"]) for d in r["decs"]], color=p["col"])
+    filas = [(dlab(L, d, True), r["dec"][d]["n"], ", ".join(f"{c(x)} ({t})" for x, t in r["dec"][d]["top"][:2]), r["dec"][d]["dist"], r["dec"][d]["nuevos"]) for d in r["decs"]]
+    h += C.tabla(("Década", "Temporadas", "Clubes con más títulos", "Campeones distintos", "Campeones nuevos") if es else ("Decade", "Seasons", "Clubs with most titles", "Different champions", "New champions"), filas)
+    mx = max(r["dec"][d]["dist"] for d in r["decs"]); mn = min(r["dec"][d]["dist"] for d in r["decs"] if r["dec"][d]["n"] >= 8)
+    dmx = [dlab(L, d) for d in r["decs"] if r["dec"][d]["dist"] == mx]; dmn = [dlab(L, d) for d in r["decs"] if r["dec"][d]["dist"] == mn and r["dec"][d]["n"] >= 8]
+    y_o = " y " if es else " and "
+    h += S.par((f"{'La década más repartida fue' if len(dmx) == 1 else 'Las décadas más repartidas fueron'} {junta(L, dmx)}, con {mx} campeones distintos; {'la más cerrada' if len(dmn) == 1 else 'las más cerradas'} (entre las de al menos ocho temporadas), {junta(L, dmn)}, con {mn}. Algunas décadas tienen menos de diez temporadas por las guerras, por el año de arranque o porque la de 2020 llega hasta 2025-26." if es else
+                f"The most open decade{'s were' if len(dmx) > 1 else ' was'} the {junta(L, dmx)}, with {mx} different champions; the most closed (among those with at least eight seasons), the {junta(L, dmn)}, with {mn}. Some decades have fewer than ten seasons because of the wars, the starting year or because the 2020s only run to 2025–26."))
+    # 5. rachas
+    h += S.h2("Las rachas más largas" if es else "The longest streaks")
+    h += C.tabla(("Club", "Títulos seguidos", "Temporadas") if es else ("Club", "Titles in a row", "Seasons"), [(c(x[0][1]), len(x), f"{temp(x[0][0])} - {temp(x[-1][0])}") for x in r["rachas"]])
+    h += S.par(("Una racha se rompe cuando otro club gana una temporada. Las temporadas sin campeón (guerras, títulos revocados) no rompen la racha en el cálculo, porque nadie más ganó en medio; en esos casos la tabla lo deja ver en las fechas." if es else
+                "A streak ends when another club wins a season. Seasons without a champion (wars, revoked titles) do not break a streak in the calculation, because nobody else won in between; in those cases the dates in the table show it."))
+    # 6. sequías
+    h += S.h2("Sequías y esperas" if es else "Droughts and waits")
+    h += C.tabla(("Club", "Entre los títulos de", "Años de espera") if es else ("Club", "Between the titles of", "Years waited"), [(c(x), f"{temp(a)} y {temp(b)}" if es else f"{temp(a)} and {temp(b)}", g) for g, x, a, b in r["gaps"]])
+    if r["espera"]:
+        h += S.par("Y los clubes con al menos dos títulos que llevan más tiempo sin ganar:" if es else "And the clubs with at least two titles who have gone longest without winning:")
+        h += C.tabla(("Club", "Títulos", "Último título", "Años sin ganar") if es else ("Club", "Titles", "Latest title", "Years without winning"), [(c(x), t, temp(y), a) for a, x, y, t in r["espera"]])
+    # 7. campeones nuevos
+    h += S.h2("Cuándo ganó cada club su primer título" if es else "When each club won its first title")
+    h += C.tabla(("Temporada", "Club", "Títulos en total") if es else ("Season", "Club", "Total titles"), [(temp(y), c(x), dict(top)[x]) for x, y in r["nuevos"]])
+    nd = sorted(r["decs"], key=lambda d: -r["dec"][d]["nuevos"])[0]
+    h += S.par((f"La década con más campeones nuevos fue {dlab(L, nd)} ({r['dec'][nd]['nuevos']}). Desde el título {del_(c(r['ult_nuevo'][0]))} en {temp(r['ult_nuevo'][1])} no ha aparecido ningún campeón nuevo en {nom}." if es else
+                f"The decade with most new champions was the {nd}s ({r['dec'][nd]['nuevos']}). Since {c(r['ult_nuevo'][0])}'s title in {temp(r['ult_nuevo'][1])} no new champion has appeared in {nom}."))
+    # 8. eras recientes
+    h += S.h2("¿Está más repartida que antes?" if es else "Is it more open than it used to be?")
+    filas = [(x["etq"][i], x["n"], x["dist"], f"{c(x['top'][0])} ({x['top'][1]})", pct(L, x["top2"], x["n"]), dec(L, x["ef"])) for x in r["eras"]]
+    filas.append(("Toda la historia" if es else "All-time", n, r["distintos"], f"{c(top[0][0])} ({top[0][1]})", pct(L, top[0][1] + top[1][1], n), dec(L, r["ef"])))
+    h += C.tabla(("Periodo", "Temporadas", "Campeones distintos", "Club con más títulos", "Peso de los dos primeros", "Nº efectivo de campeones") if es else
+                 ("Period", "Seasons", "Different champions", "Club with most titles", "Share of the top two", "Effective no. of champions"), filas)
+    mas = "más" if r["eras"][1]["ef"] < r["ef"] else "menos"
+    h += S.par((f"Comparando las últimas 20 temporadas con toda la historia, el número efectivo de campeones pasa de {dec(L, r['ef'])} a {dec(L, r['eras'][1]['ef'])}: {nom} está hoy {mas} concentrada que en el conjunto de su historia. Si quieres ver cómo queda frente a las otras grandes ligas, mira la comparativa." if es else
+                f"Comparing the last 20 seasons with the whole history, the effective number of champions goes from {dec(L, r['ef'])} to {dec(L, r['eras'][1]['ef'])}: {nom} is now {'more' if mas == 'más' else 'less'} concentrated than over its whole history. To see how it compares with the other big leagues, see the comparison."))
+    h += enlaces_ligas(L, k)
+    # 9. tabla completa
+    h += S.h2(f"Las {n} temporadas en una tabla filtrable" if es else f"All {n} seasons in a filterable table")
+    h += S.tabla_f(("Temporada", "Campeón", "Título nº del club") if es else ("Season", "Champion", "Club's title no."), [(temp(y), c(x), r["num"][j]) for j, (y, x) in reversed(list(enumerate(W)))],
+                   "Escribe un club o un año para filtrar; pulsa una cabecera para ordenar." if es else "Type a club or a year to filter; click a header to sort.")
+    if k == "ALE":
+        h += alemania_completa(L)
+    # 10. método
+    h += S.h2("Cómo hemos hecho este estudio" if es else "How we made this study")
+    hue = {"guerra": ("guerra", "war"), "revocado": ("título revocado o retirado", "title revoked or stripped"), "anulado": ("campeonato anulado", "championship annulled"), "sin adjudicar": ("título sin adjudicar", "title not awarded")}
+    huecos = P.HUECOS[k] if k != "ALE" else {y: v for y, v in P.HUECOS[k].items() if y >= 1964}
+    hz = "; ".join(f"{temp(y)} ({hue[v][i]})" for y, v in sorted(huecos.items())) or ("ninguna" if es else "none")
+    h += S.par(("Las cifras las calcula un programa a partir de la lista de campeones de cada temporada, contrastada una a una con RSSSF (la base de datos estadística de referencia) y con los recuentos oficiales de títulos de la liga y de los clubes. No hay ninguna cifra escrita a mano: si mañana cambia el palmarés, basta con añadir el campeón y regenerar la página." if es else
+                "The figures are computed by a program from the list of champions of each season, checked one by one against RSSSF (the reference statistics database) and against the official title counts of the league and the clubs. No figure is typed by hand: if the roll of honour changes, adding the champion and regenerating the page is enough."),
+               (f"Temporadas sin campeón en el periodo analizado: {hz}." if es else f"Seasons without a champion in the period analysed: {hz}.") + (" En 1921-22 la federación italiana reconoce dos campeones, por eso hay más títulos que temporadas con campeón." if es and k == "ITA" else (" In 1921–22 the Italian federation recognises two champions, so there is one more title than seasons with a champion." if k == "ITA" else "")),
+               ("El «número efectivo de campeones» es el inverso de la suma de los cuadrados de las cuotas de títulos (índice de Herfindahl): si diez clubes hubieran ganado lo mismo, valdría 10; si siempre ganara el mismo, 1." if es else
+                "The 'effective number of champions' is the inverse of the sum of the squared title shares (Herfindahl index): if ten clubs had won the same amount it would be 10; if the same club always won, 1."))
+    # 11. FAQ
+    faqs = [
+        (f"¿Quién ha ganado más veces {nom}?", f"Who has won {nom} the most times?",
+         f"{el(c(top[0][0]), True)}, con {top[0][1]} títulos; le siguen {el(c(top[1][0]))} ({top[1][1]}) y {el(c(top[2][0]))} ({top[2][1]}).", f"{c(top[0][0])}, with {top[0][1]} titles; then {c(top[1][0])} ({top[1][1]}) and {c(top[2][0])} ({top[2][1]})."),
+        (f"¿Cuántos equipos distintos han ganado {nom}?", f"How many different clubs have won {nom}?",
+         f"{r['distintos']} clubes en {n} temporadas con campeón.", f"{r['distintos']} clubs in {n} seasons with a champion."),
+        (f"¿Cuál es la racha más larga de títulos seguidos en {nom}?", f"What is the longest run of consecutive titles in {nom}?",
+         f"{len(rc)}, {del_(c(rc[0][1]))} entre {temp(rc[0][0])} y {temp(rc[-1][0])}.", f"{len(rc)}, by {c(rc[0][1])} between {temp(rc[0][0])} and {temp(rc[-1][0])}."),
+        (f"¿Quién fue el último campeón nuevo de {nom}?", f"Who was the last first-time champion of {nom}?",
+         f"{el(c(r['ult_nuevo'][0]), True)}, en {temp(r['ult_nuevo'][1])}.", f"{c(r['ult_nuevo'][0])}, in {temp(r['ult_nuevo'][1])}."),
+        (f"¿Quién ganó {nom} en 2025-26?", f"Who won {nom} in 2025–26?",
+         f"{el(c(W[-1][1]), True)}, su título número {r['num'][-1]}.", f"{c(W[-1][1])}, their title number {r['num'][-1]}."),
+    ]
+    if k == "ALE":
+        faqs.append(("¿Cuántos títulos de campeón de Alemania tiene el Bayern?", "How many German titles do Bayern have?",
+                     "35: 34 en la Bundesliga y el campeonato alemán de 1932.", "35: 34 in the Bundesliga and the 1932 German championship."))
+    if k == "ITA":
+        faqs.append(("¿Qué scudetti fueron revocados?", "Which scudetti were revoked?",
+                     "El de 1926-27 al Torino (caso Allemandi), que no se asignó, y el de 2004-05 a la Juventus por Calciopoli, que tampoco; el de 2005-06 se le retiró también a la Juventus y se asignó al Inter.",
+                     "Torino's 1926–27 title (the Allemandi case), which was not reassigned, and Juventus's 2004–05 title over Calciopoli, which was not reassigned either; the 2005–06 title was also taken from Juventus and awarded to Inter."))
+    h += C.faq(L, faqs)
+    src = (f'<a href="{p["fuente"][0]}" rel="noopener" target="_blank">{e(p["fuente"][1 + i])}</a> · '
+           f'<a href="{p["rsssf"]}" rel="noopener" target="_blank">RSSSF</a>')
+    h += f'<p class="fecha">{"Fuentes" if es else "Sources"}: {src}. {e(FECHA[i])}.</p>\n'
+    return ruta, h + pie(L)
+
+def alemania_completa(L):
+    es = L.lang == "es"; W = P.ALE; n = len(W); c = lambda x: cl(L, x); t = cuenta(W)
+    h = S.h2("El campeonato alemán completo (1903-2026)" if es else "The complete German championship (1903–2026)")
+    h += S.par((f"Antes de la Bundesliga hubo {sum(1 for y, x in W if y < 1964)} campeonatos alemanes. Sumados a las {sum(1 for y, x in W if y >= 1964)} Bundesligas dan {n} títulos repartidos entre {len(t)} clubes, muchos más que en la era de la liga única: el formato de fase final entre campeones regionales favorecía la variedad." if es else
+                f"Before the Bundesliga there were {sum(1 for y, x in W if y < 1964)} German championships. Added to the {sum(1 for y, x in W if y >= 1964)} Bundesliga seasons they make {n} titles shared among {len(t)} clubs, many more than in the single-league era: the final-round format between regional champions favoured variety."))
+    h += S.barras("Campeonatos de Alemania por club (top 12)" if es else "German championships per club (top 12)", [(c(x), v) for x, v in t[:12]], color="#991b1b")
+    h += S.tabla_f(("Temporada", "Campeón", "Competición") if es else ("Season", "Champion", "Competition"),
+                   [(temp(y), c(x), "Bundesliga" if y >= 1964 else ("Fase final" if es else "Final round")) for y, x in reversed(W)],
+                   "Escribe un club o un año para filtrar." if es else "Type a club or a year to filter.")
+    return h
+
+# ---------------------------------------------------------------- comparativa
+def calc_comp():
+    out = {}
+    for k in ORDEN:
+        W = serie(k); r = calc(k)
+        d93 = ventana(W, 1993); t93 = cuenta(d93)
+        cambios = lambda V: sum(1 for a, b in zip(V, V[1:]) if a[1] != b[1])
+        d20 = ventana(W, P.FIN - 19); d10 = ventana(W, P.FIN - 9)
+        out[k] = dict(r=r, n93=len(d93), dist93=len(t93), top93=t93[0], ef93=efectivo(d93), cambios93=cambios(d93), racha93=S.rachas(d93, lambda x: x[1])[0],
+                      dist20=len({x for y, x in d20}), top20=cuenta(d20)[0], ef20=efectivo(d20), dist10=len({x for y, x in d10}), top10=cuenta(d10)[0])
+    return out
+
+def ucl_por_liga():
+    """Copas de Europa y Champions de los clubes de cada liga (lista de curiosidades.CHAMPIONS)"""
+    m = {"ES": "ESP", "EN": "ENG", "IT": "ITA", "DE": "ALE", "FR": "FRA"}
+    t = {k: 0 for k in ORDEN}; t93 = {k: 0 for k in ORDEN}
+    for y, c in C.CHAMPIONS:
+        p = S.PAIS_C.get(c)
+        if p in m:
+            t[m[p]] += 1
+            if y >= 1993: t93[m[p]] += 1
+    return t, t93
+
+def pagina_comp(L):
+    es = L.lang == "es"; i = 0 if es else 1; p = COMP; R = calc_comp()
+    ruta = "curiosidades/" + p[L.lang] + "/"
+    h = cabecera(L, p["t"][i] + " | TIKITEXTO", p["d"][i], ruta, p["t"][i], p["ic"])
+    h = D.alinear(L, h, ruta, p[L.lang], (p["es"], p["en"]))
+    h = h.replace(L.ui["checked"], FECHA[i])
+    h = h.replace("</head>", dataset_ld(L, p["t"][i], p["d"][i], ruta, 1888, P.FIN, ["campeones distintos" if es else "different champions", "número efectivo de campeones" if es else "effective number of champions"]) + "</head>", 1)
+    c = lambda x: cl(L, x); nl = lambda k: LIGAS[k]["nom"][i]; NOM = {k: ("Premier" if k == "ENG" else ("LaLiga" if k == "ESP" else ("Serie A" if k == "ITA" else ("Bundesliga" if k == "ALE" else "Ligue 1")))) for k in ORDEN}
+    rank = lambda campo, inv=False: sorted(ORDEN, key=lambda k: ((R[k][campo][1] / R[k]["n93"]) if campo == "top93" else R[k][campo]))
+    abierta = rank("ef93")[::-1]; cerrada = rank("ef93")
+    n93 = R["ENG"]["n93"]
+    assert all(R[k]["n93"] in (n93, n93 - 1) for k in ORDEN)   # Francia: 1992-93 sin campeón
+    h += f'<div class="caja">{e(p["d"][i])}</div>\n'
+    h += S.h2("La respuesta corta" if es else "The short answer")
+    h += S.par((f"Desde 1992-93, el año en que nació la Premier League ({n93} temporadas), la liga más repartida es la <b>{NOM[abierta[0]]}</b>: han ganado {R[abierta[0]]['dist93']} clubes distintos y su número efectivo de campeones es {dec(L, R[abierta[0]]['ef93'])}. La más cerrada es la <b>{NOM[cerrada[0]]}</b>, donde {el(c(R[cerrada[0]]['top93'][0]))} ganó {R[cerrada[0]]['top93'][1]} de las {R[cerrada[0]]['n93']} ({pct(L, R[cerrada[0]]['top93'][1], R[cerrada[0]]['n93'])})." if es else
+                f"Since 1992–93, the year the Premier League was born ({n93} seasons), the most open league is <b>{NOM[abierta[0]]}</b>: {R[abierta[0]]['dist93']} different clubs have won it and its effective number of champions is {dec(L, R[abierta[0]]['ef93'])}. The most closed is the <b>{NOM[cerrada[0]]}</b>, where {c(R[cerrada[0]]['top93'][0])} won {R[cerrada[0]]['top93'][1]} of the {R[cerrada[0]]['n93']} ({pct(L, R[cerrada[0]]['top93'][1], R[cerrada[0]]['n93'])})."),
+               ("Pero «competida» se puede medir de varias formas, y no todas dan el mismo orden. Aquí van seis medidas calculadas con los palmarés completos y verificados de las cinco ligas." if es else
+                "But 'competitive' can be measured in several ways, and they do not all give the same order. Here are six measures computed from the complete, verified rolls of honour of the five leagues."))
+    # tabla resumen
+    h += S.h2(f"Las cinco ligas desde 1992-93 en una tabla" if es else "The five leagues since 1992–93 in one table")
+    filas = [(NOM[k], R[k]["dist93"], f"{c(R[k]['top93'][0])} ({R[k]['top93'][1]})", pct(L, R[k]["top93"][1], R[k]["n93"]), dec(L, R[k]["ef93"]), R[k]["cambios93"], f"{len(R[k]['racha93'])} ({c(R[k]['racha93'][0][1])})")
+             for k in abierta]
+    h += C.tabla(("Liga", "Campeones distintos", "Club con más títulos", "Peso del dominador", "Nº efectivo de campeones", "Cambios de campeón", "Racha más larga") if es else
+                 ("League", "Different champions", "Club with most titles", "Share of the leader", "Effective no. of champions", "Changes of champion", "Longest streak"), filas)
+    h += S.par(("Ordenadas de más a menos repartida según el número efectivo de campeones. «Cambios de campeón» cuenta las temporadas en las que el campeón fue distinto del de la temporada anterior: cuantos más, menos previsible es la liga." if es else
+                "Ordered from most to least open by effective number of champions. 'Changes of champion' counts the seasons in which the champion differed from the previous season's: the more there are, the less predictable the league."))
+    # 1 campeones distintos
+    h += S.h2("1. Campeones distintos" if es else "1. Different champions")
+    h += S.barras(f"Campeones distintos desde 1992-93" if es else "Different champions since 1992–93", [(NOM[k], R[k]["dist93"]) for k in rank("dist93")[::-1]], color="#2563eb")
+    h += S.par(("Es la medida más intuitiva, pero engaña un poco: una liga puede tener muchos campeones distintos y, aun así, uno que gane casi siempre. Por eso conviene mirarla junto al peso del dominador." if es else
+                "It is the most intuitive measure, but it is slightly misleading: a league can have many different champions and still have one that almost always wins. That is why it should be read alongside the weight of the leader."))
+    # 2 peso del dominador
+    h += S.h2("2. Cuánto pesa el club dominante" if es else "2. How much the dominant club weighs")
+    h += S.barras("Títulos del club dominante desde 1992-93 (%)" if es else "Titles of the dominant club since 1992–93 (%)", [(f"{NOM[k]} · {c(R[k]['top93'][0])}", round(100 * R[k]["top93"][1] / R[k]["n93"])) for k in rank("top93")], color="#dc2626")
+    # 3 número efectivo
+    h += S.h2("3. El número efectivo de campeones" if es else "3. The effective number of champions")
+    h += S.barras("Número efectivo de campeones desde 1992-93 (×10)" if es else "Effective number of champions since 1992–93 (×10)", [(NOM[k], round(10 * R[k]["ef93"])) for k in abierta], color="#0f9d58")
+    h += S.par(("Resume en una cifra cuántos clubes «de verdad» se reparten el título: es el inverso de la suma de los cuadrados de las cuotas de títulos. Si cuatro clubes hubieran ganado exactamente lo mismo, valdría 4. En la gráfica aparece multiplicado por diez para que se lea mejor (35 = 3,5)." if es else
+                "It sums up in one figure how many clubs 'really' share the title: it is the inverse of the sum of the squared title shares. If four clubs had won exactly the same, it would be 4. In the chart it is multiplied by ten for readability (35 = 3.5)."))
+    # 4 ventanas
+    h += S.h2("4. ¿Y en los últimos años?" if es else "4. And in recent years?")
+    filas = [(NOM[k], R[k]["dist20"], f"{c(R[k]['top20'][0])} ({R[k]['top20'][1]})", dec(L, R[k]["ef20"]), R[k]["dist10"], f"{c(R[k]['top10'][0])} ({R[k]['top10'][1]})") for k in sorted(ORDEN, key=lambda k: -R[k]["ef20"])]
+    h += C.tabla(("Liga", "Campeones distintos (20 temp.)", "Dominador (20 temp.)", "Nº efectivo (20 temp.)", "Campeones distintos (10 temp.)", "Dominador (10 temp.)") if es else
+                 ("League", "Different champions (20 seasons)", "Leader (20 seasons)", "Effective no. (20 seasons)", "Different champions (10 seasons)", "Leader (10 seasons)"), filas)
+    a20 = max(ORDEN, key=lambda k: R[k]["ef20"]); c20 = min(ORDEN, key=lambda k: R[k]["ef20"])
+    h += S.par((f"En las últimas 20 temporadas (2006-07 a 2025-26) la más repartida es la {NOM[a20]} ({dec(L, R[a20]['ef20'])}) y la más cerrada, la {NOM[c20]} ({dec(L, R[c20]['ef20'])})." if es else
+                f"Over the last 20 seasons (2006–07 to 2025–26) the most open is the {NOM[a20]} ({dec(L, R[a20]['ef20'])}) and the most closed, the {NOM[c20]} ({dec(L, R[c20]['ef20'])})."))
+    # 5 toda la historia
+    h += S.h2("5. Toda la historia" if es else "5. The whole history")
+    filas = [(NOM[k], R[k]["r"]["n"], R[k]["r"]["distintos"], f"{c(R[k]['r']['tit'][0][0])} ({R[k]['r']['tit'][0][1]})", dec(L, R[k]["r"]["ef"]), f"{c(R[k]['r']['ult_nuevo'][0])} ({temp(R[k]['r']['ult_nuevo'][1])})")
+             for k in sorted(ORDEN, key=lambda k: -R[k]["r"]["ef"])]
+    h += C.tabla(("Liga", "Temporadas", "Campeones distintos", "Club con más títulos", "Nº efectivo", "Último campeón nuevo") if es else
+                 ("League", "Seasons", "Different champions", "Club with most titles", "Effective no.", "Last first-time champion"), filas)
+    h += S.par(("Ojo con las fechas: la liga inglesa empezó en 1888-89 y la Bundesliga en 1963-64, así que las cifras de toda la historia no comparan periodos iguales. Por eso la comparación principal de esta página usa el mismo periodo para las cinco ligas (desde 1992-93)." if es else
+                "Mind the dates: the English league started in 1888–89 and the Bundesliga in 1963–64, so the all-time figures do not compare equal periods. That is why the main comparison on this page uses the same period for all five leagues (since 1992–93)."))
+    # 6 ultimo nuevo
+    h += S.h2("6. ¿Cuánto hace que no sale un campeón nuevo?" if es else "6. How long since a new champion appeared?")
+    orden_n = sorted(ORDEN, key=lambda k: -R[k]["r"]["ult_nuevo"][1])
+    h += S.lista([(f"<b>{NOM[k]}</b>: {c(R[k]['r']['ult_nuevo'][0])} en {temp(R[k]['r']['ult_nuevo'][1])} (hace {P.FIN - R[k]['r']['ult_nuevo'][1]} temporadas)." if es else
+                   f"<b>{NOM[k]}</b>: {c(R[k]['r']['ult_nuevo'][0])} in {temp(R[k]['r']['ult_nuevo'][1])} ({P.FIN - R[k]['r']['ult_nuevo'][1]} seasons ago).") for k in orden_n])
+    ultn = orden_n[0]
+    h += S.par((f"Una paradoja: la liga más cerrada por reparto del título, la {NOM[ultn]}, es la que ha tenido el campeón nuevo más reciente. Que el dominador gane casi siempre no impide que, de vez en cuando, aparezca un campeón inesperado." if es else
+                f"A paradox: the league that is most closed by title spread, the {NOM[ultn]}, is the one with the most recent first-time champion. A dominant club winning almost every year does not stop an unexpected champion from appearing now and then.") if ultn == cerrada[0] else "")
+    # Europa
+    t, t93 = ucl_por_liga()
+    h += S.h2("Bonus: ¿la liga más competida es también la más fuerte en Europa?" if es else "Bonus: is the most competitive league also the strongest in Europe?")
+    h += C.tabla(("Liga", "Copas de Europa y Champions de sus clubes", "Desde 1992-93") if es else ("League", "European Cups and Champions Leagues of its clubs", "Since 1992–93"), [(NOM[k], t[k], t93[k]) for k in sorted(ORDEN, key=lambda k: -t[k])])
+    clubs_ucl = {k: len({c_ for y_, c_ in C.CHAMPIONS if S.PAIS_C.get(c_) == {"ESP": "ES", "ENG": "EN", "ITA": "IT", "ALE": "DE", "FRA": "FR"}[k]}) for k in ORDEN}
+    eu1 = max(ORDEN, key=lambda k: t[k]); euc = max(ORDEN, key=lambda k: clubs_ucl[k])
+    assert eu1 == "ESP" and euc == "ENG"
+    h += S.par((f"No necesariamente. La {NOM[eu1]}, una de las más concentradas en su campeonato, es la que más títulos europeos suma ({t[eu1]}), pero los ganaron solo {clubs_ucl[eu1]} clubes. Los {t[euc]} de la liga inglesa se reparten entre {clubs_ucl[euc]} clubes distintos, el máximo de las cinco. La Copa de Europa mide la fuerza de los mejores; el reparto del título nacional mide la igualdad entre todos, y son cosas distintas." if es else
+                f"Not necessarily. {NOM[eu1]}, one of the most concentrated domestically, has the most European titles ({t[eu1]}), but only {clubs_ucl[eu1]} clubs won them. England's {t[euc]} are shared among {clubs_ucl[euc]} different clubs, the most of the five. The European Cup measures the strength of the best clubs; the spread of the domestic title measures equality among all of them, and they are different things."))
+    h += S.h2("Los estudios de cada liga" if es else "The study of each league")
+    h += S.lista([f'<a href="{L.url("curiosidades/" + LIGAS[k][L.lang] + "/")}">{e(LIGAS[k]["t"][i])}</a>' for k in ORDEN])
+    h += S.h2("Cómo hemos hecho esta comparativa" if es else "How we made this comparison")
+    h += S.par(("Usamos los palmarés completos de las cinco ligas (contrastados con RSSSF y con los recuentos oficiales). En Alemania solo cuenta la Bundesliga (desde 1963-64), porque antes el campeón salía de una fase final entre campeones regionales. En la liga inglesa se cuentan juntas la First Division y la Premier League, que son la misma máxima categoría. Las Copas de Europa salen de nuestra lista de campeones de la Copa de Europa y la Champions League, contrastada con UEFA.com." if es else
+                "We use the complete rolls of honour of the five leagues (checked against RSSSF and the official title counts). In Germany only the Bundesliga counts (since 1963–64), because before that the champion came from a final round between regional champions. In England the First Division and the Premier League are counted together, as they are the same top division. The European Cups come from our list of European Cup and Champions League winners, checked against UEFA.com."))
+    h += C.faq(L, [
+        ("¿Cuál es la liga más competida de Europa?", "Which is the most competitive league in Europe?",
+         f"Por reparto del título desde 1992-93, la {NOM[abierta[0]]}: {R[abierta[0]]['dist93']} campeones distintos y un número efectivo de campeones de {dec(L, R[abierta[0]]['ef93'])}, el más alto de las cinco grandes ligas.",
+         f"By how widely the title is shared since 1992–93, the {NOM[abierta[0]]}: {R[abierta[0]]['dist93']} different champions and an effective number of champions of {dec(L, R[abierta[0]]['ef93'])}, the highest of the big five leagues."),
+        ("¿Cuál es la liga menos competida de las cinco grandes?", "Which is the least competitive of the big five leagues?",
+         f"La {NOM[cerrada[0]]}: {el(c(R[cerrada[0]]['top93'][0]))} ha ganado {R[cerrada[0]]['top93'][1]} de los {R[cerrada[0]]['n93']} títulos desde 1992-93.",
+         f"The {NOM[cerrada[0]]}: {c(R[cerrada[0]]['top93'][0])} have won {R[cerrada[0]]['top93'][1]} of the {R[cerrada[0]]['n93']} titles since 1992–93."),
+        ("¿Qué liga ha tenido más campeones distintos?", "Which league has had the most different champions?",
+         f"Desde 1992-93, la {NOM[rank('dist93')[-1]]} ({R[rank('dist93')[-1]]['dist93']}). En toda su historia, la liga inglesa ({R['ENG']['r']['distintos']} desde 1888-89).",
+         f"Since 1992–93, the {NOM[rank('dist93')[-1]]} ({R[rank('dist93')[-1]]['dist93']}). Over its whole history, the English league ({R['ENG']['r']['distintos']} since 1888–89)."),
+        ("¿Qué es el número efectivo de campeones?", "What is the effective number of champions?",
+         "Una medida de concentración: el inverso de la suma de los cuadrados de las cuotas de títulos. Dice cuántos campeones con el mismo número de títulos darían un reparto igual de concentrado que el real.",
+         "A concentration measure: the inverse of the sum of the squared title shares. It tells how many champions with the same number of titles would give a split as concentrated as the real one."),
+    ])
+    h += f'<p class="fecha">{"Fuentes" if es else "Sources"}: RSSSF, LaLiga, Premier League, Lega Serie A, Bundesliga (DFL), Ligue 1 (LFP) y UEFA.com. {e(FECHA[i])}.</p>\n'
+    return ruta, h + pie(L)
+
+if __name__ == "__main__":
+    out = []
+    for lg in LANGS:
+        L = Idioma(lg)
+        pags = [pagina_liga(L, k) for k in ORDEN] + [pagina_comp(L)]
+        for ruta, cont in pags:
+            cont = C.con_huecos(L, cont)
+            d = os.path.join(C.RAIZ, L.prefix + ruta); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(cont)
+            out.append(L.prefix + ruta)
+    print(len(out), "páginas"); print("\n".join(out))
