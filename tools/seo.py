@@ -243,7 +243,10 @@ for _l in ("es", "en"):
     _t = _JT[_l]
     for g in _jd.J:
         _ul = lambda xs: "<ul>" + "".join("<li>%s</li>" % esc(x) for x in xs) + "</ul>"
-        _otros = "".join('<li><a href="../%s/">%s</a></li>' % (o[_l], esc(o[_l + "_h1"])) for o in _jd.J if o is not g)
+        # solo 6 juegos del mismo tipo (letras, 3D/dinámicos o mapas): la lista completa de 20 títulos repetida en cada guía era casi la mitad de su texto
+        _tipo = lambda x: "mapas" if x["modo"] in ("mapas", "zoomout", "brujula", "rutacrack", "encuentrapais") else ("din" if x["modo"] in ("penaltis", "tirolibre", "slalom", "toques", "pinball", "chapas") else "letras")
+        _vec = [o for o in _jd.J if o is not g and _tipo(o) == _tipo(g)][:6]
+        _otros = "".join('<li><a href="../%s/">%s</a></li>' % (o[_l], esc(o[_l + "_h1"])) for o in _vec)
         _bl = "<h2>%s</h2>%s<h2>%s</h2>%s<h2>%s</h2><ul class=\"g\">%s<li><a href=\"../\">%s</a></li></ul>" % (_t[1], _ul(g[_l + "_reglas"]), _t[2], _ul(g[_l + "_cons"]), _t[3], _otros, _t[4])
         _ruta = _JSL[_l][1](g)
         _migas = [("TIKITEXTO", DOM + ("" if _l == "es" else "en/")), (_t[5], DOM + _JSL[_l][0]), (g[_l + "_h1"], DOM + _ruta)]
