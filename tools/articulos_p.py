@@ -114,8 +114,8 @@ GUIA = dict(
             "Las cinco grandes ligas —LaLiga en España, la Premier League en Inglaterra, la Serie A en Italia, la Bundesliga en Alemania y la Ligue 1 en Francia— se juegan con el mismo sistema básico: todos los equipos se enfrentan dos veces, una en casa y otra fuera, y gana el que más puntos suma al final. Cada victoria vale tres puntos, el empate uno y la derrota ninguno. Inglaterra adoptó los tres puntos en 1981 y el resto de grandes ligas lo hizo a mediados de los noventa, después de que la FIFA lo usara en el Mundial de 1994.",
             "Todas tienen ascensos y descensos con su segunda división y reparten plazas para las competiciones de la UEFA (Champions League, Europa League y Conference League) según la posición final. Lo que cambia de una a otra es el tamaño, la forma de descender y algunos detalles del calendario y del reglamento.",
         ]),
-        ("Cuántos equipos juega cada liga", [
-            "LaLiga, la Premier League y la Serie A tienen 20 equipos, así que cada uno juega 38 jornadas. La Bundesliga tiene 18 desde 1965-66 y juega 34 jornadas. La Ligue 1 también tiene 18 equipos y 34 jornadas desde la temporada 2023-24; antes eran 20.",
+        ("Cuántos equipos juegan en cada liga", [
+            "LaLiga, la Premier League y la Serie A tienen 20 equipos, así que cada uno juega 38 jornadas. La Bundesliga tiene 18 desde 1965-66 (salvo en 1991-92, cuando fueron 20 para acoger a dos clubes del Este) y juega 34 jornadas. La Ligue 1 también tiene 18 equipos y 34 jornadas desde la temporada 2023-24; antes eran 20.",
             "Esa diferencia importa más de lo que parece: con menos partidos de liga, los clubes alemanes y franceses tienen algo más de margen en el calendario, y con menos equipos cada partido pesa más en la clasificación. A cambio, los estadios juegan menos fechas en casa y los ingresos por taquilla de liga son menores.",
         ]),
         ("Cuántos descienden y cómo son las promociones", [

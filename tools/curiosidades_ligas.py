@@ -221,7 +221,7 @@ def pagina_liga(L, k):
         ((f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> y {el(c(top[1][0]))[:3]}<b>{c(top[1][0])}</b> comparten el récord con {top[0][1]} títulos cada uno de los {n} ({pct(L, top[0][1], n)} cada uno); {el(c(top[2][0]))} es tercero con {top[2][1]}." if es else
           f"<b>{c(top[0][0])}</b> and <b>{c(top[1][0])}</b> share the record with {top[0][1]} titles each out of {n} ({pct(L, top[0][1], n)} each); {c(top[2][0])} are third with {top[2][1]}.") if top[0][1] == top[1][1] else
          (f"{el(c(top[0][0]), True)[:3]}<b>{c(top[0][0])}</b> tiene {top[0][1]} de los {n} títulos ({pct(L, top[0][1], n)}); {el(c(top[1][0]))} le sigue con {top[1][1]} y {el(c(top[2][0]))} con {top[2][1]}." if es else
-          f"<b>{c(top[0][0])}</b> holds {top[0][1]} of the {n} titles ({pct(L, top[0][1], n)}); {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}.")),
+          f"<b>{c(top[0][0])}</b> hold {top[0][1]} of the {n} titles ({pct(L, top[0][1], n)}); {c(top[1][0])} follow with {top[1][1]} and {c(top[2][0])} with {top[2][1]}.")),
         (f"Solo <b>{r['distintos']} clubes</b> han sido campeones en {n} temporadas; los dos primeros suman {top[0][1] + top[1][1]} títulos ({pct(L, top[0][1] + top[1][1], n)})." if es else
          f"Only <b>{r['distintos']} clubs</b> have been champions in {n} seasons; the top two account for {top[0][1] + top[1][1]} titles ({pct(L, top[0][1] + top[1][1], n)})."),
         (f"La racha más larga es de <b>{len(rc)} títulos seguidos</b>: {el(c(rc[0][1]))}, de {temp(rc[0][0])} a {temp(rc[-1][0])}." if es else

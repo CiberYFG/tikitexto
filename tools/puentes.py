@@ -29,6 +29,7 @@ PUENTES = {}
 PUENTES["clases/como-funciona-una-liga/"] = "articulos/formatos-de-competicion-liga-copa-y-playoff/"
 PUENTES["clases/reglas-basicas-del-futbol/"] = "articulos/reglas-basicas-del-futbol-para-principiantes/"
 PUENTES["clases/saques-banda-meta-esquina/"] = "clases/"
+PUENTES["clases/el-portero-reglas-y-funciones/"] = "articulos/historia-y-evolucion-del-portero/"  # 404 visto en Cloudflare el 29-nov-2026
 for s in CLASES_EN: PUENTES["en/classes/" + s + "/"] = "en/classes/"
 PUENTES["juegos/el-que-gana-se-queda-futbol/"] = "juegos/"  # juego retirado el 26-nov-2026
 PUENTES["en/games/football-winner-stays-on-game/"] = "en/games/"

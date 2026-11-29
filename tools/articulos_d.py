@@ -125,6 +125,10 @@ PAISES_BALON = dict(
     relac=["como-se-elige-el-balon-de-oro", "premios-individuales-futbol-diferencias", "balon-de-oro-ganadores"],
     faq=[("¿Qué país tiene más Balones de Oro?", "", "Argentina y Francia, con ocho cada una. Portugal, Alemania y Países Bajos tienen siete.", ""),
          ("¿Cuántos Balones de Oro tiene España?", "", "Cuatro: Di Stéfano (1957 y 1959), Luis Suárez (1960) y Rodri (2024).", ""),
+        ("¿Cuántos Balones de Oro tiene Inglaterra?", "", "Seis: Stanley Matthews (1956), Bobby Charlton (1966), Kevin Keegan (1978 y 1979), Michael Owen (2001) y Harry Kane (2026).", ""),
+        ("¿Cuántos Balones de Oro tiene Francia?", "", "Ocho: Raymond Kopa (1958), Michel Platini (1983, 1984 y 1985), Jean-Pierre Papin (1991), Zinedine Zidane (1998), Karim Benzema (2022) y Ousmane Dembélé (2025).", ""),
+        ("¿Cuántos Balones de Oro tiene Alemania?", "", "Siete: Gerd Müller (1970), Franz Beckenbauer (1972 y 1976), Karl-Heinz Rummenigge (1980 y 1981), Lothar Matthäus (1990) y Matthias Sammer (1996).", ""),
+        ("¿Cuántos Balones de Oro tiene Portugal?", "", "Siete: Eusébio (1965), Luís Figo (2000) y Cristiano Ronaldo (2008, 2013, 2014, 2016 y 2017).", ""),
          ("¿Quién fue el primer no europeo en ganar el Balón de Oro?", "", "El liberiano George Weah, en 1995.", "")],
 )
 
