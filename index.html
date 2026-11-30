@@ -1811,9 +1811,8 @@ html.vs-abierto { overflow: hidden; }
 .vs__luna { z-index: 0; border-radius: 50%; background: none; }
 .vs__luna:focus { outline: none; }
 .vs__luna:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.vs__lunaI { display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .6) 0, rgba(255, 255, 255, 0) 36%), radial-gradient(circle at 63% 38%, rgba(86, 92, 130, .55) 0 7%, transparent 8%), radial-gradient(circle at 29% 64%, rgba(86, 92, 130, .5) 0 10%, transparent 11%), radial-gradient(circle at 71% 73%, rgba(86, 92, 130, .5) 0 6%, transparent 7%), radial-gradient(circle at 49% 19%, rgba(86, 92, 130, .42) 0 4%, transparent 5%), radial-gradient(circle at 36% 30%, #f6f3e8 0, #cfd0e2 52%, #747aa0 100%);
-  box-shadow: inset -12px -14px 26px rgba(18, 22, 62, .62), 0 0 30px rgba(190, 200, 255, .32), 0 0 90px rgba(150, 140, 255, .22); }
+.vs__lunaI { display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite; box-shadow: 0 0 22px rgba(215, 222, 255, .55), 0 0 70px rgba(165, 150, 255, .4), 0 0 140px rgba(120, 110, 255, .22); }
+.vs__lunaI canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
 .vs__luna:hover .vs__lunaI, .vs__luna:focus-visible .vs__lunaI, .vs__luna.vs--resalta .vs__lunaI { filter: brightness(1.12); transform: scale(1.06); }
 .vs__chip { z-index: 4; width: max-content; max-width: min(190px, 46vw); padding: calc(9px * var(--vs-k, 1)) calc(13px * var(--vs-k, 1)) calc(10px * var(--vs-k, 1)); border-radius: 20px; background: linear-gradient(160deg, rgba(8, 12, 34, .82), rgba(8, 12, 34, .6)); border: 2px solid #b9a7ff; box-shadow: 0 8px 26px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 24px rgba(185, 167, 255, .45); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: box-shadow .2s, scale .2s; }
 .vs__chip:hover, .vs__chip:focus-visible, .vs__chip.vs--resalta { scale: 1.07; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 40px #b9a7ff; }
@@ -10269,7 +10268,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest && e.
       <button type="button" class="vs__lado vs__lado--mapas" data-vs="mapas">
         <span class="vs__in"><i class="vs__ico vs__ico--m" aria-hidden="true">📍</i><b>Juegos de mapas</b><small>Clava el sitio</small><span class="vs__nuevo">NUEVO</span></span>
       </button>
-      <button type="button" class="vs__luna" data-luna aria-label="Tycoon: próximamente" data-no-t><span class="vs__lunaI"></span></button>
+      <button type="button" class="vs__luna" data-luna aria-label="Tycoon: próximamente" data-no-t><span class="vs__lunaI"><canvas width="160" height="160" aria-hidden="true"></canvas></span></button>
       <button type="button" class="vs__chip" data-luna>
         <span class="vs__in"><b>Tycoon</b><small>Gestiona tu club</small><span class="vs__nuevo vs__pronto">PRÓXIMAMENTE</span></span>
       </button>

@@ -145,31 +145,84 @@
 
   /* ---------- la luna (tycoon, de momento «próximamente») ----------
      Horizontal: detrás de la esquina superior derecha del globo, con la etiqueta a su derecha.
-     Vertical: detrás del borde inferior derecho, con la etiqueta justo debajo (fuera del globo, para no tocar las tres etiquetas que orbitan). */
+     Vertical: en una banda propia entre el título y el globo, arriba a la derecha, con la etiqueta a su izquierda (así no la tapan ni el aviso de cookies ni la barra del navegador). */
   function colocaLuna() {
     if (!luna || !chip) return;
-    var ancho = E.W / E.H >= 1.05, R = E.R, mr, mx, my, cw, ch, cxp, cyp, fuera;
+    var ancho = E.W / E.H >= 1.05, R = E.R, mr, mx, my, cw, ch, cxp, cyp;
     chip.classList.remove("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight;
     if (!cw) return;
     if (ancho) {
-      mr = clamp(R * 0.2, 24, 80); mx = E.base.x + R * 0.86; my = Math.max(mr + 8, E.base.y - R * 0.78);
+      mr = clamp(R * 0.24, 26, 90); mx = E.base.x + R * 0.86; my = Math.max(mr + 8, E.base.y - R * 0.78);
       cxp = mx + mr + 10 + cw / 2; cyp = my;
       if (cxp + cw / 2 > E.W - 6) {
         chip.classList.add("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight; cxp = mx + mr + 8 + cw / 2;
         if (cxp + cw / 2 > E.W - 6) { cxp = E.W - 6 - cw / 2; cyp = my + mr + 8 + ch / 2; }
       }
     } else {
-      mr = clamp(R * 0.2, 22, 64); mx = E.base.x + R * 0.62; my = E.base.y + R * 0.98; cyp = my + mr + 8 + ch / 2;
-      if (cyp + ch / 2 > E.H - 6) { chip.classList.add("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight; cyp = my + mr + 8 + ch / 2; }
-      fuera = cyp + ch / 2 - (E.H - 6);
-      if (fuera > 0) { mr = Math.max(18, mr - fuera); my = E.base.y + R * 0.98; cyp = my + mr + 6 + ch / 2; if (cyp + ch / 2 > E.H - 4) cyp = E.H - 4 - ch / 2; }
-      cxp = clamp(mx, 6 + cw / 2, E.W - 6 - cw / 2);
+      mr = E.mr || clamp(R * 0.25, 24, 60); mx = E.W - 14 - mr; my = E.top + 4 + mr;
+      if (ch > 2 * mr + 10) { chip.classList.add("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight; }
+      cxp = Math.max(6 + cw / 2, mx - mr - 10 - cw / 2); cyp = my;
     }
     luna.style.width = luna.style.height = (2 * mr).toFixed(1) + "px";
     luna.style.transform = "translate3d(" + (mx - mr).toFixed(1) + "px," + (my - mr).toFixed(1) + "px,0)";
     chip.style.transform = "translate3d(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px,0) translate(-50%,-50%)";
+    pintaLuna(2 * mr * Math.min(window.devicePixelRatio || 1, 2));
     E.luna = { x: mx, y: my, r: mr, cx: cxp, cy: cyp, w: cw, h: ch, mini: chip.classList.contains("vs--mini") };
   }
+
+  /* ---------- luna: textura procedural (mares oscuros, cráteres con borde, luz desde arriba a la izquierda y tenue luz de la Tierra en la sombra) ---------- */
+  var lunaN = 0;
+  function pintaLuna(px) {
+    var c = luna && luna.querySelector("canvas"), N = clamp(Math.round(px), 64, 240);
+    if (!c || N === lunaN) return;
+    var g = null; try { g = c.getContext("2d"); } catch (e) {}
+    if (!g) return;
+    lunaN = N; c.width = N; c.height = N;
+    var img = g.createImageData(N, N), d = img.data, half = N / 2, i, j, x, y, r2, nx, ny, nz, k, t, m, a, dep, rim, dd, lit, I, al, cr, cg, cb, f, p;
+    function h3(x, y, z) { var n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return n - Math.floor(n); }
+    function vn(x, y, z) {
+      var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+      xf = xf * xf * (3 - 2 * xf); yf = yf * yf * (3 - 2 * yf); zf = zf * zf * (3 - 2 * zf);
+      var a0 = h3(xi, yi, zi), a1 = h3(xi + 1, yi, zi), b0 = h3(xi, yi + 1, zi), b1 = h3(xi + 1, yi + 1, zi),
+          c0 = h3(xi, yi, zi + 1), c1 = h3(xi + 1, yi, zi + 1), e0 = h3(xi, yi + 1, zi + 1), e1 = h3(xi + 1, yi + 1, zi + 1);
+      return (a0 + (a1 - a0) * xf) * (1 - yf) * (1 - zf) + (b0 + (b1 - b0) * xf) * yf * (1 - zf) + (c0 + (c1 - c0) * xf) * (1 - yf) * zf + (e0 + (e1 - e0) * xf) * yf * zf;
+    }
+    function fbm(x, y, z) { var s = 0, am = 0.5, fr = 1, q; for (q = 0; q < 4; q++) { s += am * vn(x * fr, y * fr, z * fr); fr *= 2; am *= 0.5; } return s; }
+    function ss(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+    var sd = 11;
+    function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    var cra = [], nc = 150, zz, ph, rr;
+    for (i = 0; i < nc; i++) {
+      zz = rnd() * 2 - 1; ph = rnd() * TAU; rr = Math.sqrt(1 - zz * zz);
+      f = i < 26 ? 0.05 + 0.16 * Math.pow(rnd(), 1.8) : 0.014 + 0.04 * rnd();
+      cra.push({ x: rr * Math.cos(ph), y: rr * Math.sin(ph), z: zz, r: f, c: Math.cos(f * 1.35) });
+    }
+    var lx = -0.55, ly = -0.6, lz = 0.58, ln = Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= ln; ly /= ln; lz /= ln;
+    for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
+      x = (i + 0.5 - half) / half; y = (j + 0.5 - half) / half; r2 = x * x + y * y;
+      al = clamp((1 - Math.sqrt(r2)) * half, 0, 1);
+      p = (j * N + i) * 4;
+      if (al <= 0) { d[p + 3] = 0; continue; }
+      nz = Math.sqrt(Math.max(0, 1 - r2)); nx = x; ny = y;
+      m = ss(0.5, 0.6, fbm(nx * 1.3 + 3.1, ny * 1.3 + 1.7, nz * 1.3 + 5.2));
+      a = 0.84 - 0.3 * m + 0.2 * (fbm(nx * 7 + 9, ny * 7 + 2, nz * 7 + 4) - 0.5);
+      dep = 0; rim = 0;
+      for (k = 0; k < nc; k++) {
+        f = nx * cra[k].x + ny * cra[k].y + nz * cra[k].z;
+        if (f < cra[k].c) continue;
+        t = Math.acos(f > 1 ? 1 : f) / cra[k].r;
+        if (t < 1) dep += (1 - t * t) * (k < 26 ? 0.2 : 0.12);
+        if (t > 0.78 && t < 1.3) rim += Math.exp(-Math.pow((t - 1.02) / 0.14, 2)) * (k < 26 ? 0.2 : 0.1);
+      }
+      a = clamp(a - dep + rim, 0.18, 1.1);
+      dd = nx * lx + ny * ly + nz * lz; lit = ss(-0.14, 0.55, dd);
+      I = (0.05 + 1.0 * Math.pow(lit, 0.85)) * (0.8 + 0.2 * Math.pow(nz, 0.4));
+      cr = 238 * a * I + 22 * (1 - lit); cg = 233 * a * I + 30 * (1 - lit); cb = 219 * a * I + 66 * (1 - lit);
+      d[p] = cr > 255 ? 255 : cr; d[p + 1] = cg > 255 ? 255 : cg; d[p + 2] = cb > 255 ? 255 : cb; d[p + 3] = (al * 255) | 0;
+    }
+    g.putImageData(img, 0, 0);
+  }
+
   function avisoLuna() {
     if (!aviso || E.sel) return;
     aviso.hidden = false; clearTimeout(E.avisoT);
@@ -183,8 +236,12 @@
     /* si el aviso de cookies ocupa la parte baja, el globo cabe entero por encima (solo si queda sitio suficiente) */
     if (rb && rb.height > 0 && rb.top > E.H * 0.4 && rb.top < E.H) { b2 = E.H - rb.top + 8; if (E.H - top - b2 >= 0.58 * E.H) bot = Math.max(bot, b2); }
     libre = E.H - top - bot;
-    E.D = Math.max(180, Math.min(E.W * (ancho ? 0.96 : 0.98), libre)); E.R = E.D / 2;
-    E.base = { x: E.W / 2, y: top + (ancho ? libre / 2 : (libre - E.D) * 0.3 + E.D / 2) };
+    /* en vertical la luna ocupa una banda propia entre el título y el globo (arriba a la derecha, siempre visible) */
+    var banda = 0, R0;
+    if (!ancho) { R0 = Math.min(E.W * 0.98, libre - 100) / 2; E.mr = clamp(R0 * 0.25, 24, 60); banda = 2 * E.mr + 14; }
+    E.top = top;
+    E.D = Math.max(180, Math.min(E.W * (ancho ? 0.96 : 0.98), libre - banda)); E.R = E.D / 2;
+    E.base = { x: E.W / 2, y: top + (ancho ? libre / 2 : banda + Math.max(0, libre - banda - E.D) * 0.3 + E.D / 2) };
     E.k = clamp(E.D / 520, 0.6, 1.12); E.rho = 0.6;
     sp.style.setProperty("--vs-k", E.k.toFixed(3));
     sp.classList.toggle("vs--compacto", ancho && E.H < 480);
