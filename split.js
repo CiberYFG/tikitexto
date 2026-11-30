@@ -42,7 +42,7 @@
     abierto: false, W: 0, H: 0, D: 0, R: 0, k: 1, rho: 0.6, base: { x: 0, y: 0 }, cx: 0, cy: 0,
     spin: 0, vel: 0, auto: 0.052, hover: null, foco: null, drag: null, ptr: { x: 0, y: 0, on: false },
     p: 1, t0: 0, sel: null, selT0: 0, fin: false, raf: 0, last: 0, timers: [], bri: [1, 1, 1], briT: [1, 1, 1],
-    pos: {}, anclas: {}, luna: null, avisoT: 0, tierra: false, tierraCargando: false, coste: 0, lentos: 0, nMax: 460, estT: 0, fuga: null
+    pos: {}, anclas: {}, luna: null, avisoT: 0, tierra: false, tierraCargando: false, coste: 0, lentos: 0, nMax: 760, estT: 0, fuga: null
   };
   var TEX = new Uint8Array(1024 * 512);
   var LR = new Uint8Array(48), LG = new Uint8Array(48), LB = new Uint8Array(48);
@@ -70,38 +70,40 @@
   /* ---------- precálculo por píxel (se rehace solo si cambia el tamaño) ---------- */
   function prepara(N) {
     var half = N / 2, tot = N * N, P = new Int32Array(tot), BC = new Float32Array(tot), RW = new Int32Array(tot), SH = new Uint16Array(tot);
-    var RR = new Float32Array(tot), RIM = new Uint8Array(tot), GR = new Uint8Array(tot), n = 0, iy, ix, x, y, r2, r, z, ang, phi, row, d, sh, dpx, q, anillos = [], lx, ly, lz, ln;
+    var RF = new Float32Array(tot), RR = new Float32Array(tot), RIM = new Uint8Array(tot), GR = new Uint8Array(tot), n = 0, iy, ix, x, y, r2, r, z, ang, phi, row, d, sh, dpx, q, anillos = [], lx, ly, lz, ln;
     for (q = 15; q < 90; q += 15) anillos.push(Math.cos(q * Math.PI / 180));
     lx = -0.42; ly = -0.5; lz = 0.76; ln = Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= ln; ly /= ln; lz /= ln;
     for (iy = 0; iy < N; iy++) for (ix = 0; ix < N; ix++) {
       x = (ix + 0.5 - half) / half; y = (iy + 0.5 - half) / half; r2 = x * x + y * y;
       if (r2 > 1) continue;
       r = Math.sqrt(r2); z = Math.sqrt(1 - r2); ang = Math.atan2(y, x); phi = Math.asin(z);
-      row = Math.min(255, ((1 - phi / (Math.PI / 2)) * 256) | 0);
+      row = Math.max(0, Math.min(254.999, (1 - phi / (Math.PI / 2)) * 256 - 0.5));
       d = x * lx + y * ly + z * lz; if (d < 0) d = 0;
       sh = (0.4 + 0.72 * d) * (0.62 + 0.38 * Math.pow(z, 0.45));
-      P[n] = iy * N + ix; BC[n] = -ang / TAU * 1024; RW[n] = row * 1024; SH[n] = Math.min(330, (sh * 256) | 0);
+      P[n] = iy * N + ix; BC[n] = -ang / TAU * 1024; RW[n] = (row | 0) * 1024; RF[n] = row - (row | 0); SH[n] = Math.min(330, (sh * 256) | 0);
       RIM[n] = (Math.pow(1 - z, 3) * 110) | 0; RR[n] = r * half;
       dpx = 9; for (q = 0; q < anillos.length; q++) dpx = Math.min(dpx, Math.abs(r - anillos[q]) * half);
       GR[n] = dpx < 0.75 ? 1 : 0;
       n++;
     }
     cv.width = N; cv.height = N;
-    G.N = N; G.cnt = n; G.P = P; G.BC = BC; G.RW = RW; G.SH = SH; G.RR = RR; G.RIM = RIM; G.GR = GR;
+    G.N = N; G.cnt = n; G.P = P; G.BC = BC; G.RW = RW; G.SH = SH; G.RR = RR; G.RF = RF; G.RIM = RIM; G.GR = GR;
     G.img = ctx.createImageData(N, N); G.u32 = new Uint32Array(G.img.data.buffer);
   }
 
   /* ---------- dibujo del globo ---------- */
   function renderGlobo(spin) {
     if (!G.N) return;
-    var cnt = G.cnt, P = G.P, BC = G.BC, RW = G.RW, SH = G.SH, RR = G.RR, RIM = G.RIM, GR = G.GR, u = G.u32;
+    var cnt = G.cnt, P = G.P, BC = G.BC, RW = G.RW, RF = G.RF, SH = G.SH, RR = G.RR, RIM = G.RIM, GR = G.GR, u = G.u32;
     var off = mod1024(OFF0 - spin * 1024 / TAU), sw = Math.max(1.4, G.N / 150), sw5 = sw * 5;
-    var k, lc, rc, f, ri, fr, d, px, L, j, s, r, g, b, a, q;
+    var k, lc, rc, f, ri, fr, d, px, L, j, s, r, g, b, a, q, i0, i1, fx, fy, w0, t0, t1;
     for (k = 0; k < cnt; k++) {
       lc = BC[k] + off; if (lc < 0) lc += 1024; else if (lc >= 1024) lc -= 1024;
       rc = lc - COL0; if (rc < 0) rc += 1024;
       f = rc * 0.0029296875; ri = f | 0; fr = f - ri; d = fr < 0.5 ? fr : 1 - fr; px = d * 2.0944 * RR[k];
-      L = TEX[RW[k] + (lc | 0)] >> 4; j = (ri << 4) + L; s = SH[k];
+      i0 = lc | 0; fx = lc - i0; i1 = (i0 + 1) & 1023; w0 = RW[k]; fy = RF[k];
+      t0 = TEX[w0 + i0] + (TEX[w0 + i1] - TEX[w0 + i0]) * fx; t1 = TEX[w0 + 1024 + i0] + (TEX[w0 + 1024 + i1] - TEX[w0 + 1024 + i0]) * fx;
+      L = ((t0 + (t1 - t0) * fy) | 0) >> 4; j = (ri << 4) + L; s = SH[k];
       r = (LR[j] * s) >> 8; g = (LG[j] * s) >> 8; b = (LB[j] * s) >> 8;
       a = RIM[k] + (GR[k] ? 24 : 0);
       if (px < sw5) { q = 1 - px / sw5; a += (q * q * 150) | 0; if (px < sw) a += 105; }
@@ -112,32 +114,45 @@
   }
 
   /* ---------- estrellas ---------- */
-  var estrellas = [];
+  var estrellas = [], COLE = ["#ffffff", "#ffffff", "#ffffff", "#cfe0ff", "#ffe9c4", "#d9ccff", "#bff6ff"];
   function creaEstrellas() {
-    var n = clamp(Math.round(E.W * E.H / 9000), 60, 230), i, s = 7;
+    var n = clamp(Math.round(E.W * E.H / 5200), 110, 420), i, s = 7, z;
     function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
     estrellas = [];
-    for (i = 0; i < n; i++) estrellas.push({ x: rnd() * E.W, y: rnd() * E.H, z: rnd() < 0.18 ? 2 : 1, a: 0.3 + rnd() * 0.6, v: 0.7 + rnd() * 2.2, f: rnd() * TAU });
+    for (i = 0; i < n; i++) {
+      z = rnd(); /* tres capas: lejos (pequeñas y lentas), medio, cerca (grandes y algo más rápidas) */
+      estrellas.push({ x: rnd() * E.W, y: rnd() * E.H, r: z < 0.7 ? 0.55 : z < 0.93 ? 0.9 : 1.35, cap: z < 0.7 ? 0 : z < 0.93 ? 1 : 2,
+        a: 0.35 + rnd() * 0.6, v: 0.6 + rnd() * 2.4, f: rnd() * TAU, c: COLE[(rnd() * COLE.length) | 0] });
+    }
   }
-  function pintaEstrellas(t) {
+  var DERIVA = [3, 7, 13]; /* px por segundo según la capa */
+  function pintaEstrellas(t, dt) {
     if (!ectx) return;
-    var i, s, a;
-    ectx.clearRect(0, 0, est.width, est.height); ectx.fillStyle = "#fff";
+    var i, s, a, d = E.edpr || 1, w = E.W, h = E.H, px = E.ptr && E.ptr.on ? (E.ptr.x / w - 0.5) : 0, py = E.ptr && E.ptr.on ? (E.ptr.y / h - 0.5) : 0, x, y, m;
+    ectx.setTransform(d, 0, 0, d, 0, 0);
+    ectx.clearRect(0, 0, w, h);
     for (i = 0; i < estrellas.length; i++) {
-      s = estrellas[i]; a = s.a * (reducido ? 0.8 : 0.62 + 0.38 * Math.sin(t * 0.001 * s.v + s.f));
-      ectx.globalAlpha = a; ectx.fillRect(s.x, s.y, s.z, s.z);
+      s = estrellas[i];
+      if (!reducido) { s.x -= DERIVA[s.cap] * (dt || 0); if (s.x < -4) s.x += w + 8; }
+      m = (s.cap + 1) * 4; x = s.x - px * m; y = s.y - py * m;
+      a = s.a * (reducido ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.001 * s.v + s.f));
+      ectx.globalAlpha = a; ectx.fillStyle = s.c;
+      ectx.beginPath(); ectx.arc(x, y, s.r, 0, TAU); ectx.fill();
+      if (s.cap === 2 && a > 0.75) { ectx.globalAlpha = (a - 0.75) * 1.6; ectx.fillRect(x - 3.5, y - 0.3, 7, 0.6); ectx.fillRect(x - 0.3, y - 3.5, 0.6, 7); }
     }
     var fg = E.fuga;
     if (fg && !reducido) {
-      var q = (t - fg.t0) / 800;
+      var q = (t - fg.t0) / 900;
       if (q >= 1) E.fuga = null;
       else {
-        var hx = fg.x + fg.dx * q * fg.l * 2.2, hy = fg.y + fg.dy * q * fg.l * 2.2, gr = ectx.createLinearGradient(hx, hy, hx - fg.dx * fg.l, hy - fg.dy * fg.l);
-        gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-        ectx.globalAlpha = 1 - q * q; ectx.strokeStyle = gr; ectx.lineWidth = 1.6; ectx.beginPath(); ectx.moveTo(hx, hy); ectx.lineTo(hx - fg.dx * fg.l, hy - fg.dy * fg.l); ectx.stroke();
+        var hx = fg.x + fg.dx * q * fg.l * 2.4, hy = fg.y + fg.dy * q * fg.l * 2.4, gr = ectx.createLinearGradient(hx, hy, hx - fg.dx * fg.l, hy - fg.dy * fg.l);
+        gr.addColorStop(0, "rgba(255,255,255,.95)"); gr.addColorStop(0.3, "rgba(190,215,255,.5)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+        ectx.globalAlpha = 1 - q * q; ectx.strokeStyle = gr; ectx.lineWidth = 1.8; ectx.lineCap = "round"; ectx.beginPath(); ectx.moveTo(hx, hy); ectx.lineTo(hx - fg.dx * fg.l, hy - fg.dy * fg.l); ectx.stroke();
+        ectx.globalAlpha = (1 - q) * 0.9; ectx.fillStyle = "#fff"; ectx.beginPath(); ectx.arc(hx, hy, 1.6, 0, TAU); ectx.fill();
       }
-    } else if (!fg && !reducido && t - E.estT > 6500) {
-      E.estT = t; E.fuga = { t0: t, x: E.W * (0.1 + Math.random() * 0.5), y: E.H * Math.random() * 0.4, dx: 0.8, dy: 0.45, l: 90 + Math.random() * 60 };
+    } else if (!fg && !reducido && t - E.estT > 2600 + Math.random() * 2600) {
+      var an = 0.35 + Math.random() * 0.5, izq = Math.random() < 0.5;
+      E.estT = t; E.fuga = { t0: t, x: E.W * (izq ? 0.05 + Math.random() * 0.45 : 0.5 + Math.random() * 0.45), y: E.H * Math.random() * 0.45, dx: (izq ? 1 : -1) * Math.cos(an), dy: Math.sin(an), l: 100 + Math.random() * 90 };
     }
     ectx.globalAlpha = 1;
   }
@@ -166,14 +181,14 @@
     luna.style.width = luna.style.height = (2 * mr).toFixed(1) + "px";
     luna.style.transform = "translate3d(" + (mx - mr).toFixed(1) + "px," + (my - mr).toFixed(1) + "px,0)";
     chip.style.transform = "translate3d(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px,0) translate(-50%,-50%)";
-    pintaLuna(2 * mr * Math.min(window.devicePixelRatio || 1, 2));
+    pintaLuna(2 * mr * Math.min(window.devicePixelRatio || 1, 2.5));
     E.luna = { x: mx, y: my, r: mr, cx: cxp, cy: cyp, w: cw, h: ch, mini: chip.classList.contains("vs--mini") };
   }
 
   /* ---------- luna: textura procedural (mares oscuros, cráteres con borde, luz desde arriba a la izquierda y tenue luz de la Tierra en la sombra) ---------- */
   var lunaN = 0;
   function pintaLuna(px) {
-    var c = luna && luna.querySelector("canvas"), N = clamp(Math.round(px), 64, 240);
+    var c = luna && luna.querySelector("canvas"), N = clamp(Math.round(px), 64, 480);
     if (!c || N === lunaN) return;
     var g = null; try { g = c.getContext("2d"); } catch (e) {}
     if (!g) return;
@@ -246,9 +261,9 @@
     sp.style.setProperty("--vs-k", E.k.toFixed(3));
     sp.classList.toggle("vs--compacto", ancho && E.H < 480);
     mundo.style.width = E.D + "px"; mundo.style.height = E.D + "px";
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5), N = clamp(Math.round(E.D * dpr * 0.9), 200, E.nMax);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), N = clamp(Math.round(E.D * dpr), 200, E.nMax);
     if (N !== G.N) prepara(N);
-    if (est) { est.width = E.W; est.height = E.H; creaEstrellas(); }
+    if (est) { E.edpr = Math.min(window.devicePixelRatio || 1, 2); est.width = Math.round(E.W * E.edpr); est.height = Math.round(E.H * E.edpr); creaEstrellas(); }
     colocaLuna();
   }
 
@@ -306,8 +321,8 @@
     k = 1 - Math.exp(-dt * 7); E.cx += (o.x - E.cx) * k; E.cy += (o.y - E.cy) * k;
     r = pinta(ts, dt);
     E.coste = E.coste * 0.9 + r.coste * 0.1;
-    if (E.coste > 13 && E.nMax > 220 && ++E.lentos > 25) { E.lentos = 0; E.nMax = Math.max(220, Math.round(G.N * 0.8)); medir(); } else if (E.coste <= 13) E.lentos = 0;
-    if (!E.estUlt || ts - E.estUlt > 45) { E.estUlt = ts; pintaEstrellas(ts); }
+    if (E.coste > 14 && E.nMax > 260 && ++E.lentos > 25) { E.lentos = 0; E.nMax = Math.max(260, Math.round(G.N * 0.85)); medir(); } else if (E.coste <= 13) E.lentos = 0;
+    if (!E.estUlt || ts - E.estUlt > 33) { var edt = E.estUlt ? Math.min(0.1, (ts - E.estUlt) / 1000) : 0; E.estUlt = ts; pintaEstrellas(ts, edt); }
     if (E.sel && r.q >= 1 && !E.fin) { E.fin = true; terminar(); seguir = false; }
     if (seguir && E.abierto) E.raf = requestAnimationFrame(bucle);
   }
