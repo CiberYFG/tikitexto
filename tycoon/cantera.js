@@ -1,11 +1,11 @@
 /* CANTERA TYCOON · primer juego del Mundo Tycoon de TIKITEXTO
    Ficha chavales, fusiona dos iguales para subirlos de nivel, gana partidos y asciende de división.
    Todo se dibuja en <canvas> con código propio (jugadores inventados, sin escudos, fotos ni nombres reales).
-   Economía ajustada por simulación: un jugador perfecto tarda ~4 h en llegar a la última división (una persona, bastante más). */
+   Economía ajustada por simulación: un jugador perfecto tarda ~4,5 h en llegar a la última división (una persona, bastante más). */
 
 const C = {
   G: 2.3,          // ingreso ×G por nivel
-  INC0: 0.6,       // monedas/s de un jugador de nivel 1
+  INC0: 0.48,      // monedas/s de un jugador de nivel 1 (×0,8 desde el 30-nov-2026)
   PRICE0: 6, PGROW: 1.1,          // fichar: PRICE0 · G^(nivelFichaje−1) · PGROW^n
   DIVM: 1.5,                      // ×1,5 de ingresos por división
   OJ0: 500, OJG: 3.05,            // ojeador
@@ -15,13 +15,13 @@ const C = {
   ASI0: 20000, ASIG: 40, ASI: [0, 30, 20, 12, 6], // asistente: fusión automática cada n s
   PERIODO: 3,                     // cada jugador suelta una moneda cada 3 s
   TAP: 3,                         // un toque = 3 s de producción de ese jugador
-  PARTIDO: 60,                    // un partido cada 60 s
+  PARTIDO: 40,                    // un partido cada 40 s
   REGALO: 180,                    // regalo del ojeador cada 3 min
   ORO_P: 0.08,                    // probabilidad de jugador dorado al fusionar
   BANCO: 8, DIVS: 10,
 };
 const cap = (d) => 7 + 3 * d;                          // nivel máximo de jugador en la división d
-const victorias = (d) => 3 + 2 * d;                    // victorias para ascender
+const victorias = (d) => 4 + 3 * d;                    // victorias para ascender (4, 7, 10…)
 const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival
 const ojeMax = (d) => Math.min(cap(d) - 3, 1 + 3 * (d + 1));
 
@@ -85,20 +85,29 @@ const T = {
   record: ["¡Nuevo récord: nivel {n}!", "New record: level {n}!", "Novo recorde: nível {n}!", "Nouveau record : niveau {n} !", "Nuovo record: livello {n}!", "Neuer Rekord: Stufe {n}!"],
   combo: ["COMBO", "COMBO", "COMBO", "COMBO", "COMBO", "COMBO"],
   musica: ["Música", "Music", "Música", "Musique", "Musica", "Musik"],
-  h1: ["Toca FICHAR para fichar a tu primer jugador", "Tap SIGN to recruit your first player", "Toque CONTRATAR para seu primeiro jogador", "Touche RECRUTER pour ton premier joueur", "Tocca INGAGGIA per il primo giocatore", "Tippe HOLEN für deinen ersten Spieler"],
-  h2: ["Arrastra un jugador encima de otro igual para fusionarlos", "Drag a player onto an identical one to merge them", "Arraste um jogador sobre outro igual para fundi-los", "Glisse un joueur sur un joueur identique pour les fusionner", "Trascina un giocatore su uno uguale per fonderli", "Zieh einen Spieler auf einen gleichen, um sie zu verschmelzen"],
-  h3: ["Toca a tus jugadores para ganar monedas extra", "Tap your players for extra coins", "Toque nos jogadores para ganhar moedas extras", "Touche tes joueurs pour gagner des pièces en plus", "Tocca i giocatori per monete extra", "Tippe deine Spieler an für Extramünzen"],
-  h4: ["Cuando el balón del partido esté listo, ¡juega para ascender!", "When the match is ready, play to get promoted!", "Quando a partida estiver pronta, jogue para subir!", "Quand le match est prêt, joue pour monter !", "Quando la partita è pronta, gioca per salire!", "Wenn das Spiel bereit ist, spiel für den Aufstieg!"],
-  up_ent: ["Entrenador", "Coach", "Treinador", "Entraîneur", "Allenatore", "Trainer"],
-  up_ent_d: ["+20 % de ingresos de todo el equipo", "+20% income for the whole team", "+20% de renda para todo o time", "+20 % de revenus pour toute l’équipe", "+20% di entrate per tutta la squadra", "+20 % Einnahmen fürs ganze Team"],
-  up_oje: ["Ojeador", "Scout", "Olheiro", "Recruteur", "Osservatore", "Scout"],
-  up_oje_d: ["Fichajes de nivel +1 (precio reiniciado)", "Signings at level +1 (price reset)", "Contratações de nível +1 (preço reinicia)", "Recrues de niveau +1 (prix réinitialisé)", "Ingaggi di livello +1 (prezzo azzerato)", "Neuzugänge Stufe +1 (Preis zurückgesetzt)"],
-  up_fis: ["Fisio", "Physio", "Fisio", "Kiné", "Fisioterapista", "Physio"],
-  up_fis_d: ["+25 % de monedas por cada toque", "+25% coins per tap", "+25% de moedas por toque", "+25 % de pièces par toucher", "+25% di monete per tocco", "+25 % Münzen pro Tipp"],
-  up_cam: ["Ampliar campo", "Bigger pitch", "Ampliar campo", "Agrandir le terrain", "Allarga il campo", "Größeres Feld"],
-  up_cam_d: ["+1 hueco en el campo (los del campo producen)", "+1 slot on the pitch (pitch players earn)", "+1 vaga no campo (os do campo produzem)", "+1 place sur le terrain (ceux du terrain rapportent)", "+1 posto in campo (chi è in campo produce)", "+1 Feldplatz (Feldspieler verdienen)"],
-  up_asi: ["Asistente", "Assistant", "Assistente", "Assistant", "Assistente", "Assistent"],
-  up_asi_d: ["Fusiona jugadores iguales él solo cada {n} s", "Merges identical players by itself every {n} s", "Funde jogadores iguais sozinho a cada {n} s", "Fusionne seul des joueurs identiques toutes les {n} s", "Fonde da solo giocatori uguali ogni {n} s", "Verschmilzt gleiche Spieler alle {n} s"],
+  h1: ["Toca FICHAR: tu fichaje llega al banquillo", "Tap SIGN: your signing arrives on the bench", "Toque CONTRATAR: o reforço chega ao banco", "Touche RECRUTER : ta recrue arrive sur le banc", "Tocca INGAGGIA: il nuovo arriva in panchina", "Tippe HOLEN: der Neue kommt auf die Bank"],
+  h2: ["Arrástralo al campo: solo ganan monedas los del campo", "Drag him onto the pitch: only pitch players earn coins", "Arraste-o para o campo: só ganha quem está em campo", "Glisse-le sur le terrain : seuls ceux du terrain rapportent", "Trascinalo in campo: guadagna solo chi gioca", "Zieh ihn aufs Feld: nur Feldspieler verdienen"],
+  h3: ["Arrastra un jugador encima de otro igual para fusionarlos", "Drag a player onto an identical one to merge them", "Arraste um jogador sobre outro igual para fundi-los", "Glisse un joueur sur un joueur identique pour les fusionner", "Trascina un giocatore su uno uguale per fonderli", "Zieh einen Spieler auf einen gleichen, um sie zu verschmelzen"],
+  h4: ["Toca a tus jugadores para ganar monedas extra", "Tap your players for extra coins", "Toque nos jogadores para ganhar moedas extras", "Touche tes joueurs pour gagner des pièces en plus", "Tocca i giocatori per monete extra", "Tippe deine Spieler an für Extramünzen"],
+  h5: ["Cuando el partido esté listo, ¡juega para ascender!", "When the match is ready, play to get promoted!", "Quando a partida estiver pronta, jogue para subir!", "Quand le match est prêt, joue pour monter !", "Quando la partita è pronta, gioca per salire!", "Wenn das Spiel bereit ist, spiel für den Aufstieg!"],
+  vender: ["Vender", "Sell", "Vender", "Vendre", "Vendi", "Verkaufen"],
+  venderQ: ["¿Vender a tu jugador de nivel {n}?", "Sell your level {n} player?", "Vender seu jogador de nível {n}?", "Vendre ton joueur de niveau {n} ?", "Vendere il tuo giocatore di livello {n}?", "Deinen Spieler der Stufe {n} verkaufen?"],
+  venderTxt: ["Recibes la mitad de lo que vale: {x}", "You get half of what he is worth: {x}", "Você recebe metade do valor: {x}", "Tu reçois la moitié de sa valeur : {x}", "Ricevi metà del suo valore: {x}", "Du bekommst die Hälfte seines Werts: {x}"],
+  no: ["No", "No", "Não", "Non", "No", "Nein"],
+  ahora: ["Ahora", "Now", "Agora", "Actuel", "Ora", "Jetzt"],
+  noTienes: ["no tienes", "none", "nenhum", "aucun", "nessuno", "keiner"],
+  cada: ["cada {n} s", "every {n} s", "a cada {n} s", "toutes les {n} s", "ogni {n} s", "alle {n} s"],
+  huecosN: ["{n} huecos", "{n} slots", "{n} vagas", "{n} places", "{n} posti", "{n} Plätze"],
+  up_ent: ["Entrenador · más ingresos", "Coach · more income", "Treinador · mais renda", "Entraîneur · plus de revenus", "Allenatore · più entrate", "Trainer · mehr Einnahmen"],
+  up_ent_d: ["Todos tus jugadores del campo ganan un 20 % más por cada nivel de entrenador.", "All your pitch players earn 20% more for each coach level.", "Todos os jogadores em campo ganham 20% a mais por nível de treinador.", "Tous tes joueurs sur le terrain gagnent 20 % de plus par niveau d’entraîneur.", "Tutti i giocatori in campo guadagnano il 20% in più per ogni livello di allenatore.", "Alle Feldspieler verdienen pro Trainerstufe 20 % mehr."],
+  up_oje: ["Ojeador · fichajes mejores", "Scout · better signings", "Olheiro · reforços melhores", "Recruteur · meilleures recrues", "Osservatore · ingaggi migliori", "Scout · bessere Neuzugänge"],
+  up_oje_d: ["Los jugadores que fichas llegan con un nivel más. Además, el precio de fichar vuelve a empezar desde abajo.", "The players you sign arrive one level higher. The signing price also starts again from the bottom.", "Os jogadores contratados chegam com um nível a mais. O preço de contratar volta ao mínimo.", "Les joueurs recrutés arrivent avec un niveau de plus. Le prix de recrutement repart du minimum.", "I giocatori ingaggiati arrivano con un livello in più. Il prezzo d’ingaggio riparte dal minimo.", "Neue Spieler kommen eine Stufe höher. Der Preis fürs Holen fängt wieder unten an."],
+  up_fis: ["Fisio · más por toque", "Physio · more per tap", "Fisio · mais por toque", "Kiné · plus par toucher", "Fisioterapista · più per tocco", "Physio · mehr pro Tipp"],
+  up_fis_d: ["Cada vez que tocas a un jugador del campo ganas un 25 % más de monedas.", "Each time you tap a pitch player you earn 25% more coins.", "Cada toque num jogador em campo rende 25% mais moedas.", "Chaque fois que tu touches un joueur du terrain, tu gagnes 25 % de pièces en plus.", "Ogni tocco su un giocatore in campo rende il 25% di monete in più.", "Jeder Tipp auf einen Feldspieler bringt 25 % mehr Münzen."],
+  up_cam: ["Ampliar campo · más jugadores", "Bigger pitch · more players", "Ampliar campo · mais jogadores", "Agrandir le terrain · plus de joueurs", "Allarga il campo · più giocatori", "Größeres Feld · mehr Spieler"],
+  up_cam_d: ["Añade un hueco más al campo, así tienes un jugador más ganando monedas y sumando fuerza en los partidos.", "Adds one more pitch slot, so one more player earns coins and adds power for matches.", "Adiciona uma vaga no campo: mais um jogador ganhando moedas e somando força nas partidas.", "Ajoute une place sur le terrain : un joueur de plus qui rapporte et renforce l’équipe en match.", "Aggiunge un posto in campo: un giocatore in più che guadagna e dà forza nelle partite.", "Ein Feldplatz mehr: ein Spieler mehr, der verdient und im Spiel Stärke bringt."],
+  up_asi: ["Asistente · fusiona solo", "Assistant · merges for you", "Assistente · funde sozinho", "Assistant · fusionne pour toi", "Assistente · fonde per te", "Assistent · verschmilzt für dich"],
+  up_asi_d: ["Un ayudante busca dos jugadores iguales y los fusiona él solo cada cierto tiempo, aunque no toques nada.", "A helper finds two identical players and merges them by himself every so often, even if you don't touch anything.", "Um ajudante encontra dois jogadores iguais e os funde sozinho de tempos em tempos.", "Un assistant trouve deux joueurs identiques et les fusionne tout seul régulièrement.", "Un aiutante trova due giocatori uguali e li fonde da solo di tanto in tanto.", "Ein Helfer findet zwei gleiche Spieler und verschmilzt sie regelmäßig von selbst."],
   m_fus: ["Fusiona {n} jugadores", "Merge {n} players", "Funda {n} jogadores", "Fusionne {n} joueurs", "Fondi {n} giocatori", "Verschmilz {n} Spieler"],
   m_fich: ["Ficha {n} jugadores", "Sign {n} players", "Contrate {n} jogadores", "Recrute {n} joueurs", "Ingaggia {n} giocatori", "Hol {n} Spieler"],
   m_tap: ["Toca a tus jugadores {n} veces", "Tap your players {n} times", "Toque nos jogadores {n} vezes", "Touche tes joueurs {n} fois", "Tocca i giocatori {n} volte", "Tippe {n}-mal auf Spieler"],
@@ -196,11 +205,30 @@ export function crear(api, raiz, X) {
     return null;
   }
   function libre() { return todasClaves().find((k) => !get(k)) || null; }
+  /* los fichajes van al banquillo; solo si está lleno, a un hueco libre del campo */
+  function libreFichaje() { for (let i = 0; i < C.BANCO; i++) if (!S.b[i]) return "b" + i; return libre(); }
+  /* papelera: vender un jugador por la mitad de lo que vale */
+  const valor = (q) => C.PRICE0 * Math.pow(C.G, q.L - 1) * (q.g ? 2 : 1);
+  const venta = (q) => Math.max(1, Math.floor(valor(q) / 2));
+  function papelera() { const r = Math.max(17, Math.min(26, M.bc * 0.3)); return { x: M.bx + 4 * M.bc - r - 2, y: M.by - 12 - (D.mov ? 4 : 0), r: D.mov ? r * 1.35 : r }; }
+  function sobrePapelera(x, y) { const b = papelera(); return Math.hypot(x - b.x, y - b.y) < b.r + 14; }
+  function vender(k, confirmado) {
+    const q = get(k); if (!q) return false;
+    const v = venta(q);
+    if (!confirmado && q.L >= 6) {
+      el.capa.innerHTML = '<div class="cn-modal"><div class="cn-copa" aria-hidden="true">🗑️</div><h2>' + t("venderQ", { n: q.L }) + '</h2><p>' + t("venderTxt", { x: fmt(v) }) + '</p>' +
+        '<div class="cn-fila"><button type="button" class="cn-bt cn-bt--gris" data-cn="capa-x">' + t("no") + '</button><button type="button" class="cn-bt cn-bt--rojo" data-cn-vende="' + k + '">' + t("vender") + '</button></div></div>';
+      el.capa.hidden = false; return false;
+    }
+    put(k, null); S.mon += v; S.st.ven = (S.st.ven || 0) + 1;
+    const b = papelera(); chispas(b.x, b.y, ["#ffd23a", "#fff", "#ff6b3b"], 18, 3); textoF(b.x - 20, b.y - 18, "+" + fmt(v), "#ffe066", 1);
+    au.compra(); pintaHud(); guarda(); return true;
+  }
 
   /* ───── acciones ───── */
   const nuevoJug = (L, gOro) => ({ L, g: gOro ? 1 : 0, id: S.sid++, sk: Math.floor(Math.random() * 1e6) });
   function fichar(gratis) {
-    const k = libre();
+    const k = libreFichaje();
     if (!k) { toast(t("sinSitio")); au.error(); return false; }
     const pr = precioFichar();
     if (!gratis) { if (S.mon < pr) { toast(t("sinDinero")); au.error(); shake(el.fichar); return false; } S.mon -= pr; S.n++; S.st.fich++; }
@@ -223,7 +251,7 @@ export function crear(api, raiz, X) {
     textoF(cx, r.y + r.s * 0.15, "¡" + t("nv") + " " + n.L + "!", colorNivel(n.L), 1 + Math.min(0.6, n.L / 40));
     if (n.g) { textoF(cx, r.y + r.s * 0.35, "★ ORO ★", "#ffd23a", 1.1); chispas(cx, cy, ["#fff3a0", "#ffd23a", "#fff"], 30, r.s * 0.03); }
     au.fusion(n.L);
-    if (!auto && S.hint === 1) S.hint = 2;
+    if (!auto && S.hint === 2) S.hint = 3;
     if (n.L > S.best) record(n.L);
     pintaHud(); guarda();
   }
@@ -231,12 +259,12 @@ export function crear(api, raiz, X) {
     if (!b || a === b) return false;
     const A = get(a), B = get(b);
     if (!A) return false;
-    if (!B) { put(b, A); put(a, null); au.soltar(); pintaHud(); guarda(); return true; }
+    if (!B) { put(b, A); put(a, null); au.soltar(); if (S.hint === 1 && b[0] === "p") S.hint = 2; pintaHud(); guarda(); return true; }
     if (B.L === A.L) {
       if (A.L >= cap(S.d)) { toast(t("maxDiv")); au.error(); return false; }
       fusionar(a, b); return true;
     }
-    put(a, B); put(b, A); au.soltar(); pintaHud(); guarda(); return true;
+    put(a, B); put(b, A); au.soltar(); if (S.hint === 1 && b[0] === "p") S.hint = 2; pintaHud(); guarda(); return true;
   }
   function record(lv) {
     S.best = lv; R.sh = 0.45;
@@ -260,7 +288,7 @@ export function crear(api, raiz, X) {
     lanzaMoneda(r.x + r.s / 2, r.y + r.s * 0.3, v, true);
     au.toque(); if (R.combo >= 3) au.combo(R.combo);
     if (R.combo >= 3) textoF(r.x + r.s / 2, r.y - 4, t("combo") + " ×" + cm.toFixed(2).replace(/0$/, ""), "#ff5edb", 0.9);
-    if (S.hint === 2 && S.st.tap >= 5) S.hint = 3;
+    if (S.hint === 3 && S.st.tap >= 5) S.hint = 4;
   }
   function mejorar(id) {
     const m = MEJ[id]; if (!m) return false;
@@ -346,7 +374,7 @@ export function crear(api, raiz, X) {
   /* ───── regalo y balón dorado ───── */
   function regalo() {
     if (S.regT > 0) { au.error(); return false; }
-    if (!libre()) { toast(t("sinSitio")); au.error(); return false; }
+    if (!libreFichaje()) { toast(t("sinSitio")); au.error(); return false; }
     S.regT = C.REGALO; fichar(true); toast(t("regaloOk"), "ok"); return true;
   }
   function lanzaOro() {
@@ -440,74 +468,93 @@ export function crear(api, raiz, X) {
     g.lineWidth = hl ? 3 : 1.5; g.strokeStyle = hl || (k[0] === "p" ? "rgba(255,255,255,.35)" : "rgba(255,255,255,.18)"); g.stroke();
   }
   const PIEL = ["#f6d1b1", "#e8b48a", "#c68a5d", "#8d5a3b", "#5c3a24"], PELO = ["#2b1a0e", "#5a3311", "#d9a441", "#111", "#b4421f", "#e8e3d6", "#1d2a6b"];
+  /* Jugador: figura 2D tipo pegatina (contorno oscuro, colores planos, cabeza grande). 100 unidades de alto. */
+  const TINTA = "#1d1b3a";
+  function trazo(lw) { g.lineWidth = lw || 3; g.strokeStyle = TINTA; g.lineJoin = "round"; g.lineCap = "round"; g.stroke(); }
   function jugador(q, cx, cy, s, ts, opts) {
     const f = fase[q.id] || {}, ph = (q.sk % 628) / 100, o = opts || {};
-    const pop = f.pop ? 1 + Math.sin(Math.min(1, 1 - f.pop) * Math.PI) * 0.25 * (f.pop > 0 ? 1 : 0) : 1;
-    const esc = s / 100 * pop * (o.arr ? 1.15 : 1), bob = reducido ? 0 : Math.sin(ts / 260 + ph) * 2.2 - (f.hop || 0) * 14 - (f.kick || 0) * 6;
-    const col = colorNivel(q.L), patron = Math.floor((q.L - 1) / 12) % 3, piel = PIEL[q.sk % 5], pelo = PELO[(q.sk >> 3) % 7], estilo = (q.sk >> 6) % 6;
-    g.save(); g.translate(cx, cy + 6 * esc); g.scale(esc, esc);
-    /* aura de los niveles altos */
+    const pop = f.pop ? 1 + Math.sin(Math.min(1, 1 - f.pop) * Math.PI) * 0.22 : 1;
+    const esc = s / 100 * pop * (o.arr ? 1.12 : 1);
+    const bob = reducido ? 0 : Math.sin(ts / 280 + ph) * 1.6 - (f.hop || 0) * 12 - (f.kick || 0) * 5;
+    const col = colorNivel(q.L), patron = Math.floor((q.L - 1) / 12) % 3, piel = PIEL[q.sk % 5], pelo = PELO[(q.sk >> 3) % 7], estilo = (q.sk >> 6) % 5;
+    const osc = mezcla(col, "#000000", 0.28), cla = mezcla(col, "#ffffff", 0.35);
+    g.save(); g.translate(cx, cy + 4 * esc); g.scale(esc, esc);
+    /* aura (niveles altos y dorados) */
     if (q.L >= 16 || q.g) {
-      const a = q.g ? "#ffd23a" : col, rad = 46 + Math.sin(ts / 300 + ph) * 3;
-      const gr = g.createRadialGradient(0, 0, 10, 0, 0, rad); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.6, hexA(a, 0.0)); gr.addColorStop(0.85, hexA(a, 0.45)); gr.addColorStop(1, hexA(a, 0));
+      const a = q.g ? "#ffd23a" : col, rad = 44 + Math.sin(ts / 300 + ph) * 3;
+      const gr = g.createRadialGradient(0, 0, 18, 0, 0, rad); gr.addColorStop(0, hexA(a, 0)); gr.addColorStop(0.7, hexA(a, 0.35)); gr.addColorStop(1, hexA(a, 0));
       g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rad, 0, 6.283); g.fill();
     }
-    g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(0, 40, 22, 6, 0, 0, 6.283); g.fill();
+    /* sombra */
+    g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(0, 41, 20, 5, 0, 0, 6.283); g.fill();
     g.translate(0, bob);
-    /* piernas y botas */
-    const bota = q.L >= 12 ? "#ffd23a" : "#141414";
+    /* piernas: medias del color de la camiseta y botas */
+    const bota = q.L >= 12 ? "#ffcf2e" : "#22223a";
     for (const sx of [-1, 1]) {
-      g.fillStyle = col; rr(sx * 9 - 4.5, 18, 9, 16, 3); g.fill();
-      g.fillStyle = "#fff"; g.fillRect(sx * 9 - 4.5, 24, 9, 3);
-      g.fillStyle = bota; rr(sx * 9 - 6 + (sx > 0 ? 1 : -1), 32, 12, 6, 3); g.fill();
+      g.beginPath(); g.roundRect(sx * 8 - 5, 20, 10, 15, 4); g.fillStyle = col; g.fill(); trazo(2.5);
+      g.beginPath(); g.roundRect(sx * 8 - 6.5 + sx * 1.5, 32, 13, 7, 3.5); g.fillStyle = bota; g.fill(); trazo(2.5);
     }
     /* pantalón */
-    g.fillStyle = patron === 1 ? "#fff" : "#1c2340"; rr(-14, 8, 28, 13, 4); g.fill();
+    g.beginPath(); g.roundRect(-15, 11, 30, 12, 5); g.fillStyle = patron === 1 ? "#ffffff" : "#232a5c"; g.fill(); trazo();
+    /* brazos (detrás del cuerpo) */
+    for (const sx of [-1, 1]) {
+      g.beginPath(); g.ellipse(sx * 19, 0, 6, 9, sx * 0.35, 0, 6.283); g.fillStyle = col; g.fill(); trazo(2.5);
+      g.beginPath(); g.arc(sx * 21, 9, 4.2, 0, 6.283); g.fillStyle = piel; g.fill(); trazo(2.2);
+    }
     /* camiseta */
-    g.fillStyle = col; rr(-17, -14, 34, 26, 8); g.fill();
-    if (patron === 1) { g.fillStyle = "rgba(255,255,255,.55)"; for (let i = -12; i <= 12; i += 8) g.fillRect(i - 2, -13, 4, 24); }
-    if (patron === 2) { g.fillStyle = "rgba(0,0,0,.22)"; g.fillRect(-17, -4, 34, 6); }
-    if (q.g) { g.strokeStyle = "#ffd23a"; g.lineWidth = 2.5; rr(-17, -14, 34, 26, 8); g.stroke(); }
-    g.fillStyle = contraste(col); g.font = "900 13px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(q.L), 0, 0);
-    /* brazos */
-    g.fillStyle = col; g.beginPath(); g.arc(-19, -6, 5.5, 0, 6.283); g.arc(19, -6, 5.5, 0, 6.283); g.fill();
-    g.fillStyle = piel; g.beginPath(); g.arc(-20, 3, 4, 0, 6.283); g.arc(20, 3, 4, 0, 6.283); g.fill();
-    if (q.L >= 8) { g.fillStyle = "#fff"; g.fillRect(-23, -1, 6, 3); g.fillRect(17, -1, 6, 3); }
+    g.beginPath(); g.roundRect(-17, -12, 34, 28, 10); g.fillStyle = col; g.fill();
+    g.save(); g.clip();
+    if (patron === 1) { g.fillStyle = "rgba(255,255,255,.65)"; for (let x = -13; x <= 13; x += 9) g.fillRect(x - 2.2, -14, 4.4, 32); }
+    if (patron === 2) { g.fillStyle = osc; g.fillRect(-18, -1, 36, 6); }
+    g.fillStyle = cla; g.globalAlpha = 0.55; g.fillRect(-17, -12, 34, 5); g.globalAlpha = 1;
+    g.restore();
+    g.beginPath(); g.roundRect(-17, -12, 34, 28, 10); trazo(q.g ? 3.2 : 3); if (q.g) { g.strokeStyle = "#ffd23a"; g.lineWidth = 1.6; g.stroke(); }
+    /* cuello en pico */
+    g.beginPath(); g.moveTo(-6, -12); g.lineTo(0, -5); g.lineTo(6, -12); g.fillStyle = "#ffffff"; g.fill(); trazo(2);
+    /* dorsal */
+    g.font = "900 " + (q.L >= 10 ? 12 : 14) + "px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.lineWidth = 3; g.strokeStyle = TINTA; g.strokeText(String(q.L), 0, 4.5); g.fillStyle = "#ffffff"; g.fillText(String(q.L), 0, 4.5);
     /* cabeza */
-    g.fillStyle = piel; g.beginPath(); g.arc(0, -27, 15, 0, 6.283); g.fill();
+    g.beginPath(); g.arc(0, -30, 19, 0, 6.283); g.fillStyle = piel; g.fill(); trazo();
+    /* orejas */
+    for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 18.5, -28, 4, 0, 6.283); g.fillStyle = piel; g.fill(); trazo(2.2); }
+    g.beginPath(); g.arc(0, -30, 19, 0, 6.283); g.fillStyle = piel; g.fill(); trazo();
+    /* pelo */
     g.fillStyle = pelo; g.beginPath();
-    if (estilo === 0) { g.arc(0, -30, 15, Math.PI * 1.05, Math.PI * 1.95); g.fill(); }
-    else if (estilo === 1) { for (let i = -2; i <= 2; i++) { g.moveTo(i * 6 - 4, -36); g.lineTo(i * 6, -47); g.lineTo(i * 6 + 4, -36); } g.fill(); g.beginPath(); g.arc(0, -31, 14, Math.PI, 0); g.fill(); }
-    else if (estilo === 2) { g.arc(0, -33, 17, 0, 6.283); g.fill(); }
-    else if (estilo === 3) { g.arc(0, -31, 15.5, Math.PI * 0.95, Math.PI * 2.05); g.fill(); g.fillRect(-15, -31, 4, 14); g.fillRect(11, -31, 4, 14); }
-    else if (estilo === 4) { g.arc(0, -36, 6, 0, 6.283); g.fill(); g.beginPath(); g.arc(0, -29, 15, Math.PI * 1.15, Math.PI * 1.85); g.fill(); }
-    else { g.arc(0, -30, 15, Math.PI * 1.1, Math.PI * 1.9); g.fill(); g.fillStyle = col; g.fillRect(-15, -36, 30, 4); }
-    if (q.L >= 20) { g.fillStyle = "#fff"; g.fillRect(-15, -35, 30, 3.5); g.fillStyle = "#ffd23a"; star(0, -33.5, 3); }
+    if (estilo === 0) { g.arc(0, -31, 19.5, Math.PI * 1.02, Math.PI * 1.98); g.quadraticCurveTo(0, -38, -19.4, -33); }
+    else if (estilo === 1) { g.moveTo(-19, -31); for (let k = 0; k < 6; k++) { const x = -19 + k * 7.6; g.lineTo(x + 3.8, -53 + (k % 2) * 4); g.lineTo(x + 7.6, -40); } g.lineTo(19, -31); g.quadraticCurveTo(0, -40, -19, -31); }
+    else if (estilo === 2) { g.arc(0, -36, 20, Math.PI * 0.9, Math.PI * 2.1); g.closePath(); }
+    else if (estilo === 3) { g.arc(0, -31, 19.5, Math.PI, 0); g.lineTo(19.5, -24); g.lineTo(13, -26); g.quadraticCurveTo(0, -42, -13, -26); g.lineTo(-19.5, -24); g.closePath(); }
+    else { g.arc(0, -32, 19.5, Math.PI * 1.12, Math.PI * 1.88); g.quadraticCurveTo(6, -36, -17, -40); }
+    g.fill(); trazo(2.6);
+    if (q.L >= 20) { g.beginPath(); g.roundRect(-19, -40, 38, 5, 2.5); g.fillStyle = "#ffffff"; g.fill(); trazo(2); g.fillStyle = "#ffd23a"; star(0, -37.5, 3.2); }
     /* cara */
-    g.fillStyle = "#1a1a1a"; g.beginPath(); g.arc(-5, -26, 1.9, 0, 6.283); g.arc(5, -26, 1.9, 0, 6.283); g.fill();
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(-4.4, -26.6, 0.7, 0, 6.283); g.arc(5.6, -26.6, 0.7, 0, 6.283); g.fill();
-    g.strokeStyle = "#7a3a24"; g.lineWidth = 1.6; g.beginPath(); g.arc(0, -21, 4.5, 0.2, Math.PI - 0.2); g.stroke();
-    g.fillStyle = "rgba(255,90,90,.35)"; g.beginPath(); g.arc(-9, -21, 2.6, 0, 6.283); g.arc(9, -21, 2.6, 0, 6.283); g.fill();
-    if (q.L >= 30) { g.fillStyle = "#ffd23a"; g.beginPath(); g.moveTo(-11, -44); g.lineTo(-11, -52); g.lineTo(-5.5, -47); g.lineTo(0, -54); g.lineTo(5.5, -47); g.lineTo(11, -52); g.lineTo(11, -44); g.closePath(); g.fill(); }
-    /* balón con toques */
+    g.fillStyle = TINTA;
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 6.5, -27, 2.6, 3.4, 0, 0, 6.283); g.fill(); }
+    g.fillStyle = "#ffffff"; for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 6.5 + 0.9, -28.2, 0.95, 0, 6.283); g.fill(); }
+    g.beginPath(); g.arc(0, -21.5, 4.2, 0.25, Math.PI - 0.25); g.lineWidth = 2.2; g.strokeStyle = TINTA; g.lineCap = "round"; g.stroke();
+    g.fillStyle = "rgba(255,90,110,.35)"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 11.5, -21.5, 3.2, 2, 0, 0, 6.283); g.fill(); }
+    /* corona */
+    if (q.L >= 30) { g.beginPath(); g.moveTo(-12, -47); g.lineTo(-12, -57); g.lineTo(-6, -51); g.lineTo(0, -60); g.lineTo(6, -51); g.lineTo(12, -57); g.lineTo(12, -47); g.closePath(); g.fillStyle = "#ffd23a"; g.fill(); trazo(2.2); }
+    /* balón que bota en el pie */
     if (!o.sinBalon) {
-      const bh = reducido ? 0 : Math.abs(Math.sin(ts / 330 + ph)) * 16 + (f.kick || 0) * 30;
-      balon(18, 34 - bh, 5.5);
+      const bh = reducido ? 0 : Math.abs(Math.sin(ts / 330 + ph)) * 14 + (f.kick || 0) * 26;
+      balon(17, 36 - bh, 5.6);
     }
     g.restore();
     /* insignia de nivel */
     if (!o.sinChapa) {
-      const r = s * 0.15, x = cx - s * 0.36, y = cy - s * 0.34;
-      g.fillStyle = q.g ? "#ffd23a" : "#0c1238"; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
-      g.lineWidth = 2; g.strokeStyle = col; g.stroke();
-      g.fillStyle = q.g ? "#2b1b00" : "#fff"; g.font = "900 " + Math.round(r * 1.05) + "px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(q.L), x, y + 0.5);
+      const r = Math.max(8, s * 0.13), x = cx - s * 0.37, y = cy - s * 0.36;
+      g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fillStyle = q.g ? "#ffd23a" : col; g.fill(); g.lineWidth = 2.5; g.strokeStyle = TINTA; g.stroke();
+      g.fillStyle = q.g ? "#2b1b00" : contraste(col); g.font = "900 " + Math.round(r * 1.05) + "px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(q.L), x, y + 0.5);
     }
     if (q.g && !reducido) { g.fillStyle = "#fff"; for (let i = 0; i < 3; i++) { const a = ts / 500 + i * 2.1; g.globalAlpha = 0.5 + 0.5 * Math.sin(ts / 200 + i); star(cx + Math.cos(a) * s * 0.36, cy + Math.sin(a) * s * 0.3, 2.4); } g.globalAlpha = 1; }
   }
+  function mezcla(a, b, k) { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); const c = (s0) => Math.round(((x >> s0) & 255) * (1 - k) + ((y >> s0) & 255) * k); return "rgb(" + c(16) + "," + c(8) + "," + c(0) + ")"; }
   function balon(x, y, r) {
     g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
-    g.strokeStyle = "#222"; g.lineWidth = 0.8; g.stroke();
-    g.fillStyle = "#222"; g.beginPath(); g.arc(x, y, r * 0.35, 0, 6.283); g.fill();
+    g.strokeStyle = TINTA; g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = TINTA; g.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.5708; g.lineTo(x + Math.cos(a) * r * 0.42, y + Math.sin(a) * r * 0.42); } g.closePath(); g.fill();
   }
   function star(x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr2 = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } g.closePath(); g.fill(); }
   function hexA(h, a) { const n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
@@ -537,7 +584,8 @@ export function crear(api, raiz, X) {
   const fin = (e) => {
     if (!D.k || e.pointerId !== D.id) return;
     const k = D.k; D.k = null;
-    if (D.mov) soltar(k, hueco(D.x, D.y)); else tocar(k);
+    if (D.mov && sobrePapelera(D.x, D.y)) vender(k);
+    else if (D.mov) soltar(k, hueco(D.x, D.y)); else tocar(k);
   };
   cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", (e) => { if (e.pointerId === D.id) D.k = null; });
 
@@ -556,7 +604,16 @@ export function crear(api, raiz, X) {
     medirSiCambia();
   }
   let ultHuecos = huecos(); function medirSiCambia() { if (ultHuecos !== huecos()) { ultHuecos = huecos(); medir(); } }
-  function abreHoja(cual) { R.sheet = cual; el.hoja.hidden = false; if (cual === "mejoras") hojaMejoras(); else hojaObjetivos(); }
+  const num1 = (v) => (Math.round(v * 100) / 100).toLocaleString(api.locale || "es", { maximumFractionDigits: 2 });
+  /* firma de lo que se ve en la hoja abierta: si cambia (por ejemplo, ya llegas al precio), se vuelve a pintar sola */
+  function firmaHoja() {
+    if (R.sheet === "mejoras") return Object.keys(MEJ).map((id) => { const m = MEJ[id]; return m.lvl() + (m.ok() ? "o" : "x") + (S.mon >= m.precio() ? "1" : "0"); }).join("|") + S.fl + S.d;
+    if (R.sheet === "objetivos") return misiones().map((m) => m.tp + m.n + ":" + progreso(m)).join("|");
+    return "";
+  }
+  let firmaAnt = "";
+  function refrescaHoja() { if (!R.sheet) return; const f = firmaHoja(); if (f !== firmaAnt) { firmaAnt = f; if (R.sheet === "mejoras") hojaMejoras(); else hojaObjetivos(); } }
+  function abreHoja(cual) { R.sheet = cual; el.hoja.hidden = false; firmaAnt = firmaHoja(); if (cual === "mejoras") hojaMejoras(); else hojaObjetivos(); }
   function cierraHoja() { R.sheet = null; el.hoja.hidden = true; }
   function hojaMejoras() {
     el.ht.textContent = t("mejoras");
@@ -564,10 +621,16 @@ export function crear(api, raiz, X) {
     let h = '<ul class="cn-lista">';
     for (const id of ["ent", "oje", "fis", "cam", "asi"]) {
       const m = MEJ[id], lv = m.lvl(), max = lv >= m.max, ok = m.ok(), pr = m.precio(), puede = !max && ok && S.mon >= pr;
-      let d = t("up_" + id + "_d", { n: C.ASI[Math.min(4, S.asi + 1)] });
-      if (!ok && !max) d = id === "oje" ? t("ojeTope") : t("bloq", { n: m.req ? m.req() : 3 });
+      let d = t("up_" + id + "_d");
+      const ah = id === "ent" ? "+" + Math.round(100 * C.ENT * S.ent) + " % → +" + Math.round(100 * C.ENT * (S.ent + 1)) + " %"
+        : id === "oje" ? t("nv") + " " + S.fl + " → " + t("nv") + " " + (S.fl + 1)
+        : id === "fis" ? "+" + Math.round(100 * C.FIS * S.fis) + " % → +" + Math.round(100 * C.FIS * (S.fis + 1)) + " %"
+        : id === "cam" ? t("huecosN", { n: 9 + S.cam }) + " → " + t("huecosN", { n: 10 + S.cam })
+        : (S.asi ? t("cada", { n: C.ASI[S.asi] }) : t("noTienes")) + " → " + t("cada", { n: C.ASI[Math.min(4, S.asi + 1)] });
+      if (!max) d += '<em class="cn-ahora">' + t("ahora") + ": " + ah + "</em>";
+      if (!ok && !max) d += '<em class="cn-bloq">🔒 ' + (id === "oje" ? t("ojeTope") : t("bloq", { n: m.req ? m.req() : 3 })) + "</em>";
       h += '<li class="cn-item' + (puede ? " cn-item--ok" : "") + '"><span class="cn-item__ico" aria-hidden="true">' + ico[id] + '</span><span class="cn-item__txt"><b>' + t("up_" + id) +
-        ' <small>' + (id === "oje" ? t("nv") + " " + lv : t("nivel", { n: lv })) + '</small></b><small>' + d + '</small></span>' +
+        ' <small>' + (id === "oje" ? t("nv") + " " + lv : t("nivel", { n: lv })) + '</small></b><small class="cn-desc">' + d + '</small></span>' +
         '<button type="button" class="cn-comprar" data-cn-up="' + id + '"' + (puede ? "" : " disabled") + '>' + (max ? t("max") : '<span class="cn-moneda cn-moneda--s"></span>' + fmt(pr)) + '</button></li>';
     }
     el.hc.innerHTML = h + "</ul>";
@@ -604,10 +667,11 @@ export function crear(api, raiz, X) {
     el.capa.hidden = false; R.offline = o.valor;
   }
   w.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cn],[data-cn-up],[data-cn-mis]"); if (!b) { if (e.target === el.hoja) cierraHoja(); return; }
+    const b = e.target.closest("[data-cn],[data-cn-up],[data-cn-mis],[data-cn-vende]"); if (!b) { if (e.target === el.hoja) cierraHoja(); return; }
     au.despierta();
     if (b.dataset.cnUp) { mejorar(b.dataset.cnUp); return; }
     if (b.dataset.cnMis) { reclamar(+b.dataset.cnMis); return; }
+    if (b.dataset.cnVende) { cerrarCapa(); vender(b.dataset.cnVende, true); return; }
     const a = b.dataset.cn;
     if (a === "salir") cerrar();
     else if (a === "fichar") fichar();
@@ -694,6 +758,18 @@ export function crear(api, raiz, X) {
       if (q && !(D.mov && k === D.k)) { const r = rect(k); jugador(q, r.x + r.s / 2, r.y + r.s / 2, r.s * 0.92, ts, { sinBalon: k[0] === "b" }); }
       else if (!q && k[0] === "p" && S.hint === 0) { const r = rect(k); g.fillStyle = "rgba(255,255,255,.35)"; g.font = "800 " + Math.round(r.s * 0.3) + "px system-ui"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("+", r.x + r.s / 2, r.y + r.s / 2); }
     }
+    /* papelera (vender por la mitad) */
+    { const pb = papelera(), en = D.k && D.mov && sobrePapelera(D.x, D.y);
+      g.save(); g.translate(pb.x, pb.y);
+      g.fillStyle = en ? "#ff3b6b" : D.k && D.mov ? "rgba(255,59,107,.55)" : "rgba(255,255,255,.14)"; g.beginPath(); g.arc(0, 0, pb.r, 0, 6.283); g.fill();
+      g.lineWidth = 2; g.strokeStyle = en ? "#fff" : "rgba(255,255,255,.35)"; g.stroke();
+      const u = pb.r / 20; g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineWidth = 1.6 * u;
+      g.fillRect(-8 * u, -9 * u, 16 * u, 3 * u); g.fillRect(-3 * u, -12 * u, 6 * u, 3 * u);
+      g.beginPath(); g.moveTo(-7 * u, -5 * u); g.lineTo(-5.5 * u, 10 * u); g.lineTo(5.5 * u, 10 * u); g.lineTo(7 * u, -5 * u); g.closePath(); g.fill();
+      g.strokeStyle = en ? "#ff3b6b" : "rgba(13,20,64,.7)"; g.beginPath(); for (const xx of [-3, 0, 3]) { g.moveTo(xx * u, -2 * u); g.lineTo(xx * u * 0.9, 7.5 * u); } g.stroke();
+      g.restore();
+      if (D.k && D.mov && get(D.k)) { g.font = "900 12px system-ui, sans-serif"; g.textAlign = "right"; g.textBaseline = "middle"; g.lineWidth = 3; g.strokeStyle = "rgba(10,10,40,.9)";
+        const tx2 = "🗑 " + t("vender") + " +" + fmt(venta(get(D.k))); g.strokeText(tx2, pb.x - pb.r - 6, pb.y); g.fillStyle = en ? "#ffe066" : "#fff"; g.fillText(tx2, pb.x - pb.r - 6, pb.y); } }
     /* monedas */
     for (const m of monedas) moneda(m.x, m.y, m.grande ? 8 : 5.5);
     /* balón dorado */
@@ -734,8 +810,8 @@ export function crear(api, raiz, X) {
     el.partido.classList.toggle("cn-listo", S.ptT <= 0); el.pt.textContent = S.ptT > 0 ? Math.ceil(S.ptT) + " s" : t("jugar");
     el.regalo.classList.toggle("cn-listo", S.regT <= 0); el.reg.textContent = S.regT > 0 ? Math.floor(S.regT / 60) + ":" + String(Math.floor(S.regT % 60)).padStart(2, "0") : "!";
     el.boost.hidden = !(R.boost > 0); if (R.boost > 0) el.boost.textContent = "×2 · " + Math.ceil(R.boost) + " s";
-    const hs = ["h1", "h2", "h3", "h4"][S.hint]; el.hint.hidden = !hs || !!R.partido; if (hs) el.hint.textContent = hs ? t(hs) : "";
-    if (S.hint === 3 && S.st.par > 0) S.hint = 4;
+    const hs = ["h1", "h2", "h3", "h4", "h5"][S.hint]; el.hint.hidden = !hs || !!R.partido; if (hs) el.hint.textContent = hs ? t(hs) : "";
+    if (S.hint === 4 && S.st.par > 0) S.hint = 5;
   }
   let hudT = 0;
   function bucle(ts) {
@@ -743,7 +819,7 @@ export function crear(api, raiz, X) {
     R.raf = requestAnimationFrame(bucle);
     const dt = Math.min(0.1, R.last ? (ts - R.last) / 1000 : 0.016); R.last = ts;
     paso(dt, ts); dibuja(ts);
-    hudT += dt; hud(dt); if (hudT > 0.5) { hudT = 0; pintaHud(); }
+    hudT += dt; hud(dt); if (hudT > 0.25) { hudT = 0; pintaHud(); refrescaHoja(); }
   }
   function guarda() { S.t = Date.now(); try { api.guardar(); } catch (e) { /* sin guardado */ } }
   function vis() { if (document.hidden) guarda(); }
@@ -761,7 +837,7 @@ export function crear(api, raiz, X) {
   R.raf = requestAnimationFrame(bucle);
 
   return {
-    S, R, C, cerrar, fichar, soltar, tocar, mejorar, jugarPartido, finPartido, regalo, reclamar, misiones, progreso, porSeg, precioFichar, fuerza, probGanar,
+    S, R, C, cerrar, fichar, soltar, tocar, vender, venta, mejorar, jugarPartido, finPartido, regalo, reclamar, misiones, progreso, porSeg, precioFichar, fuerza, probGanar,
     cap, victorias, rival, lanzaOro: () => { lanzaOro(); return R.oroB; }, cogeOro, paso: (dt) => paso(dt, performance.now()), medir, M, rect,
   };
 }

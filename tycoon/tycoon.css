@@ -139,3 +139,9 @@
 .cn-v { font-size: 1.5rem; color: #7dff8a; animation: cnPop .4s; } .cn-d { font-size: 1.3rem; color: #ff6b8a; }
 @media (prefers-reduced-motion: reduce) { .ty-raiz *, .ty-raiz *::before, .ty-raiz *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; } }
 @media (max-height: 640px) { .cn-top { padding: 5px 8px 4px; } .cn-ic { width: 36px; height: 36px; } .cn-mon b { font-size: 1.2rem; } .cn-liga { padding: 4px 8px 6px; } .cn-bot { padding-top: 6px; } .cn-fichar b { font-size: 1rem; } }
+.cn-desc { display: grid; gap: 3px; }
+.cn-ahora { font-style: normal; font-weight: 800; color: #9dffb8; }
+.cn-bloq { font-style: normal; font-weight: 800; color: #ffb36b; }
+.cn-fila { display: flex; gap: 10px; justify-content: center; } .cn-fila .cn-bt { margin: 14px 0 0; }
+.cn-bt--gris { color: #fff; background: rgba(255, 255, 255, .16); box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
+.cn-bt--rojo { color: #fff; background: linear-gradient(180deg, #ff6b8a, #e5484d); box-shadow: 0 4px 0 #9b1f2f; }
