@@ -520,4 +520,4 @@ Tests: `BASE_URL=http://localhost:8000/ SKIP_RANKING=1 python tests/check_site.p
 
 ## Pestaña «Letras» compacta (30-nov-2026)
 - `#grupoLetras` lleva la clase `vj-compacto`: los juegos son mosaicos (2 columnas en móvil, `minmax(200px)` en PC, ~4 columnas), con la descripción recortada a 2 líneas y sin el sello «NUEVO · LETRAS» en móvil. Linterna de Navidad, el diario y el Ahorcado son tarjetas anchas (`span 2`). Junto al título, `[data-vj-cuenta]` cuenta los juegos visibles («13 juegos», patrón `P` en `fuente.txt`). En móvil la página de Letras pasa de ~6.100 px a ~3.150 px.
-- **Para volver al diseño anterior:** quitar la clase `vj-compacto` de `#grupoLetras` (el CSS nuevo solo se aplica con ella) o volver al commit con la etiqueta git `letras-antes-compacto`. Dinámicos y Mapas siguen con el diseño de siempre.
+- **Para volver al diseño anterior:** quitar la clase `vj-compacto` de `#grupoLetras` (el CSS nuevo solo se aplica con ella) o volver al estado del commit `441b317` (anterior al cambio). Dinámicos y Mapas siguen con el diseño de siempre.
