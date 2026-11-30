@@ -1787,6 +1787,18 @@ with sync_playwright() as p:
         _hue = [_ang[1] - _ang[0], _ang[2] - _ang[1], 360 - _ang[2] + _ang[0]]
         check("split (escritorio): las etiquetas están repartidas cada 120°", all(105 < x < 135 for x in _hue), str(_hue))
         check("split (escritorio): textos de las tres etiquetas", psd.evaluate("[...document.querySelectorAll('#vistaSplit .vs__lado .vs__in b')].map(e => e.textContent).join('|')") == "Juegos de letras|Videojuegos|Juegos de mapas")
+        _lu = inf["luna"]
+        check("split (escritorio): la luna (Tycoon, próximamente) está detrás del globo, fuera de las tres etiquetas y dentro de la pantalla", bool(_lu) and psd.is_visible("#vistaSplit .vs__luna") and psd.is_visible("#vistaSplit .vs__chip") and _lu["x"] + _lu["r"] <= 1280 and _lu["y"] - _lu["r"] >= 0 and _lu["cx"] + _lu["w"] / 2 <= 1280 and psd.evaluate("document.querySelector('#vistaSplit .vs__chip b').textContent") == "Tycoon", str(_lu))
+        mal_l = ""
+        _ca = psd.evaluate("(r => ({x: r.left, y: r.top, r: r.right, b: r.bottom}))(document.querySelector('#vistaSplit .vs__chip').getBoundingClientRect())")
+        for _i in range(26):
+            psd.keyboard.press("ArrowRight"); psd.wait_for_timeout(30)
+            for c in _cajas(psd):
+                if _ca["x"] < c["r"] and c["x"] < _ca["r"] and _ca["y"] < c["b"] and c["y"] < _ca["b"]: mal_l = c["n"]
+            if mal_l: break
+        check("split (escritorio): la etiqueta de la luna no se toca con las del globo en ninguna posición del giro", mal_l == "", mal_l)
+        psd.keyboard.press("4"); psd.wait_for_timeout(150)
+        check("split (escritorio): tocar la luna (tecla 4) muestra el aviso «próximamente» y no cambia de pantalla", psd.is_visible("#vistaSplit .vs__aviso") and not psd.evaluate("document.getElementById('vistaSplit').hidden") and psd.evaluate("TIKI_SPLIT.info().sel") is None)
         check("split (escritorio): las etiquetas no se tocan entre sí ni salen de la pantalla", _solapan(_cajas(psd)) == "" and all(c["x"] >= 0 and c["y"] >= 0 and c["r"] <= 1280 and c["b"] <= 720 for c in _cajas(psd)))
         # el globo gira solo
         s0 = psd.evaluate("TIKI_SPLIT.info().spin"); a0 = psd.evaluate("TIKI_SPLIT.info().anclas.letras"); psd.wait_for_timeout(1500)

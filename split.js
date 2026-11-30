@@ -2,7 +2,8 @@
    Un globo terráqueo visto desde el polo norte y dividido en tres reinos (tres cuñas de colores que se juntan en el logo).
    Todo se dibuja aquí: el globo (canvas 2D, píxel a píxel, con una máscara de tierra propia en mapas/tierra.png), las estrellas,
    las etiquetas (botones reales que viajan con el globo), el giro lento, el arrastre con inercia y la inmersión al elegir.
-   Sin dependencias ni recursos externos. Respeta prefers-reduced-motion. Atajos: 1 = letras, 2 = videojuegos, 3 = mapas;
+   Detrás del globo hay una luna tocable (tycoon, de momento «próximamente») con su propia etiqueta; no es un reino del globo.
+   Sin dependencias ni recursos externos. Respeta prefers-reduced-motion. Atajos: 1 = letras, 2 = videojuegos, 3 = mapas, 4 = luna (tycoon, próximamente);
    ← → giran el globo. Esc lo gestiona index.html. Si no hay canvas, queda el respaldo de franjas del CSS. */
 (function () {
   "use strict";
@@ -13,6 +14,7 @@
 
   var mundo = sp.querySelector(".vs__mundo"), cv = sp.querySelector(".vs__globo"), est = sp.querySelector(".vs__estrellas");
   var hub = sp.querySelector(".vs__hub"), velo = sp.querySelector(".vs__velo");
+  var luna = sp.querySelector(".vs__luna"), chip = sp.querySelector(".vs__chip"), aviso = sp.querySelector(".vs__aviso");
   var ctx = null, ectx = null;
   try { ctx = cv && cv.getContext("2d"); ectx = est && est.getContext("2d"); } catch (e) { ctx = null; }
   if (!ctx || !mundo) return; /* sin canvas: franjas del CSS y manejadores de index.html */
@@ -40,7 +42,7 @@
     abierto: false, W: 0, H: 0, D: 0, R: 0, k: 1, rho: 0.6, base: { x: 0, y: 0 }, cx: 0, cy: 0,
     spin: 0, vel: 0, auto: 0.052, hover: null, foco: null, drag: null, ptr: { x: 0, y: 0, on: false },
     p: 1, t0: 0, sel: null, selT0: 0, fin: false, raf: 0, last: 0, timers: [], bri: [1, 1, 1], briT: [1, 1, 1],
-    pos: {}, anclas: {}, tierra: false, tierraCargando: false, coste: 0, lentos: 0, nMax: 460, estT: 0, fuga: null
+    pos: {}, anclas: {}, luna: null, avisoT: 0, tierra: false, tierraCargando: false, coste: 0, lentos: 0, nMax: 460, estT: 0, fuga: null
   };
   var TEX = new Uint8Array(1024 * 512);
   var LR = new Uint8Array(48), LG = new Uint8Array(48), LB = new Uint8Array(48);
@@ -140,6 +142,40 @@
     ectx.globalAlpha = 1;
   }
 
+
+  /* ---------- la luna (tycoon, de momento «próximamente») ----------
+     Horizontal: detrás de la esquina superior derecha del globo, con la etiqueta a su derecha.
+     Vertical: detrás del borde inferior derecho, con la etiqueta justo debajo (fuera del globo, para no tocar las tres etiquetas que orbitan). */
+  function colocaLuna() {
+    if (!luna || !chip) return;
+    var ancho = E.W / E.H >= 1.05, R = E.R, mr, mx, my, cw, ch, cxp, cyp, fuera;
+    chip.classList.remove("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight;
+    if (!cw) return;
+    if (ancho) {
+      mr = clamp(R * 0.2, 24, 80); mx = E.base.x + R * 0.86; my = Math.max(mr + 8, E.base.y - R * 0.78);
+      cxp = mx + mr + 10 + cw / 2; cyp = my;
+      if (cxp + cw / 2 > E.W - 6) {
+        chip.classList.add("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight; cxp = mx + mr + 8 + cw / 2;
+        if (cxp + cw / 2 > E.W - 6) { cxp = E.W - 6 - cw / 2; cyp = my + mr + 8 + ch / 2; }
+      }
+    } else {
+      mr = clamp(R * 0.2, 22, 64); mx = E.base.x + R * 0.62; my = E.base.y + R * 0.98; cyp = my + mr + 8 + ch / 2;
+      if (cyp + ch / 2 > E.H - 6) { chip.classList.add("vs--mini"); cw = chip.offsetWidth; ch = chip.offsetHeight; cyp = my + mr + 8 + ch / 2; }
+      fuera = cyp + ch / 2 - (E.H - 6);
+      if (fuera > 0) { mr = Math.max(18, mr - fuera); my = E.base.y + R * 0.98; cyp = my + mr + 6 + ch / 2; if (cyp + ch / 2 > E.H - 4) cyp = E.H - 4 - ch / 2; }
+      cxp = clamp(mx, 6 + cw / 2, E.W - 6 - cw / 2);
+    }
+    luna.style.width = luna.style.height = (2 * mr).toFixed(1) + "px";
+    luna.style.transform = "translate3d(" + (mx - mr).toFixed(1) + "px," + (my - mr).toFixed(1) + "px,0)";
+    chip.style.transform = "translate3d(" + cxp.toFixed(1) + "px," + cyp.toFixed(1) + "px,0) translate(-50%,-50%)";
+    E.luna = { x: mx, y: my, r: mr, cx: cxp, cy: cyp, w: cw, h: ch, mini: chip.classList.contains("vs--mini") };
+  }
+  function avisoLuna() {
+    if (!aviso || E.sel) return;
+    aviso.hidden = false; clearTimeout(E.avisoT);
+    E.avisoT = setTimeout(function () { aviso.hidden = true; }, 2600);
+  }
+
   /* ---------- medidas ---------- */
   function medir() {
     E.W = sp.clientWidth || window.innerWidth; E.H = sp.clientHeight || window.innerHeight;
@@ -156,6 +192,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5), N = clamp(Math.round(E.D * dpr * 0.9), 200, E.nMax);
     if (N !== G.N) prepara(N);
     if (est) { est.width = E.W; est.height = E.H; creaEstrellas(); }
+    colocaLuna();
   }
 
   /* ---------- reparto de reinos y posiciones ---------- */
@@ -249,6 +286,7 @@
     E.spin = 0; E.vel = E.auto; E.cx = E.base.x; E.cy = E.base.y; E.bri = [1, 1, 1]; E.tablaOk = false;
     E.t0 = performance.now(); E.p = reducido ? 1 : 0;
     if (velo) { velo.style.opacity = "0"; velo.style.background = ""; }
+    if (aviso) aviso.hidden = true;
     sp.classList.remove("vs--elige", "vs--fuera"); sp.classList.add("vs--abre");
     Object.keys(lados).forEach(function (n) { lados[n].classList.remove("vs--resalta"); });
     pinta(E.t0, 0.016); pintaEstrellas(E.t0);
@@ -289,6 +327,12 @@
     el.addEventListener("pointerleave", function () { if (E.hover === n) resalta(null); });
     el.addEventListener("focus", function () { var v = false; try { v = el.matches(":focus-visible"); } catch (e) {} if (v) { E.foco = n; pide(); } });
     el.addEventListener("blur", function () { if (E.foco === n) { E.foco = null; pide(); } });
+  });
+  [luna, chip].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("click", function () { avisoLuna(); });
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { luna.classList.add("vs--resalta"); chip.classList.add("vs--resalta"); } });
+    el.addEventListener("pointerleave", function () { luna.classList.remove("vs--resalta"); chip.classList.remove("vs--resalta"); });
   });
   mundo.addEventListener("pointerdown", function (e) {
     if (E.sel || !E.abierto || (e.button !== undefined && e.button > 0)) return;
@@ -331,6 +375,7 @@
   document.addEventListener("keydown", function (e) {
     if (!E.abierto || sp.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     var i = "123".indexOf(e.key);
+    if (e.key === "4") { e.preventDefault(); avisoLuna(); return; }
     if (e.key.length === 1 && i >= 0) { e.preventDefault(); elegir(ORDEN_TECLAS[i]); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); E.spin += (e.key === "ArrowLeft" ? -1 : 1) * 0.26; pide(); }
   });
@@ -348,7 +393,7 @@
     info: function () {
       return {
         abierto: E.abierto, o: E.W / E.H >= 1.05 ? "h" : "v", W: E.W, H: E.H, nombres: ORDEN_TECLAS.slice(), centro: { x: E.cx, y: E.cy }, base: { x: E.base.x, y: E.base.y },
-        R: E.R, D: E.D, anclas: JSON.parse(JSON.stringify(E.anclas)), sel: E.sel, reducido: reducido, spin: E.spin, tierra: E.tierra, N: G.N, coste: E.coste
+        R: E.R, D: E.D, anclas: JSON.parse(JSON.stringify(E.anclas)), sel: E.sel, luna: E.luna ? JSON.parse(JSON.stringify(E.luna)) : null, reducido: reducido, spin: E.spin, tierra: E.tierra, N: G.N, coste: E.coste
       };
     },
     reino: function (x, y) { return reinoEn(x, y); }

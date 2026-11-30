@@ -1806,6 +1806,30 @@ html.vs-abierto { overflow: hidden; }
 .vs--compacto .vs__in small { display: none; }
 @media (min-aspect-ratio: 21/20) { .vs__titulo { top: calc(14px + env(safe-area-inset-top)); } }
 
+/* la luna (cuarto destino: tycoon, de momento «próximamente»): un cuerpo tocable detrás del globo y una etiqueta propia al lado */
+.vs__luna, .vs__chip { display: none; position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; font: inherit; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.vs__luna { z-index: 0; border-radius: 50%; background: none; }
+.vs__luna:focus { outline: none; }
+.vs__luna:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.vs__lunaI { display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .6) 0, rgba(255, 255, 255, 0) 36%), radial-gradient(circle at 63% 38%, rgba(86, 92, 130, .55) 0 7%, transparent 8%), radial-gradient(circle at 29% 64%, rgba(86, 92, 130, .5) 0 10%, transparent 11%), radial-gradient(circle at 71% 73%, rgba(86, 92, 130, .5) 0 6%, transparent 7%), radial-gradient(circle at 49% 19%, rgba(86, 92, 130, .42) 0 4%, transparent 5%), radial-gradient(circle at 36% 30%, #f6f3e8 0, #cfd0e2 52%, #747aa0 100%);
+  box-shadow: inset -12px -14px 26px rgba(18, 22, 62, .62), 0 0 30px rgba(190, 200, 255, .32), 0 0 90px rgba(150, 140, 255, .22); }
+.vs__luna:hover .vs__lunaI, .vs__luna:focus-visible .vs__lunaI, .vs__luna.vs--resalta .vs__lunaI { filter: brightness(1.12); transform: scale(1.06); }
+.vs__chip { z-index: 4; width: max-content; max-width: min(190px, 46vw); padding: calc(9px * var(--vs-k, 1)) calc(13px * var(--vs-k, 1)) calc(10px * var(--vs-k, 1)); border-radius: 20px; background: linear-gradient(160deg, rgba(8, 12, 34, .82), rgba(8, 12, 34, .6)); border: 2px solid #b9a7ff; box-shadow: 0 8px 26px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 24px rgba(185, 167, 255, .45); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: box-shadow .2s, scale .2s; }
+.vs__chip:hover, .vs__chip:focus-visible, .vs__chip.vs--resalta { scale: 1.07; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 40px #b9a7ff; }
+.vs__chip:focus { outline: none; }
+.vs__chip:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.vs__chip .vs__in { gap: calc(4px * var(--vs-k, 1)); }
+.vs__chip .vs__in b { font-size: clamp(.82rem, calc(1.1rem * var(--vs-k, 1)), 1.35rem); }
+.vs__chip .vs__in small { font-size: clamp(.66rem, calc(.82rem * var(--vs-k, 1)), .9rem); }
+.vs__pronto { background: #b9a7ff; color: #1d1450; }
+.vs__chip.vs--mini .vs__in small, .vs__chip.vs--mini .vs__pronto { display: none; }
+.vs--compacto .vs__chip .vs__in small { display: none; }
+.vs--globo .vs__luna, .vs--globo .vs__chip { display: block; }
+.vs__aviso { position: absolute; z-index: 9; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: 11px 18px; max-width: min(92vw, 420px); border-radius: 16px; background: rgba(8, 12, 34, .92); border: 1px solid rgba(185, 167, 255, .7); box-shadow: 0 10px 30px rgba(0, 0, 0, .55); color: #fff; font: 800 .92rem/1.3 var(--fuente, system-ui); text-align: center; pointer-events: none; }
+@keyframes vsLunaF { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .vs__lunaI { animation: none; } }
+
 /* con el globo activo (split.js añade vs--globo): las tres etiquetas son botones de cristal que orbitan con el globo */
 .vs--globo .vs__lado { position: absolute; left: 0; top: 0; z-index: 4; display: block; width: max-content; max-width: min(190px, 46vw); padding: calc(9px * var(--vs-k, 1)) calc(13px * var(--vs-k, 1)) calc(10px * var(--vs-k, 1)); border-radius: 20px; background: linear-gradient(160deg, rgba(8, 12, 34, .82), rgba(8, 12, 34, .6)); border: 2px solid var(--g); box-shadow: 0 8px 26px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 24px var(--gs); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); will-change: transform; transition: box-shadow .2s, scale .2s; }
 .vs--globo .vs__lado:hover, .vs--globo .vs__lado:focus-visible, .vs--globo .vs__lado.vs--resalta { scale: 1.07; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 40px var(--g); }
@@ -1813,10 +1837,12 @@ html.vs-abierto { overflow: hidden; }
 .vs--globo .vs__in { gap: calc(5px * var(--vs-k, 1)); }
 .vs--globo .vs__in b { font-size: clamp(.82rem, calc(1.18rem * var(--vs-k, 1)), 1.45rem); }
 .vs--globo .vs__in small { font-size: clamp(.68rem, calc(.86rem * var(--vs-k, 1)), .92rem); }
-.vs--elige .vs__titulo, .vs--elige .vs__volver, .vs--elige .vs__hub, .vs--elige .vs__lado, .vs--elige .vs__estrellas { opacity: 0; transition: opacity .25s; }
+.vs--elige .vs__titulo, .vs--elige .vs__volver, .vs--elige .vs__hub, .vs--elige .vs__lado, .vs--elige .vs__estrellas, .vs--elige .vs__luna, .vs--elige .vs__chip, .vs--elige .vs__aviso { opacity: 0; transition: opacity .25s; }
 .vs--abre .vs__lado { animation: vsPop .5s .28s cubic-bezier(.2, .9, .3, 1.2) both; }
 .vs--abre .vs__titulo { animation: vsBaja .5s .1s both; }
 .vs--abre .vs__hub { animation: vsPop .45s .1s both; }
+.vs--abre .vs__luna { animation: vsPop .6s .2s both; }
+.vs--abre .vs__chip { animation: vsPop .5s .45s both; }
 
 /* respaldo (sin JavaScript o sin canvas): tres franjas con el mismo color de cada reino */
 .vs:not(.vs--globo) .vs__estrellas, .vs:not(.vs--globo) .vs__mundo, .vs:not(.vs--globo) .vs__hub, .vs:not(.vs--globo) .vs__velo { display: none; }
@@ -10243,6 +10269,11 @@ document.addEventListener("click", function (e) { var a = e.target.closest && e.
       <button type="button" class="vs__lado vs__lado--mapas" data-vs="mapas">
         <span class="vs__in"><i class="vs__ico vs__ico--m" aria-hidden="true">📍</i><b>Juegos de mapas</b><small>Clava el sitio</small><span class="vs__nuevo">NUEVO</span></span>
       </button>
+      <button type="button" class="vs__luna" data-luna aria-label="Tycoon: próximamente" data-no-t><span class="vs__lunaI"></span></button>
+      <button type="button" class="vs__chip" data-luna>
+        <span class="vs__in"><b>Tycoon</b><small>Gestiona tu club</small><span class="vs__nuevo vs__pronto">PRÓXIMAMENTE</span></span>
+      </button>
+      <p class="vs__aviso" role="status" hidden>🌙 Los tycoon llegan pronto</p>
       <div class="vs__velo" aria-hidden="true"></div>
     </div>
 <script src="split.js" defer></script>
