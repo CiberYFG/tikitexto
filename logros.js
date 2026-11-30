@@ -40,7 +40,7 @@ const UI = {
 /* Catálogo. t = título, d = descripción con {n}; tiers = [bronce, plata, oro]; get(P, NV) = valor actual. */
 const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
 const JUEGOS_PROBADOS = [
-  (P, NV) => num(P.jugadas), (P, NV) => num((NV.sl || {}).part), (P, NV) => num((NV.to || {}).part), (P, NV) => num((NV.pp || {}).part), (P, NV) => num((NV.pe || {}).part),
+  (P, NV) => num(P.jugadas), (P, NV) => num((NV.sl || {}).part), (P, NV) => num((NV.pp || {}).part), (P, NV) => num((NV.pe || {}).part),
   (P, NV) => num((NV.cu || {}).part), (P, NV) => num((NV.sp || {}).part), (P, NV) => num((NV.pb || {}).part), (P, NV) => num((NV.tl || {}).tandas), (P, NV) => num((NV.p || {}).tandas),
   (P, NV) => num((NV.c || {}).gan) + num((NV.c || {}).per) + num((NV.c || {}).emp), (P, NV) => num((NV.dd || {}).part), (P, NV) => num((NV.tv || {}).part), (P, NV) => num((NV.lt || {}).part), (P, NV) => num((NV.so || {}).part), (P, NV) => num((NV.mp || {}).part), (P, NV) => num((NV.ma || {}).part), (P, NV) => num(NV.a), (P, NV) => num(NV.t), (P, NV) => num(NV.f),
 ];
@@ -134,12 +134,6 @@ export const LOGROS = [
   { id: "monedas", g: "din", ico: "🪙", tiers: [100, 1000, 5000], get: (P, NV) => num((NV.sl || {}).bal),
     t: ["Cazamonedas", "Coin collector", "Caçador de moedas", "Chasseur de pièces", "Cacciatore di monete", "Münzsammler"],
     d: ["Recoge {n} monedas en TIKI RUSH", "Collect {n} coins in TIKI RUSH", "Recolha {n} moedas no TIKI RUSH", "Ramasse {n} pièces dans TIKI RUSH", "Raccogli {n} monete in TIKI RUSH", "Sammle {n} Münzen in TIKI RUSH"] },
-  { id: "toques", g: "din", ico: "⚽", tiers: [25, 100, 300], get: (P, NV) => num((NV.to || {}).mejor),
-    t: ["Malabarista", "Juggler", "Malabarista", "Jongleur", "Giocoliere", "Jongleur"],
-    d: ["Da {n} toques seguidos sin que caiga el balón", "Keep the ball up for {n} touches in a row", "Dê {n} toques seguidos sem a bola cair", "Enchaîne {n} touches sans faire tomber le ballon", "Fai {n} tocchi di fila senza far cadere il pallone", "Schaffe {n} Ballkontakte hintereinander"] },
-  { id: "toquest", g: "din", ico: "🦶", tiers: [500, 5000, 25000], get: (P, NV) => num((NV.to || {}).tot),
-    t: ["Pies de seda", "Silky feet", "Pés de seda", "Pieds de velours", "Piedi di seta", "Seidenfüße"],
-    d: ["Suma {n} toques en total", "Reach {n} touches in total", "Some {n} toques no total", "Cumule {n} touches au total", "Totalizza {n} tocchi", "Sammle insgesamt {n} Ballkontakte"] },
   { id: "pinb", g: "din", ico: "🎯", tiers: [5, 30, 150], get: (P, NV) => num((NV.pb || {}).gol),
     t: ["Mago del flíper", "Pinball wizard", "Mago do pinball", "Magicien du flipper", "Mago del flipper", "Flipper-Zauberer"],
     d: ["Marca {n} goles en el Pinball Golazo", "Score {n} goals in Pinball Golazo", "Marque {n} gols no Pinball Golazo", "Marque {n} buts au Pinball Golazo", "Segna {n} gol nel Pinball Golazo", "Erziele {n} Tore im Pinball Golazo"] },

@@ -33,6 +33,8 @@ PUENTES["clases/el-portero-reglas-y-funciones/"] = "articulos/historia-y-evoluci
 for s in CLASES_EN: PUENTES["en/classes/" + s + "/"] = "en/classes/"
 PUENTES["juegos/el-que-gana-se-queda-futbol/"] = "juegos/"  # juego retirado el 26-nov-2026
 PUENTES["en/games/football-winner-stays-on-game/"] = "en/games/"
+PUENTES["juegos/toques-futbol-malabares/"] = "juegos/"  # juego retirado el 30-nov-2026
+PUENTES["en/games/football-juggling-keepy-uppy-game/"] = "en/games/"
 for s in DUELOS_ES: PUENTES["comparador/" + s + "/"] = "comparador/"
 for s in DUELOS_EN: PUENTES["en/football-comparator/" + s + "/"] = "en/football-comparator/"
 

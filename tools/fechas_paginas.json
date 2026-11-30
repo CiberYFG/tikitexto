@@ -1081,28 +1081,28 @@
 },
 "en/games/3d-football-runner-game/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "01754cf119186767"
+"mod": "2026-11-30",
+"h": "6e17710e96dd4a56"
 },
 "en/games/3d-free-kick-game/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "60c42c78891b97f6"
+"mod": "2026-11-30",
+"h": "0acf9d2697ff05e2"
 },
 "en/games/3d-penalty-shootout-game/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "dd564c4e2e404f52"
+"mod": "2026-11-30",
+"h": "72e452485a25c3f4"
 },
 "en/games/bottle-cap-football-game/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "df7acf0cc00f9b92"
+"mod": "2026-11-30",
+"h": "bd5b849eff1bb6d4"
 },
 "en/games/find-the-country-blank-world-map-game/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "ca7c5657646a26e2"
+"mod": "2026-11-30",
+"h": "4e9d73c1bff545f7"
 },
 "en/games/football-alphabet-quiz/index.html": {
 "pub": "2026-11-16",
@@ -1111,8 +1111,8 @@
 },
 "en/games/football-compass-map-game/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "c658b6168ba51a0f"
+"mod": "2026-11-30",
+"h": "3cf7d7a85c7a73a4"
 },
 "en/games/football-connections-puzzle/index.html": {
 "pub": "2026-11-16",
@@ -1141,8 +1141,8 @@
 },
 "en/games/football-pinball-game/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "437168046eedf23f"
+"mod": "2026-11-30",
+"h": "a255699c319232e2"
 },
 "en/games/football-timeline-game/index.html": {
 "pub": "2026-11-23",
@@ -1176,23 +1176,23 @@
 },
 "en/games/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-27",
-"h": "02abc1d6e658d871"
+"mod": "2026-11-30",
+"h": "f9dd270b1f16759f"
 },
 "en/games/pin-the-spot-football-map-game/index.html": {
 "pub": "2026-11-26",
-"mod": "2026-11-29",
-"h": "d76eb6a560596e01"
+"mod": "2026-11-30",
+"h": "a7c18070991da4c5"
 },
 "en/games/star-route-football-map-game/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "4d52e2b106d89b11"
+"mod": "2026-11-30",
+"h": "29721fa36eeac6dc"
 },
 "en/games/zoom-out-football-city-guessing-game/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "718de1d8b74507ca"
+"mod": "2026-11-30",
+"h": "7e34cbe02da60b0a"
 },
 "en/guess-the-manager/index.html": {
 "pub": "2026-10-31",
@@ -1281,8 +1281,8 @@
 },
 "index.html": {
 "pub": "2026-10-30",
-"mod": "2026-11-27",
-"h": "38c72c3075d1ccae"
+"mod": "2026-11-30",
+"h": "fa6e720806e9001b"
 },
 "it/curiosidades/campeones/index.html": {
 "pub": "2026-10-31",
@@ -1306,18 +1306,18 @@
 },
 "juegos/brujula-del-futbol-juego-de-mapas/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "e1668e9026aeba02"
+"mod": "2026-11-30",
+"h": "3d21ee19dbb4a45f"
 },
 "juegos/chapas-futbol-online/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "b5f56ae905721e9c"
+"mod": "2026-11-30",
+"h": "053ff0be48696eea"
 },
 "juegos/clava-el-sitio-juego-mapas-futbol/index.html": {
 "pub": "2026-11-26",
-"mod": "2026-11-29",
-"h": "1a7921f4a1f97258"
+"mod": "2026-11-30",
+"h": "35c21b1c3d8e7664"
 },
 "juegos/cracks-ocultos-futbol/index.html": {
 "pub": "2026-11-16",
@@ -1346,13 +1346,13 @@
 },
 "juegos/encuentra-el-pais-mapa-mudo-futbol/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "706cabe5bc22cecc"
+"mod": "2026-11-30",
+"h": "b9a76fb7a7c20d13"
 },
 "juegos/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-27",
-"h": "82e8dd782e2a559c"
+"mod": "2026-11-30",
+"h": "1ca08ea2593a54c2"
 },
 "juegos/linea-del-tiempo-futbol/index.html": {
 "pub": "2026-11-23",
@@ -1371,23 +1371,23 @@
 },
 "juegos/penaltis-3d-futbol/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "f1b8b683ffe5c8e4"
+"mod": "2026-11-30",
+"h": "b097866717b2ae0c"
 },
 "juegos/pinball-futbol-golazo/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "091cc0c780a0885b"
+"mod": "2026-11-30",
+"h": "4ab295af9d3a07ca"
 },
 "juegos/ruta-del-crack-juego-de-mapas-futbol/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "18691d3abd96772d"
+"mod": "2026-11-30",
+"h": "b8f7acb0cc81c410"
 },
 "juegos/slalom-futbol-3d/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "850f2762debbbab9"
+"mod": "2026-11-30",
+"h": "b43ea7952e901248"
 },
 "juegos/sopa-de-letras-futbol/index.html": {
 "pub": "2026-11-23",
@@ -1396,8 +1396,8 @@
 },
 "juegos/tiros-libres-3d-futbol/index.html": {
 "pub": "2026-11-16",
-"mod": "2026-11-29",
-"h": "6c46eca5c9f7c713"
+"mod": "2026-11-30",
+"h": "36966873690ddda7"
 },
 "juegos/toques-futbol-malabares/index.html": {
 "pub": "2026-11-16",
@@ -1411,8 +1411,8 @@
 },
 "juegos/zoom-out-juego-de-ciudades-futbol/index.html": {
 "pub": "2026-11-27",
-"mod": "2026-11-29",
-"h": "bba36304caa3bc95"
+"mod": "2026-11-30",
+"h": "5a79089df1264e2f"
 },
 "peques/adivinanzas-de-futbol/index.html": {
 "pub": "2026-11-05",

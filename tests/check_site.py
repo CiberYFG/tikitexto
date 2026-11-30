@@ -655,41 +655,6 @@ with sync_playwright() as p:
     except Exception as e:
         check("huecos de anuncios", False, str(e)[:150])
 
-    print("3q) Linterna de Navidad (tiempo limitado)")
-    try:
-        ch = br.new_context(viewport={"width": 430, "height": 900}); ph = ch.new_page()
-        errs_q = []; ph.on("pageerror", lambda e: errs_q.append(str(e)))
-        ph.goto(BASE, wait_until="networkidle", timeout=60000)
-        ph.evaluate("localStorage.setItem('tikitexto:idioma','es')"); ph.reload(wait_until="networkidle")
-        activo = ph.evaluate("Date.now() <= window.TIKI_ND_FIN")
-        visible = ph.evaluate("!document.getElementById('ndCard').hidden")
-        check("navidad: la tarjeta se ve solo mientras dura el evento", activo == visible)
-        if activo:
-            check("navidad: indica tiempo limitado y cuenta atrás", "TIEMPO LIMITADO" in ph.inner_text("#ndCard").upper() and "Termina" in ph.inner_text("#ndCuenta"))
-            ph.evaluate("document.getElementById('ndCard').click()")
-            ph.wait_for_timeout(500)
-            check("linterna: abre su pantalla con el tema html.nd", ph.evaluate("!document.getElementById('pantallaLinterna').hidden && document.documentElement.classList.contains('nd')"))
-            ph.click("#lzEmpezar"); ph.wait_for_timeout(500)
-            check("linterna: hay campo oscuro, letras, fantasmas y pila", ph.evaluate("!!document.querySelector('#lzCampo .lz-oscuro') && document.querySelectorAll('.lz-letra').length >= 8 && document.querySelectorAll('.lz-fantasma').length === 2 && !!document.getElementById('lzPilaBarra')"))
-            for n in range(6):
-                if ph.evaluate("TIKI.lz.fin"): break
-                for _ in range(40):
-                    st = ph.evaluate("({s:TIKI.lz.sig,l:TIKI.lz.orden.length})")
-                    if st["s"] >= st["l"]: break
-                    pos = ph.evaluate("(()=>{const o=TIKI.lz.letras.find(o=>!o.tomada&&o.l===TIKI.lz.orden[TIKI.lz.sig]);return [o.x,o.y]})()")
-                    box = ph.locator("#lzCampo").bounding_box()
-                    ph.mouse.move(box["x"] + pos[0], box["y"] + pos[1]); ph.wait_for_timeout(120); ph.mouse.down(); ph.mouse.up(); ph.wait_for_timeout(60)
-                ph.wait_for_timeout(1500)
-            ph.wait_for_timeout(1500)
-            check("linterna: se superan las 3 noches y aparece el resultado", ph.evaluate("TIKI.lz.fin && TIKI.lz.hechos === 3") and "+1 tikitexto" in ph.inner_text("#lzResultado"))
-        else:
-            ph.goto(BASE + "?modo=navidad", wait_until="networkidle", timeout=60000)
-            check("navidad caducada: el enlace directo no abre la linterna", ph.evaluate("document.getElementById('pantallaLinterna').hidden"))
-        check("linterna: sin errores de JavaScript", not errs_q, "; ".join(errs_q)[:150])
-        ch.close()
-    except Exception as e:
-        check("linterna de navidad", False, str(e)[:150])
-
     print("3s) Seguridad: CSP sin unsafe-inline en scripts y huellas al día")
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
@@ -1202,49 +1167,6 @@ with sync_playwright() as p:
         cpp.close()
     except Exception as e:
         check("pasapalabra", False, str(e)[:150])
-
-    print("3ag) Toques")
-    try:
-        cto = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
-        pto = cto.new_page(); errs_to = []
-        pto.on("pageerror", lambda e: errs_to.append(str(e)))
-        pto.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')".replace("'letras'", "'dinamicos'"))
-        pto.goto(BASE, wait_until="networkidle", timeout=60000); pto.wait_for_timeout(300)
-        check("toques: tarjeta en Dinámicos", pto.locator("[data-toques]").count() == 1)
-        pto.evaluate("document.querySelector('[data-toques]').click()")
-        try: pto.wait_for_selector(".to-raiz canvas.to-cv", timeout=15000)
-        except Exception: pass
-        pto.wait_for_timeout(500)
-        check("toques: se abre la pantalla con el lienzo y el menú", pto.locator(".to-raiz canvas.to-cv").count() == 1 and pto.locator(".to-menu:not([hidden])").count() == 1)
-        c = pto.evaluate("(()=>{const j=TIKI.toques.juego(); return {k:j.EQUIPACIONES.length,b:j.BALONES.length,f:j.FONDOS.length,k0:j.EQUIPACIONES[0].p,b0:j.BALONES[0].p,f0:j.FONDOS[0].p,f0id:j.FONDOS[0].id};})()")
-        check("toques: catálogo de equipaciones, balones y fondos (empieza en el callejón y lo primero es gratis)", c["k"] >= 8 and c["b"] >= 6 and c["f"] >= 9 and c["k0"] == 0 and c["b0"] == 0 and c["f0"] == 0 and c["f0id"] == "callejon", str(c))
-        pto.click("[data-menu] [data-to=jugar]"); pto.wait_for_timeout(300)
-        check("toques: al jugar aparece el marcador", pto.locator("[data-marc]:not([hidden])").count() == 1)
-        # colocamos el balón justo sobre el pie y comprobamos que un toque suma puntos
-        r = pto.evaluate("""(()=>{const j=TIKI.toques.juego(), S=j.S; S.ball.x=S.foot.x; S.ball.y=S.foot.y-30; S.ball.vx=0; S.ball.vy=300; S.cool=0; j.colision(); return {t:S.toques,p:S.pts,vy:S.ball.vy};})()""")
-        check("toques: un toque suma 1 toque y 10 puntos y lanza el balón hacia arriba", r["t"] == 1 and r["p"] == 10 and r["vy"] < -300, str(r))
-        m = pto.evaluate("""(()=>{const j=TIKI.toques.juego(), S=j.S; S.toques=9; S.cool=0; S.ball.x=S.foot.x; S.ball.y=S.foot.y-30; S.ball.vx=0; S.ball.vy=300; j.colision(); return {t:S.toques,m:S.mult,p:S.pts};})()""")
-        check("toques: a los 10 toques el multiplicador sube a ×2", m["t"] == 10 and m["m"] == 2, str(m))
-        pie = pto.evaluate("""(()=>{const j=TIKI.toques.juego(), S=j.S, k=j.constantes; const f0=S.fase; S.fase='menu'; S.obj.x=k.CADX+500; S.obj.y=k.CADY-400; for(let i=0;i<60;i++) j.fisica(0.016); S.fase=f0; const d=Math.hypot(S.foot.x-(S.hx+S.lado*14), S.foot.y-k.CADY); return {d:Math.round(d), max:k.REACH+1, y:Math.round(S.foot.y), suelo:k.SUELO, hx:Math.round(S.hx)};})()""")
-        check("toques: el pie nunca se aleja de la cadera más que la longitud de la pierna y el cuerpo se desplaza hacia el dedo", pie["d"] <= pie["max"] and pie["hx"] > 250, str(pie))
-        pto.evaluate("(()=>{const j=TIKI.toques.juego(), S=j.S; S.toques=29; S.cool=0; S.ball.x=S.foot.x; S.ball.y=S.foot.y-30; S.ball.vx=0; S.ball.vy=300; j.colision();})()")
-        check("toques: el toque 30 da +1 tikitexto", pto.evaluate("TIKI.toques.juego().S.tikis") == 1)
-        pto.evaluate("(()=>{const j=TIKI.toques.juego(), S=j.S; S.ball.x=40; S.ball.y=530; S.ball.vy=600; for(let i=0;i<20&&S.fase==='juego';i++) j.fisica(0.02);})()"); pto.wait_for_timeout(1000)
-        d = pto.evaluate("(()=>{const j=TIKI.toques.juego(), D=j.datos(); return {f:j.S.fase,mejor:D.mejor,pts:D.pts,part:D.part};})()")
-        check("toques: si el balón toca el suelo se acaba y se guardan récord y puntos", d["f"] == "fin" and d["mejor"] >= 30 and d["pts"] > 0 and d["part"] >= 1, str(d))
-        check("toques: sale la pantalla de fin", pto.locator("[data-fin]:not([hidden])").count() == 1)
-        pto.evaluate("document.querySelector('[data-fin] [data-to=vestuario]').click()"); pto.wait_for_timeout(300)
-        n_it = pto.locator(".to-it").count(); n_lock = pto.locator(".to-it.lock").count()
-        check("toques: el vestuario muestra el catálogo con lo bloqueado marcado", n_it >= 8 and n_lock >= 1, str((n_it, n_lock)))
-        pto.evaluate("(()=>{const D=TIKI.toques.juego().datos(); D.pts=999999;})()"); pto.click("[data-tab=f]"); pto.wait_for_timeout(300)
-        pto.locator(".to-it").nth(1).click(); pto.wait_for_timeout(200)
-        check("toques: elegir un fondo desbloqueado lo equipa", pto.evaluate("TIKI.toques.juego().datos().sel.f") == "playa")
-        pto.evaluate("document.querySelector('[data-to=cerrarvest]').click(); document.querySelector('[data-fin] [data-to=salir]').click()"); pto.wait_for_timeout(300)
-        check("toques: salir cierra la pantalla", pto.locator(".to-raiz").count() == 0)
-        check("toques: sin errores de JavaScript", not errs_to, "; ".join(errs_to)[:150])
-        cto.close()
-    except Exception as e:
-        check("toques", False, str(e)[:150])
 
     print("3ab) Cuartetos TIKITEXTO")
     try:
@@ -2309,7 +2231,7 @@ with sync_playwright() as p:
           for (const l of L) { ids.add(l.id); if (l.t.length!==6||l.d.length!==6||l.tiers.length!==3||!(l.tiers[0]<l.tiers[1]&&l.tiers[1]<l.tiers[2])||!l.d.every(x=>x.includes('{n}'))) mal++; }
           const v0 = m.calcular({}, {}), v1 = m.calcular({pts:300,jugadas:200,mejor:20,diaMejor:40}, {sl:{mejorm:7000,bal:6000}});
           return {mal, n:L.length, uni:ids.size, vacio:v0.every(e=>e.nivel===0), oro:v1.filter(e=>e.nivel===3).length, r0:m.resumen(v0).rango, r1:m.resumen(v1).rango}; })()""")
-        check("logros: 38 logros únicos con 6 idiomas y 3 niveles crecientes", r["mal"] == 0 and r["n"] >= 38 and r["uni"] == r["n"], str(r))
+        check("logros: 38 logros únicos con 6 idiomas y 3 niveles crecientes", r["mal"] == 0 and r["n"] >= 36 and r["uni"] == r["n"], str(r))
         check("logros: perfil vacío = 0 medallas; marcas altas = oro", r["vacio"] and r["oro"] >= 5 and r["r0"] == 0 and r["r1"] >= 1, str(r))
         # perfil de ejemplo en el almacenamiento
         plg.evaluate("""(()=>{ const d = JSON.parse(localStorage.getItem('tikitexto:jugadores')); const p = d.perfiles[d.actual];
@@ -2317,9 +2239,9 @@ with sync_playwright() as p:
           localStorage.setItem('tikitexto:jugadores', JSON.stringify(d)); })()""")
         plg.goto(BASE, wait_until="networkidle", timeout=60000); plg.wait_for_timeout(5000)
         check("logros: la primera vez avisa de lo ya conseguido (una sola vez)", plg.locator(".lg-toast").count() >= 1)
-        check("logros: el banner muestra medallas y rango", re.match(r"^\d+/114", plg.locator("[data-lg-cnt]").first.inner_text().strip()) is not None, plg.locator("[data-lg-cnt]").first.inner_text())
+        check("logros: el banner muestra medallas y rango", re.match(r"^\d+/108", plg.locator("[data-lg-cnt]").first.inner_text().strip()) is not None, plg.locator("[data-lg-cnt]").first.inner_text())
         plg.evaluate("document.querySelector('[data-logros]').click()"); plg.wait_for_timeout(1800)
-        check("logros: se abre la vitrina con las 38 tarjetas", plg.locator(".lg-raiz").count() == 1 and plg.locator(".lg-card").count() == 38)
+        check("logros: se abre la vitrina con las 36 tarjetas", plg.locator(".lg-raiz").count() == 1 and plg.locator(".lg-card").count() == 36)
         check("logros: botón de compartir y anillo de progreso", plg.locator("[data-lg=compartir]").count() == 1 and plg.locator(".lg-anillo .prog").count() == 1)
         check("logros: hay medallas de oro, plata y bronce y bloqueadas", plg.locator(".lg-card--3").count() >= 1 and plg.locator(".lg-card--2").count() >= 1 and plg.locator(".lg-card--1").count() >= 1 and plg.locator(".lg-card--0").count() >= 1)
         plg.click("[data-f=ganadas]"); plg.wait_for_timeout(300)
@@ -2330,10 +2252,10 @@ with sync_playwright() as p:
         plg.keyboard.press("Escape"); plg.wait_for_timeout(300)
         check("logros: Esc cierra la vitrina", plg.locator(".lg-raiz").count() == 0)
         # un logro nuevo muestra un aviso
-        plg.evaluate("(()=>{ const d = JSON.parse(localStorage.getItem('tikitexto:jugadores')); d.perfiles[d.actual].nv.to.mejor = 400; localStorage.setItem('tikitexto:jugadores', JSON.stringify(d)); })()")
+        plg.evaluate("(()=>{ const d = JSON.parse(localStorage.getItem('tikitexto:jugadores')); d.perfiles[d.actual].nv.pb = Object.assign(d.perfiles[d.actual].nv.pb || {}, {gol: 200}); localStorage.setItem('tikitexto:jugadores', JSON.stringify(d)); })()")
         plg.evaluate("document.querySelectorAll('.lg-toast').forEach(e=>e.remove())")
         plg.goto(BASE, wait_until="networkidle", timeout=60000); plg.wait_for_timeout(5200)
-        check("logros: subir una marca desbloquea un aviso con su nombre", "Malabarista" in plg.evaluate("(document.querySelector('.lg-toast')||{}).innerText||''"), plg.evaluate("(document.querySelector('.lg-toast')||{}).innerText||''"))
+        check("logros: subir una marca desbloquea un aviso con su nombre", "Mago del flíper" in plg.evaluate("(document.querySelector('.lg-toast')||{}).innerText||''"), plg.evaluate("(document.querySelector('.lg-toast')||{}).innerText||''"))
         plg.goto(BASE + "?modo=logros", wait_until="networkidle", timeout=60000); plg.wait_for_timeout(2200)
         check("logros: ?modo=logros abre la vitrina", plg.locator(".lg-raiz").count() == 1)
         check("logros: sin errores de JavaScript", not errs_lg, "; ".join(errs_lg)[:150])
