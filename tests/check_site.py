@@ -128,7 +128,7 @@ with sync_playwright() as p:
         pg3.goto(BASE, wait_until="networkidle", timeout=60000)
         pg3.wait_for_timeout(600)
         pg3.click("[data-grupo-btn=dinamicos]"); pg3.wait_for_timeout(200)
-        check("la sección NOVEDAD se ve en el menú", pg3.is_visible(".novedad"))
+        check("la sección NOVEDAD se ve en el menú", pg3.is_visible("[data-novedad=tarjetas]"))
         pg3.evaluate("document.querySelector('[data-grupo-btn=dinamicos]').click()"); pg3.click("[data-novedad=fichajes]")
         pg3.wait_for_timeout(400)
         check("primera vez: tutorial obligatorio del modo", pg3.is_visible("#modalTutorial") and not pg3.is_visible("#tutCerrar"))

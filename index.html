@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-n04q1GGcc7VDy1wzskMTKWZpGSRWJZMPPkfd9jMZOmQ=' 'sha256-oMYQz1NXkbX2s9bymskXVb7zr703Sp6M9oi7O8iDmUY=' 'sha256-q/XIlQkgCFq7cK4QzD3ZMmfR9G22kjBu33q3OS8BGfw=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CpkBPHch8YX5qeOd8CjFpsXGyhxcXOjhjZf0vclkKsY=' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-n04q1GGcc7VDy1wzskMTKWZpGSRWJZMPPkfd9jMZOmQ=' 'sha256-oMYQz1NXkbX2s9bymskXVb7zr703Sp6M9oi7O8iDmUY=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1760,7 +1760,6 @@ button.ir-juegos { border: 0; cursor: pointer; }
 .vj-tab[aria-selected="true"] { color: #fff; border-color: transparent; transform: translateY(-1px); }
 .vj-tab--letras[aria-selected="true"] { background: linear-gradient(135deg, #1f8f6a, #1b5fd6); box-shadow: 0 8px 22px rgba(27,95,214,.4); }
 .vj-tab--din[aria-selected="true"] { background: linear-gradient(#1a1030, #0c1b2e) padding-box, conic-gradient(from 0deg, #ff2e63, #ffd300, #2eff7b, #19c8ff, #a24bff, #ff2e63) border-box; border: 2px solid transparent; box-shadow: 0 8px 24px rgba(162,75,255,.45); }
-.vj-tab--din:not([aria-selected="true"])::after { content: "NUEVO"; position: absolute; top: 4px; right: 8px; padding: 2px 7px; border-radius: 999px; background: #ff2e63; color: #fff; font: 900 .56rem/1.2 var(--fuente); letter-spacing: .08em; }
 .vj-tab--map[aria-selected="true"] { background: linear-gradient(135deg, #0b6a8a, #1f8f6a 58%, #d9a21b); box-shadow: 0 8px 22px rgba(11,106,138,.45); }
 .vj-tab--map:not([aria-selected="true"])::after { content: "NUEVO"; position: absolute; top: 4px; right: 6px; padding: 2px 7px; border-radius: 999px; background: #0b6a8a; color: #fff; font: 900 .56rem/1.2 var(--fuente); letter-spacing: .08em; }
 .vj-tab:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
@@ -1867,55 +1866,89 @@ html.vs-abierto { overflow: hidden; }
 .vj-grupo > .tarjeta .tarjeta__icono { width: 100%; height: 130px; display: grid; place-items: center; border-radius: 14px; }
 .vj-grupo > .tarjeta .tarjeta__icono svg { width: 76px; height: 76px; }
 .vj-grupo .rejilla-modos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
-/* Letras compacto (30-nov-2026): cuadrícula de mosaicos para ver todos los juegos de un vistazo. Para volver al diseño anterior basta quitar la clase vj-compacto de #grupoLetras. */
+/* Juegos en mosaicos (30-nov-2026): Letras, Videojuegos y Mapas. Para volver al diseño anterior basta quitar la clase vj-compacto de cada .vj-grupo. */
 .vj-cuenta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 10px; font: 900 .72rem/1.3 var(--fuente); letter-spacing: .02em; color: #fff; background: linear-gradient(90deg, #2e9e6b, #2456d6); border-radius: 999px; }
 .vj-cuenta[hidden] { display: none; }
-#grupoLetras.vj-compacto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-#grupoLetras.vj-compacto > .inicio__descripcion { margin: -4px 0 2px; }
-.vj-compacto > .ch-card, .vj-compacto > .ah-card, .vj-compacto > .tarjeta { min-width: 0; padding: 10px 10px 12px; gap: 7px; border-radius: 18px; }
-.vj-compacto > .ch-card .ch-card__dib, .vj-compacto > .ah-card .ah-card__dib { height: 100px; border-radius: 12px; }
-.vj-compacto > .ch-card .ch-card__dib svg, .vj-compacto > .ah-card .ah-card__dib svg { height: 86px; }
+.vj-grupo.vj-compacto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.vj-grupo.vj-compacto > .inicio__descripcion { margin: -4px 0 2px; }
+.vj-compacto > .ch-card, .vj-compacto > .ah-card, .vj-compacto > .tarjeta, .vj-compacto > .nd-card, .vj-compacto .novedad__tarjeta { position: relative; min-width: 0; margin: 0; display: grid; grid-template-columns: 1fr; align-content: start; gap: 7px; padding: 10px 10px 12px; border-radius: 18px; text-align: left; }
 .vj-compacto > .ch-card > span:last-child, .vj-compacto > .ah-card > span:last-child { min-width: 0; }
-.vj-compacto .ah-card__sello { padding: 2px 8px; font-size: .56rem; letter-spacing: .08em; }
-.vj-compacto .ch-card__titulo, .vj-compacto .ah-card__titulo { margin: 5px 0 3px; font-size: clamp(.95rem, 4.3vw, 1.12rem); line-height: 1.1; overflow-wrap: anywhere; }
-.vj-compacto .ah-card__desc { display: -webkit-box; font-size: .76rem; line-height: 1.32; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vj-compacto .ah-card__accion { margin-top: 6px; font-size: .8rem; }
-/* Tarjetas anchas: Navidad y el diario */
-.vj-compacto > .nd-card, .vj-compacto > .tarjeta { grid-column: span 2; }
-.vj-compacto > .nd-card { grid-template-columns: 76px 1fr; align-items: center; gap: 12px; padding: 12px 14px; }
-.vj-compacto > .nd-card .nd-card__dib { width: 76px; height: 84px; background: rgba(255,255,255,.06); }
-.vj-compacto .nd-card__sello { padding: 2px 8px; font-size: .58rem; }
-.vj-compacto .nd-card__titulo { margin-top: 5px; font-size: 1.2rem; }
-.vj-compacto .nd-card__desc { display: -webkit-box; margin-top: 3px; font-size: .78rem; line-height: 1.32; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vj-compacto .nd-card__cuenta { margin-top: 5px; font-size: .74rem; }
-.vj-compacto .nd-card__accion { margin-top: 4px; font-size: .82rem; }
-.vj-compacto > .tarjeta { grid-template-columns: 76px 1fr; grid-template-areas: "ico cuerpo" "ico pie"; align-items: center; gap: 4px 12px; padding: 12px 14px; }
-.vj-compacto > .tarjeta .tarjeta__icono { grid-area: ico; width: 76px; height: 76px; }
-.vj-compacto > .tarjeta .tarjeta__icono svg { width: 40px; height: 40px; }
-.vj-compacto > .tarjeta .tarjeta__cuerpo { grid-area: cuerpo; min-width: 0; }
-.vj-compacto > .tarjeta .tarjeta__pie { grid-area: pie; margin-top: 2px; padding-top: 6px; }
-.vj-compacto > .tarjeta .tarjeta__texto { display: -webkit-box; font-size: .8rem; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vj-compacto > .ah-card { grid-column: span 2; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; padding: 12px 14px; }
-.vj-compacto > .ah-card .ah-card__dib { width: 96px; height: 92px; }
-.vj-compacto > .ah-card .ah-card__dib svg { height: 80px; }
-.vj-compacto .ah-card__titulo { font-size: clamp(1.05rem, 4.6vw, 1.3rem); }
-@media (min-width: 700px) {
-  .vj-compacto > .ah-card { grid-template-columns: 42% 1fr; align-content: stretch; gap: 16px; padding: 12px 18px 12px 12px; }
-  .vj-compacto > .ah-card .ah-card__dib { width: 100%; height: 100%; min-height: 150px; }
-  .vj-compacto > .ah-card .ah-card__dib svg { height: 150px; }
-  .vj-compacto .ah-card__titulo { font-size: 1.55rem; }
-  .vj-compacto > .ah-card .ah-card__desc { font-size: .86rem; -webkit-line-clamp: 3; }
-}
+/* zona del dibujo, igual en todos */
+.vj-compacto > .ch-card .ch-card__dib, .vj-compacto > .ah-card .ah-card__dib, .vj-compacto > .nd-card .nd-card__dib, .vj-compacto > .tarjeta .tarjeta__icono, .vj-compacto .novedad__icono { position: relative; width: 100%; height: 100px; display: grid; place-items: center; border-radius: 12px; }
+.vj-compacto > .ch-card .ch-card__dib svg, .vj-compacto > .ah-card .ah-card__dib svg { width: auto; height: 86px; }
+.vj-compacto .ah-card__sello, .vj-compacto .nd-card__sello { padding: 2px 8px; font-size: .56rem; letter-spacing: .08em; }
+.vj-compacto .ch-card__titulo, .vj-compacto .ah-card__titulo, .vj-compacto .nd-card__titulo, .vj-compacto .tarjeta__titulo, .vj-compacto .novedad__nombre { margin: 5px 0 3px; font-size: clamp(.95rem, 4.3vw, 1.12rem); line-height: 1.1; overflow-wrap: anywhere; }
+.vj-compacto .ah-card__desc, .vj-compacto .nd-card__desc, .vj-compacto .tarjeta__texto, .vj-compacto .novedad__desc { display: -webkit-box; margin-top: 0; font-size: .76rem; line-height: 1.32; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vj-compacto .ah-card__accion, .vj-compacto .nd-card__accion, .vj-compacto .novedad__accion { margin-top: 6px; font-size: .8rem; }
+/* Linterna de Navidad */
+.vj-compacto > .nd-card .nd-card__dib { background: rgba(255,255,255,.06); }
+.vj-compacto > .nd-card .nd-arbol { left: 50%; bottom: 4px; transform: translateX(-60%); font-size: 58px; }
+.vj-compacto > .nd-card .nd-muneco { right: 22%; top: 10px; }
+.vj-compacto > .nd-card .nd-estrella { left: 22%; top: 10px; }
+.vj-compacto .nd-card__cuenta { margin-top: 2px; font-size: .7rem; }
+/* Diario */
+.vj-compacto > .tarjeta .tarjeta__icono svg { width: 52px; height: 52px; }
+.vj-compacto > .tarjeta .tarjeta__cuerpo { min-width: 0; }
+.vj-compacto > .tarjeta .tarjeta__pie { margin-top: 2px; padding-top: 6px; }
+/* Ahorcado */
+.vj-compacto > .ah-card .ah-card__dib { background: rgba(255,255,255,.06); }
+.vj-compacto .ah-card__titulo { font-size: clamp(1rem, 4.4vw, 1.18rem); }
+/* Novedad (tarjetas y fichajes) como dos mosaicos más */
+.vj-compacto .novedad { display: contents; }
+.vj-compacto .novedad__brillo, .vj-compacto .novedad__chispa, .vj-compacto .novedad__cab { display: none; }
+.vj-compacto .novedad__rejilla { display: contents; }
+.vj-compacto .novedad__tarjeta { color: #fff; background: linear-gradient(145deg, #2b1f6e, #0a2a4d); border: 2px solid rgba(255,255,255,.25); box-shadow: 0 10px 24px rgba(10,20,60,.25); }
+.vj-compacto .novedad__tarjeta:hover { border-color: rgba(255,255,255,.5); box-shadow: 0 12px 28px rgba(10,20,60,.35); transform: translateY(-3px); }
+.vj-compacto .novedad__icono svg { width: 60px; height: 60px; }
+.vj-compacto .novedad__nombre { color: #ffe600; font-weight: 900; }
+.vj-compacto .novedad__desc { color: #c9d6f0; }
+.vj-compacto .novedad__accion { color: #ffe94a; }
+/* Aura de los modos especiales */
+@keyframes vjAura { 0%, 100% { box-shadow: 0 0 0 2px var(--aura), 0 0 14px var(--aura), 0 0 30px var(--aura2); } 50% { box-shadow: 0 0 0 2px var(--aura), 0 0 24px var(--aura), 0 0 46px var(--aura2); } }
+@keyframes vjAuraArco { 0% { box-shadow: 0 0 0 2px #ff2d6f, 0 0 20px rgba(255,45,111,.6); } 25% { box-shadow: 0 0 0 2px #ffe135, 0 0 20px rgba(255,225,53,.6); } 50% { box-shadow: 0 0 0 2px #38e07b, 0 0 20px rgba(56,224,123,.6); } 75% { box-shadow: 0 0 0 2px #25c7ff, 0 0 20px rgba(37,199,255,.6); } 100% { box-shadow: 0 0 0 2px #ff2d6f, 0 0 20px rgba(255,45,111,.6); } }
+.vj-compacto > .vj-aura { --aura: rgba(255,255,255,.6); --aura2: rgba(255,255,255,.2); animation: vjAura 2.8s ease-in-out infinite; }
+.vj-compacto > .nd-card.vj-aura { --aura: rgba(255,92,92,.75); --aura2: rgba(255,205,90,.35); }
+.vj-compacto > .tarjeta.vj-aura { --aura: rgba(46,200,120,.75); --aura2: rgba(120,230,90,.3); }
+.vj-compacto > .sl-card.vj-aura { --aura: rgba(255,138,61,.8); --aura2: rgba(123,44,191,.45); }
+.vj-compacto > .ma-card.vj-aura { --aura: rgba(255,200,61,.8); --aura2: rgba(25,180,220,.35); }
+.vj-compacto > .ah-card.vj-aura { animation: vjAuraArco 6s linear infinite; }
+/* Insignia NUEVO (solo en unos pocos juegos) */
+.vj-nuevo { position: absolute; top: 8px; right: 8px; z-index: 3; padding: 3px 8px; font: 900 .62rem/1.2 var(--fuente); letter-spacing: .08em; color: #fff; background: #ff2e63; border-radius: 999px; box-shadow: 0 2px 8px rgba(255,46,99,.5); }
+@media (prefers-reduced-motion: reduce) { .vj-compacto > .vj-aura { animation: none !important; box-shadow: 0 0 0 2px var(--aura, #ff2d6f), 0 0 18px var(--aura2, rgba(255,45,111,.4)); } }
 @media (max-width: 699px) {
-  #grupoLetras.vj-compacto { grid-template-columns: 1fr 1fr; gap: 10px; }
-  #grupoLetras.vj-compacto > .inicio__descripcion { font-size: .84rem; }
+  .vj-grupo.vj-compacto { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vj-grupo.vj-compacto > .inicio__descripcion { font-size: .84rem; }
   .vj-compacto > .ch-card .ah-card__sello { display: none; }
-  .vj-compacto > .ch-card .ch-card__dib { height: 88px; }
-  .vj-compacto > .ch-card .ch-card__dib svg { height: 76px; }
-  .vj-compacto > .ah-card .ah-card__dib { width: 76px; height: 80px; }
-  .vj-compacto > .ah-card { grid-template-columns: 76px 1fr; }
+  .vj-compacto > .ch-card .ch-card__dib, .vj-compacto > .ah-card .ah-card__dib, .vj-compacto > .nd-card .nd-card__dib, .vj-compacto > .tarjeta .tarjeta__icono, .vj-compacto .novedad__icono { height: 88px; }
+  .vj-compacto > .ch-card .ch-card__dib svg, .vj-compacto > .ah-card .ah-card__dib svg { height: 76px; }
+  .vj-compacto .nd-card__sello { display: none; }
+  .vj-compacto .nd-card__cuenta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-@media (max-width: 329px) { #grupoLetras.vj-compacto { grid-template-columns: 1fr; } .vj-compacto > .nd-card, .vj-compacto > .tarjeta, .vj-compacto > .ah-card { grid-column: auto; } }
+@media (max-width: 329px) { .vj-grupo.vj-compacto { grid-template-columns: 1fr; } }
+/* Barra de progreso (tikitextos, logros, racha) */
+.vj-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 6px; }
+.vj-stat { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 12px; font: inherit; text-align: left; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.vj-stat:hover { transform: translateY(-1px); border-color: var(--c); box-shadow: 0 6px 16px rgba(10,20,40,.08); }
+.vj-stat:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.vj-stat__ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; font-size: 1rem; line-height: 1; border-radius: 10px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.vj-stat__txt { display: grid; min-width: 0; flex: 1; }
+.vj-stat__txt b { font: 900 1.12rem/1.1 var(--fuente); letter-spacing: -.01em; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vj-stat__lab { font-size: .72rem; font-weight: 700; line-height: 1.25; color: var(--texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vj-stat__sub { font-style: normal;  font-size: .7rem; font-weight: 800; line-height: 1.25; color: var(--c2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vj-stat__ir { flex: none; color: var(--texto-suave); font-size: 1.1rem; line-height: 1; }
+.vj-stat--tk { --c: #e8a200; --c2: #b37a00; }
+.vj-stat--lg { --c: #7a5cff; --c2: #5b3fdc; }
+.vj-stat--rg { --c: #ff6a1f; --c2: #d4520f; }
+.vj-stat--rg.off .vj-stat__ico { filter: grayscale(1); opacity: .6; }
+:root[data-tema="oscuro"] .vj-stat--tk { --c2: #ffc83d; } :root[data-tema="oscuro"] .vj-stat--lg { --c2: #b4a2ff; } :root[data-tema="oscuro"] .vj-stat--rg { --c2: #ff9d5c; }
+@media (max-width: 599px) {
+  .vj-stats { gap: 6px; }
+  .vj-stat { flex-direction: column; align-items: flex-start; gap: 6px; padding: 9px 10px; }
+  .vj-stat__ico { width: 28px; height: 28px; font-size: .9rem; border-radius: 9px; }
+  .vj-stat__sub, .vj-stat__ir { display: none; }
+  .vj-stat__txt b { font-size: 1.05rem; }
+}
+.vj-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .vj__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 10px; }
 .vj__volver { border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 800 .9rem/1 var(--fuente-titulo); color: var(--texto); background: rgba(127,127,127,.15); box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
 .vj__volver:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
@@ -2571,14 +2604,16 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
       <button type="button" class="vj-tab vj-tab--din" role="tab" id="tabDin" data-grupo-btn="dinamicos" aria-selected="false" aria-controls="grupoDinamicos"><canvas class="vj-tab__fx" data-fx="din" aria-hidden="true"></canvas><span class="vj-tab__ico" aria-hidden="true">🎮</span><b>Dinámicos</b><small>Física, reflejos y retos</small></button>
       <button type="button" class="vj-tab vj-tab--map" role="tab" id="tabMapas" data-grupo-btn="mapas" aria-selected="false" aria-controls="grupoMapas"><span class="vj-tab__ico" aria-hidden="true">🗺️</span><b>Mapas</b><small>5 juegos</small></button>
     </div>
-    <button type="button" class="tikis" data-stats aria-label="Ver estadísticas y ranking"><span>⚡</span><b id="tikisNum">0</b> tikitextos <em id="tikisNivel">Cantera</em><span>Ver ranking ›</span></button>
-    <button type="button" class="lg-banner" data-logros aria-label="Vitrina de logros"><span class="lg-banner__ico" aria-hidden="true"><i>🥉</i><i>🥈</i><i>🥇</i></span><span class="lg-banner__txt"><b>Vitrina de logros</b><small>Medallas de bronce, plata y oro</small></span><em class="lg-banner__cnt" data-lg-cnt data-no-t><span data-lg-n></span><span class="lg-banner__rg" data-lg-r></span></em><span class="lg-banner__go" aria-hidden="true">›</span></button>
-    <button type="button" class="rg-banner" data-racha aria-label="Racha diaria"><span class="rg-banner__ico" aria-hidden="true">🔥</span><span class="rg-banner__txt"><b>Racha diaria</b><small data-rg-s>Completa un reto cada día</small></span><em class="rg-banner__n" data-rg-n data-no-t>0</em><span class="rg-banner__go" aria-hidden="true">›</span></button>
+    <div class="vj-stats" role="group" aria-label="Tu progreso">
+      <button type="button" class="vj-stat vj-stat--tk" data-stats aria-label="Ver estadísticas y ranking"><span class="vj-stat__ico" aria-hidden="true">⚡</span><span class="vj-stat__txt"><b id="tikisNum" data-no-t>0</b><span class="vj-stat__lab">tikitextos</span><em class="vj-stat__sub" id="tikisNivel">Cantera</em></span><span class="vj-stat__ir" aria-hidden="true">›</span></button>
+      <button type="button" class="vj-stat vj-stat--lg" data-logros aria-label="Vitrina de logros"><span class="vj-stat__ico" aria-hidden="true">🏅</span><span class="vj-stat__txt" data-lg-cnt><b data-lg-n data-no-t>0</b><span class="vj-stat__lab">Logros</span><em class="vj-stat__sub" data-lg-r data-no-t></em></span><span class="vj-stat__ir" aria-hidden="true">›</span></button>
+      <button type="button" class="vj-stat vj-stat--rg off" data-racha aria-label="Racha diaria"><span class="vj-stat__ico" aria-hidden="true">🔥</span><span class="vj-stat__txt"><b data-rg-n data-no-t>0</b><span class="vj-stat__lab">Racha diaria</span><em class="vj-stat__sub" data-rg-s>Completa un reto cada día</em></span><span class="vj-stat__ir" aria-hidden="true">›</span></button>
+    </div>
 
     <div class="vj-grupo vj-compacto" id="grupoLetras" role="tabpanel" aria-labelledby="tabLetras" data-grupo="letras">
     <h2 class="inicio__juegos" id="tituloJuegos">Juegos de letras <span class="vj-cuenta" data-vj-cuenta hidden></span></h2>
     <p class="inicio__descripcion">Seis intentos para descubrir el jugador oculto. Cada letra te dice si está en la posición correcta, si aparece en otro sitio o si no forma parte del nombre.</p>
-    <button type="button" class="nd-card" data-navidad id="ndCard" hidden>
+    <button type="button" class="nd-card vj-aura" data-navidad id="ndCard" hidden>
       <span class="nd-card__dib" aria-hidden="true"><i class="nd-arbol">🎄</i><i class="nd-muneco">⛄</i><i class="nd-estrella">⭐</i></span>
       <span class="nd-card__cuerpo">
         <span class="nd-card__sello">⏳ MODO DE TIEMPO LIMITADO</span>
@@ -2588,7 +2623,7 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
         <span class="nd-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
     </button>
-    <button type="button" class="tarjeta" data-modo="diario">
+    <button type="button" class="tarjeta vj-aura" data-modo="diario">
       <span class="tarjeta__icono" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="5" width="18" height="16" rx="3"/>
@@ -2609,7 +2644,7 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
       </span>
     </button>
 
-    <button type="button" class="ah-card" data-ahorcado>
+    <button type="button" class="ah-card vj-aura" data-ahorcado>
       <span class="ah-card__dib" aria-hidden="true"><svg viewBox="0 0 120 140" class="ah-svg ah-svg--bucle" aria-hidden="true"><g class="ah-horca"><path d="M12 128H72M30 128V14H84M30 36L52 14"/></g><g class="ah-fig"><path class="ah-cuerda" d="M84 14V30"/><circle class="ah-p ah-p1" pathLength="1" cx="84" cy="40" r="10"/><path class="ah-p ah-p2" pathLength="1" d="M84 50V88"/><path class="ah-p ah-p3" pathLength="1" d="M68 76L84 60L100 76"/><path class="ah-p ah-p4" pathLength="1" d="M84 88L71 114"/><path class="ah-p ah-p5" pathLength="1" d="M84 88L97 114"/><path class="ah-x" d="M78.5 35.5l4 4m0-4l-4 4M85.5 35.5l4 4m0-4l-4 4"/></g></svg></span>
       <span>
         <span class="ah-card__sello">MODO ESPECIAL</span>
@@ -2622,7 +2657,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card pn-card" data-serpiente>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#140f3a" stroke="#ff3dcb" stroke-width="3"/><path d="M28 36L52 36 76 60 76 84" fill="none" stroke="#19e6ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><g font-family="system-ui,sans-serif" font-weight="900" font-size="17" text-anchor="middle" fill="#06121c"><circle cx="28" cy="36" r="13" fill="#19e6ff"/><text x="28" y="42">M</text><circle cx="52" cy="36" r="13" fill="#ff3dcb"/><text x="52" y="42">E</text><circle cx="76" cy="60" r="13" fill="#ffe94a"/><text x="76" y="66">S</text><circle cx="76" cy="84" r="13" fill="#41ff8a"/><text x="76" y="90">S</text><circle cx="40" cy="84" r="13" fill="#ff9a1f"/><text x="40" y="90">I</text></g></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">CRACKS OCULTOS</span>
         <span class="ah-card__desc">Cada letra esconde a un futbolista del tema. Desliza el dedo para descubrirlos todos antes de que se acabe el tiempo.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2632,7 +2666,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card cu-card" data-cuartetos>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#140f3a" stroke="#ffd23a" stroke-width="3"/><g font-family="system-ui,sans-serif" font-weight="900" font-size="9" text-anchor="middle" fill="#0a1020"><rect x="14" y="16" width="40" height="20" rx="5" fill="#ffd23a"/><text x="34" y="30">MESSI</text><rect x="60" y="16" width="40" height="20" rx="5" fill="#ffd23a"/><text x="80" y="30">XAVI</text><rect x="14" y="42" width="40" height="20" rx="5" fill="#41ff8a"/><text x="34" y="56">BUFFON</text><rect x="60" y="42" width="40" height="20" rx="5" fill="#41ff8a"/><text x="80" y="56">PIRLO</text><rect x="14" y="68" width="40" height="20" rx="5" fill="#4aa8ff"/><text x="34" y="82">ZIDANE</text><rect x="60" y="68" width="40" height="20" rx="5" fill="#4aa8ff"/><text x="80" y="82">HENRY</text><rect x="14" y="94" width="86" height="14" rx="5" fill="#c77dff"/><text x="57" y="105">? ? ? ?</text></g></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">CUARTETOS TIKITEXTO</span>
         <span class="ah-card__desc">16 nombres, 4 grupos escondidos. Descubre qué tienen en común y completa el reto diario.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2642,7 +2675,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card pe-card" data-pertenece>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#1a1250" stroke="#ffd23a" stroke-width="3"/><rect x="22" y="16" width="76" height="30" rx="9" fill="#2a3a8a" stroke="#19e6ff" stroke-width="2"/><text x="60" y="37" text-anchor="middle" font-family="system-ui,Arial" font-weight="900" font-size="17" fill="#fff">¿A QUÉ?</text><g stroke-width="2"><rect x="16" y="56" width="42" height="22" rx="7" fill="#1a8f4f" stroke="#41ff8a"/><rect x="62" y="56" width="42" height="22" rx="7" fill="#243066" stroke="#7a8cd6"/><rect x="16" y="84" width="42" height="22" rx="7" fill="#243066" stroke="#7a8cd6"/><rect x="62" y="84" width="42" height="22" rx="7" fill="#243066" stroke="#7a8cd6"/></g><path d="M26 67l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">¿A QUÉ PERTENECE?</span>
         <span class="ah-card__desc">Un jugador, un club o un estadio arriba y cuatro opciones abajo: elige a qué pertenece. Cada ronda es más difícil y el tiempo baja.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2650,9 +2682,9 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     </button>
 
     <button type="button" class="ch-card pp-card" data-pasapalabra>
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#0f2c7a" stroke="#ffd23a" stroke-width="3"/><g font-family="system-ui,Arial" font-weight="900" font-size="12" text-anchor="middle" fill="#fff"><circle cx="60" cy="14" r="9" fill="#2f5bff"/><text x="60" y="18.5">A</text><circle cx="97" cy="29" r="9" fill="#12a85c"/><text x="97" y="33.5">B</text><circle cx="106" cy="60" r="9" fill="#2f5bff"/><text x="106" y="64.5">C</text><circle cx="97" cy="91" r="9" fill="#c81f36"/><text x="97" y="95.5">D</text><circle cx="60" cy="106" r="9" fill="#2f5bff"/><text x="60" y="110.5">E</text><circle cx="23" cy="91" r="9" fill="#d98a00"/><text x="23" y="95.5">F</text><circle cx="14" cy="60" r="9" fill="#12a85c"/><text x="14" y="64.5">G</text><circle cx="23" cy="29" r="9" fill="#2f5bff"/><text x="23" y="33.5">H</text></g><text x="60" y="70" text-anchor="middle" font-family="system-ui,Arial" font-weight="900" font-size="26" fill="#ffd23a">3:00</text></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">PASAPALABRA</span>
         <span class="ah-card__desc">El rosco del fútbol: 26 letras, una pista por letra sobre jugadores, clubes y estadios y 3 minutos para completarlo.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2662,7 +2694,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card dd-card" data-duelo>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#14123f" stroke="#ffd23a" stroke-width="3"/><circle cx="34" cy="48" r="21" fill="#2f7bff" stroke="#fff" stroke-width="2"/><circle cx="86" cy="48" r="21" fill="#e2336b" stroke="#fff" stroke-width="2"/><g font-family="system-ui,Arial" font-weight="900" text-anchor="middle" fill="#fff"><text x="34" y="54" font-size="16">LM</text><text x="86" y="54" font-size="16">CR</text><text x="60" y="30" font-size="12" fill="#ffd23a">VS</text></g><rect x="14" y="80" width="44" height="22" rx="7" fill="#1a8f4f" stroke="#41ff8a" stroke-width="2"/><rect x="62" y="80" width="44" height="22" rx="7" fill="#243066" stroke="#7a8cd6" stroke-width="2"/><text x="36" y="96" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="14" fill="#fff">8</text><text x="84" y="96" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="14" fill="#fff">5</text></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">DUELO DE DATOS</span>
         <span class="ah-card__desc">Dos nombres frente a frente: ¿quién tiene más Balones de Oro, Champions o goles? Con las cifras reales del Comparador y cada ronda más ajustada.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2670,9 +2701,9 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     </button>
 
     <button type="button" class="ch-card tv-card" data-trivia>
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#08283a" stroke="#41ff8a" stroke-width="3"/><circle cx="60" cy="38" r="24" fill="#ffd23a" stroke="#fff" stroke-width="2"/><text x="60" y="49" text-anchor="middle" font-family="system-ui,Arial" font-weight="900" font-size="34" fill="#3a2600">?</text><rect x="14" y="72" width="44" height="15" rx="6" fill="#243066" stroke="#7a8cd6" stroke-width="1.5"/><rect x="62" y="72" width="44" height="15" rx="6" fill="#243066" stroke="#7a8cd6" stroke-width="1.5"/><rect x="14" y="91" width="44" height="15" rx="6" fill="#1a8f4f" stroke="#41ff8a" stroke-width="1.5"/><rect x="62" y="91" width="44" height="15" rx="6" fill="#243066" stroke="#7a8cd6" stroke-width="1.5"/><g font-family="ui-monospace,monospace" font-weight="900" font-size="10" text-anchor="middle" fill="#fff"><text x="36" y="83">A</text><text x="84" y="83">B</text><text x="36" y="102">C</text><text x="84" y="102">D</text></g></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">TRIVIA TIKITEXTO</span>
         <span class="ah-card__desc">10 preguntas de fútbol cada vez más difíciles: Champions, Mundiales, Balón de Oro y récords. Reto diario con las mismas preguntas para todos y comodín 50:50.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2682,7 +2713,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card lt-card" data-lineatiempo>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#1a1046" stroke="#ffd23a" stroke-width="3"/><rect x="34" y="14" width="3.5" height="92" rx="1.7" fill="#ffd23a"/><g font-family="ui-monospace,monospace" font-weight="900" font-size="9" text-anchor="middle"><circle cx="36" cy="26" r="9" fill="#2f7bff" stroke="#fff" stroke-width="1.5"/><text x="36" y="29" fill="#fff" font-size="7">1930</text><rect x="52" y="19" width="54" height="14" rx="5" fill="#2d1c6b" stroke="#7a8cd6" stroke-width="1.2"/><circle cx="36" cy="52" r="9" fill="#e2336b" stroke="#fff" stroke-width="1.5"/><text x="36" y="55" fill="#fff" font-size="7">1956</text><rect x="52" y="45" width="54" height="14" rx="5" fill="#2d1c6b" stroke="#7a8cd6" stroke-width="1.2"/><circle cx="36" cy="78" r="9" fill="none" stroke="#ffd23a" stroke-width="2" stroke-dasharray="3 3"/><text x="36" y="82" fill="#ffd23a" font-size="12">?</text><rect x="52" y="71" width="54" height="14" rx="5" fill="#1a8f4f" stroke="#41ff8a" stroke-width="1.5"/><circle cx="36" cy="100" r="6" fill="#19e6ff" stroke="#fff" stroke-width="1.2"/></g></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">LÍNEA DEL TIEMPO</span>
         <span class="ah-card__desc">Coloca cada hecho del fútbol en su sitio: Mundiales, finales de Champions, primeros Balones de Oro y los hitos de las reglas. Cada acierto la hace más difícil.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2692,7 +2722,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card so-card" data-sopa>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#06301f" stroke="#41ff8a" stroke-width="3"/><g font-family="system-ui,Arial" font-weight="900" font-size="15" text-anchor="middle" fill="#eaffef"><rect x="14" y="14" width="92" height="92" rx="8" fill="#0b4a30"/><text x="28" y="38">M</text><text x="48" y="38">A</text><text x="68" y="38">D</text><text x="88" y="38">R</text><text x="28" y="58">B</text><text x="48" y="58" fill="#ffd23a">R</text><text x="68" y="58">I</text><text x="88" y="58">E</text><text x="28" y="78">A</text><text x="48" y="78">L</text><text x="68" y="78" fill="#ffd23a">E</text><text x="88" y="78">S</text><text x="28" y="98">R</text><text x="48" y="98">Q</text><text x="68" y="98">O</text><text x="88" y="98" fill="#ffd23a">N</text></g><line x1="24" y1="24" x2="94" y2="24" stroke="#41ff8a" stroke-width="9" stroke-linecap="round" opacity=".55"/><line x1="48" y1="45" x2="90" y2="94" stroke="#ffd23a" stroke-width="9" stroke-linecap="round" opacity=".5"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">SOPA DE LETRAS</span>
         <span class="ah-card__desc">Encuentra equipos, estadios y leyendas escondidos en la cuadrícula contrarreloj. Cada cuadrícula suma tiempo y sube de nivel: diagonales, nombres al revés y listas con pistas.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2702,7 +2731,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card mp-card" data-parejas>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="5" y="5" width="110" height="110" rx="16" fill="#0b1a44" stroke="#19e6ff" stroke-width="3"/><rect x="10" y="8" width="44" height="50" rx="8" fill="#10234f" stroke="#19e6ff" stroke-width="3"/><text x="29" y="36" font-family="system-ui,Arial" font-weight="900" font-size="10" text-anchor="middle" fill="#fff">MESSI</text><rect x="54" y="8" width="44" height="50" rx="8" fill="#233a8a" stroke="#6f86e6" stroke-width="2"/><text x="73" y="38" font-size="17" text-anchor="middle">⚽</text><rect x="10" y="62" width="44" height="50" rx="8" fill="#233a8a" stroke="#6f86e6" stroke-width="2"/><text x="29" y="92" font-size="17" text-anchor="middle">⚽</text><rect x="54" y="62" width="44" height="50" rx="8" fill="#10234f" stroke="#41ff8a" stroke-width="3"/><text x="73" y="90" font-family="system-ui,Arial" font-weight="900" font-size="10" text-anchor="middle" fill="#fff">ARG</text><rect x="1000" y="30" width="14" height="60" rx="5" fill="#ffd23a" opacity=".0"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">MEMORIA DE PAREJAS</span>
         <span class="ah-card__desc">Memoriza las cartas y descubre las parejas: jugador con su selección, club con su estadio y estadios con su país. Contrarreloj con tableros cada vez mayores.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2712,7 +2740,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card cr-card" data-cruces>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="5" y="5" width="110" height="110" rx="16" fill="#0b1a44" stroke="#19e6ff" stroke-width="3"/><rect x="34" y="12" width="24" height="16" rx="4" fill="#233a8a" stroke="#ffd23a" stroke-width="2"/><rect x="62" y="12" width="24" height="16" rx="4" fill="#233a8a" stroke="#ffd23a" stroke-width="2"/><rect x="90" y="12" width="20" height="16" rx="4" fill="#233a8a" stroke="#ffd23a" stroke-width="2"/><rect x="10" y="34" width="20" height="22" rx="4" fill="#233a8a" stroke="#19e6ff" stroke-width="2"/><rect x="10" y="60" width="20" height="22" rx="4" fill="#233a8a" stroke="#19e6ff" stroke-width="2"/><rect x="10" y="86" width="20" height="22" rx="4" fill="#233a8a" stroke="#19e6ff" stroke-width="2"/><rect x="34" y="34" width="24" height="22" rx="5" fill="#1a8f4f" stroke="#41ff8a" stroke-width="3"/><rect x="62" y="34" width="24" height="22" rx="5" fill="#10234f" stroke="#6f86e6" stroke-width="2"/><rect x="90" y="34" width="20" height="22" rx="5" fill="#10234f" stroke="#6f86e6" stroke-width="2"/><rect x="34" y="60" width="24" height="22" rx="5" fill="#10234f" stroke="#6f86e6" stroke-width="2"/><rect x="62" y="60" width="24" height="22" rx="5" fill="#1a8f4f" stroke="#41ff8a" stroke-width="3"/><rect x="90" y="60" width="20" height="22" rx="5" fill="#10234f" stroke="#ffd23a" stroke-width="3"/><rect x="34" y="86" width="24" height="22" rx="5" fill="#10234f" stroke="#6f86e6" stroke-width="2"/><rect x="62" y="86" width="24" height="22" rx="5" fill="#10234f" stroke="#6f86e6" stroke-width="2"/><rect x="90" y="86" width="20" height="22" rx="5" fill="#1a8f4f" stroke="#41ff8a" stroke-width="3"/><text x="100" y="76" font-family="system-ui,Arial" font-weight="900" font-size="14" text-anchor="middle" fill="#ffd23a">?</text></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · LETRAS</span>
         <span class="ch-card__titulo">CRUCES</span>
         <span class="ah-card__desc">Rellena la cuadrícula 3×3: cada casilla pide un jugador que encaje con su club (fila) y con su columna. Reto diario igual para todos.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2738,11 +2765,12 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
 
     </div>
 
-    <div class="vj-grupo" id="grupoDinamicos" role="tabpanel" aria-labelledby="tabDin" data-grupo="dinamicos" hidden>
-    <h2 class="inicio__juegos" id="tituloDinamicos">Juegos dinámicos</h2>
+    <div class="vj-grupo vj-compacto" id="grupoDinamicos" role="tabpanel" aria-labelledby="tabDin" data-grupo="dinamicos" hidden>
+    <h2 class="inicio__juegos" id="tituloDinamicos">Juegos dinámicos <span class="vj-cuenta" data-vj-cuenta hidden></span></h2>
     <p class="inicio__descripcion">Sin teclado: tú decides cuándo y cómo. Partidas rápidas con física, reflejos y estilos que desbloqueas jugando.</p>
 
-    <button type="button" class="ch-card sl-card" data-slalom>
+    <button type="button" class="ch-card sl-card vj-aura" data-slalom>
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="slc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".45" stop-color="#7b2cbf"/><stop offset="1" stop-color="#0b2a6b"/></linearGradient><linearGradient id="slr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4d"/><stop offset="1" stop-color="#1c1f29"/></linearGradient><radialGradient id="slm" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#f2b705"/></radialGradient></defs><rect x="6" y="6" width="108" height="108" rx="14" fill="url(#slc)" stroke="#ffe94a" stroke-width="3"/><circle cx="60" cy="40" r="15" fill="#ffd76a" opacity=".85"/><path d="M6 44h108" stroke="#0a1530" stroke-width="2" opacity=".5"/><path d="M6 44L24 30l8 8 10-12 9 12 9-14 10 14 9-10 14 12 21-8v14H6z" fill="#14204a" opacity=".85"/><path d="M52 44h16l40 70H12z" fill="url(#slr)"/><path d="M56 44L36 114M64 44l20 70" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/><path d="M12 114L52 44M108 114L68 44" stroke="#ffe94a" stroke-width="2"/><g class="sl-ico-mon"><ellipse cx="60" cy="62" rx="3.4" ry="4" fill="url(#slm)" stroke="#b07d00" stroke-width=".8"/><ellipse cx="59" cy="74" rx="4.4" ry="5" fill="url(#slm)" stroke="#b07d00" stroke-width=".9"/><ellipse cx="57.6" cy="88" rx="5.6" ry="6.4" fill="url(#slm)" stroke="#b07d00" stroke-width="1"/></g><g><rect x="30" y="58" width="18" height="9" rx="1.5" fill="#e9eef5" stroke="#1d5fd6" stroke-width="1.2"/><path d="M30 58l-3 9M48 58l3 9M33 58v9M39 58v9M45 58v9" stroke="#1d5fd6" stroke-width=".7"/></g><g><circle cx="82" cy="94" r="8" fill="#fff" stroke="#171a20" stroke-width="1.6"/><path d="M82 89l4 3-1.5 4.5h-5L78 92z" fill="#171a20"/></g><g transform="translate(56 100)"><ellipse cx="3" cy="13" rx="13" ry="3.2" fill="#000" opacity=".35"/><path d="M-5 5L-12 14" stroke="#f0c8a0" stroke-width="4.2" stroke-linecap="round"/><path d="M6 6L14 -1" stroke="#f0c8a0" stroke-width="4.2" stroke-linecap="round"/><path d="M-1 8L-6 22M4 8L12 17" stroke="#f0c8a0" stroke-width="4.6" stroke-linecap="round"/><path d="M-6 22l-5 1M12 17l5 2" stroke="#171a20" stroke-width="3.6" stroke-linecap="round"/><path d="M-3 -2h14l2 11H-5z" fill="#fff"/><path d="M-5 -14c0-4 4-6 8-6h5c4 0 7 2 7 6l2 14H-6z" fill="#e5484d" stroke="#fff" stroke-width=".8"/><path d="M-5 -14c0-4 4-6 8-6h5" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M-6 -6h14" stroke="#fff" stroke-width="1" opacity=".8"/><circle cx="4" cy="-25" r="6.4" fill="#f0c8a0"/><path d="M-2.5 -26c0-5 4-7.5 8-6.5 3 .6 5 3 4.6 6.5-2-3-5-4-12.6 0z" fill="#2a1a10"/></g><path d="M16 56l12 4M14 68l10 3M100 60l-10 3M104 76l-12 3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg></span>
       <span>
         <span class="ah-card__sello">EL MÁS COMPLETO · 3D</span>
@@ -2756,7 +2784,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card" data-chapas>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#1f8f45" stroke="#fff" stroke-width="3"/><path d="M6 60h108" stroke="rgba(255,255,255,.8)" stroke-width="3"/><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"/><circle cx="38" cy="86" r="14" fill="#3b8bff" stroke="#fff" stroke-width="3"/><circle cx="38" cy="86" r="7" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><circle cx="82" cy="34" r="14" fill="#ff5a6a" stroke="#fff" stroke-width="3"/><circle cx="82" cy="34" r="7" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><circle cx="64" cy="66" r="7" fill="#fff" stroke="#10131f" stroke-width="2"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MODO ESPECIAL</span>
         <span class="ch-card__titulo">CHAPAS TIKITEXTO</span>
         <span class="ah-card__desc">Cuatro chapas contra cuatro: mueve una por turno y empuja el balón a gol. Desbloquea chapas, balones, estelas y estadios.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2766,7 +2793,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card pn-card" data-pinball>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#0a1a3c" stroke="#19e6ff" stroke-width="3"/><path d="M14 40Q60 -4 106 40V104H14z" fill="#0f6a3a"/><circle cx="46" cy="46" r="9" fill="#07101f" stroke="#ff3dcb" stroke-width="3"/><circle cx="76" cy="40" r="9" fill="#07101f" stroke="#ffe94a" stroke-width="3"/><circle cx="62" cy="64" r="8" fill="#07101f" stroke="#41ff8a" stroke-width="3"/><path d="M34 96L54 88M86 96L66 88" stroke="#ff9a1f" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="74" r="6" fill="#fff" stroke="#10131f" stroke-width="2"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · PINBALL</span>
         <span class="ch-card__titulo">PINBALL GOLAZO</span>
         <span class="ah-card__desc">El flíper del fútbol: golpea la bola con las botas, rebota en los defensas y mete gol al portero. Completa T-I-K-I para multiplicar.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2774,9 +2800,9 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     </button>
 
     <button type="button" class="ch-card pn-card" data-penaltis>
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#0a1a3c" stroke="#fff" stroke-width="3"/><path d="M6 78h108v36H6z" fill="#1f8f45"/><path d="M26 78V38h68v40" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M30 44h60M30 54h60M30 64h60M42 40v38M54 40v38M66 40v38M78 40v38" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><circle cx="60" cy="96" r="11" fill="#fff" stroke="#10131f" stroke-width="2.5"/><path d="M60 89l6 4-2 7h-8l-2-7z" fill="#10131f"/><circle cx="35" cy="56" r="3" fill="#ffe94a"/><circle cx="85" cy="44" r="3" fill="#19e6ff"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · 3D</span>
         <span class="ch-card__titulo">PENALTIS 3D</span>
         <span class="ah-card__desc">Tanda de penaltis en un estadio en 3D: tira con tres barras de puntería y, cuando te tiran a ti, párala desde dentro de la portería.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2786,7 +2812,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card tl-card" data-tirolibre>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#07224a" stroke="#ffe94a" stroke-width="3"/><path d="M6 84h108v30H6z" fill="#1f8f45"/><path d="M60 30V84M40 30V84M80 30V84" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><path d="M22 84V36h76v48" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g fill="#d9dee8" stroke="#10131f" stroke-width="1.5"><rect x="46" y="58" width="8" height="26" rx="3"/><rect x="56" y="58" width="8" height="26" rx="3"/><rect x="66" y="58" width="8" height="26" rx="3"/></g><path d="M24 104C34 88 70 66 96 50" fill="none" stroke="#ffe94a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="24" cy="104" r="8" fill="#fff" stroke="#10131f" stroke-width="2"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · 3D</span>
         <span class="ch-card__titulo">TIROS LIBRES 3D</span>
         <span class="ah-card__desc">Cinco faltas en un estadio en 3D: apunta, da efecto al balón para rodear la barrera y supera a un portero que te lee.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2798,7 +2823,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card to-card" data-toques>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#123a5c" stroke="#52ff9c" stroke-width="3"/><circle cx="60" cy="38" r="15" fill="#f6f7f9" stroke="#171a20" stroke-width="2.5"/><path d="M60 29l7 5-3 8h-8l-3-8z" fill="#171a20"/><circle cx="60" cy="38" r="15" fill="none" stroke="#fff" stroke-width="1" opacity=".4"/><ellipse cx="60" cy="108" rx="22" ry="4" fill="rgba(0,0,0,.35)"/><path d="M50 108 L60 76 L70 80" stroke="#e8b78d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 78 L88 92" stroke="#e8b78d" stroke-width="11" stroke-linecap="round"/><ellipse cx="91" cy="94" rx="9" ry="5" transform="rotate(30 91 94)" fill="#171a20"/><path d="M48 76 L72 76 L70 56 L50 56z" fill="#1d5fd6"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · VIDEOJUEGO</span>
         <span class="ch-card__titulo">TOQUES</span>
         <span class="ah-card__desc">Mueve solo el pie y no dejes caer el balón. Cada toque suma puntos y desbloqueas equipaciones, balones y fondos: del callejón a las pirámides.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2839,22 +2863,21 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
 
     </div>
 
-    <div class="vj-grupo" id="grupoMapas" role="tabpanel" aria-labelledby="tabMapas" data-grupo="mapas" hidden>
-    <h2 class="inicio__juegos" id="tituloMapas">Juegos de mapas</h2>
+    <div class="vj-grupo vj-compacto" id="grupoMapas" role="tabpanel" aria-labelledby="tabMapas" data-grupo="mapas" hidden>
+    <h2 class="inicio__juegos" id="tituloMapas">Juegos de mapas <span class="vj-cuenta" data-vj-cuenta hidden></span></h2>
     <p class="inicio__descripcion">Un mapa del mundo propio, con zoom, ciudades y carreteras, y cinco juegos para ponerte a prueba: clavar sitios, reconocer ciudades, orientarte, seguir la ruta de un crack y encontrar países.</p>
-    <button type="button" class="ch-card ma-card" data-mapas>
+    <button type="button" class="ch-card ma-card vj-aura" data-mapas>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="mpc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2a47"/><stop offset="1" stop-color="#0b4a5c"/></linearGradient></defs><rect x="5" y="5" width="110" height="110" rx="16" fill="url(#mpc)" stroke="#ffd24a" stroke-width="3"/><g fill="#2b4d70" stroke="#6fa3d6" stroke-width="1.2"><path d="M14 30c8-6 20-8 28-3 6 4 2 10-3 13-6 3-6 9-12 11-6 2-9 8-13 5-5-5-4-20 0-26z"/><path d="M52 24c8-5 22-4 30 1 7 5 12 3 17 8 5 6-2 12-9 13-8 1-9 8-17 9-7 1-10-5-14-8-6-5-14-6-12-15 1-5 2-6 5-8z"/><path d="M44 62c7-3 15 0 18 7 4 8-2 17-8 21-6 3-9-3-11-9-2-7-4-16 1-19z"/><path d="M82 70c6-4 16-2 19 4 3 7-3 14-11 14-8 0-12-12-8-18z"/></g><path d="M34 52 Q60 28 86 44" fill="none" stroke="#ff7a66" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/><circle cx="86" cy="44" r="7" fill="#fff" stroke="#34e089" stroke-width="3"/><path d="M86 41l3 2-1 4h-4l-1-4z" fill="#16202b"/><path d="M34 52c-7-6-9-16-3-21 5-4 12-1 13 5 1 6-3 12-10 16z" fill="#e0321f" stroke="#fff" stroke-width="1.6"/><circle cx="35" cy="37" r="3" fill="#fff"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MAPAS</span>
         <span class="ch-card__titulo">CLAVA EL SITIO</span>
         <span class="ah-card__desc">Estadios, ciudades natales de cracks, clubes y sedes de finales: clava la chincheta en el mapa y suma puntos según lo cerca que estés. Reto diario igual para todos.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
     </button>
     <button type="button" class="ch-card ma-card mj-card mj-card--zoom" data-mapasj="zoom">
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="mjz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2a47"/><stop offset="1" stop-color="#0b5a6c"/></linearGradient></defs><rect x="5" y="5" width="110" height="110" rx="16" fill="url(#mjz)" stroke="#ffd24a" stroke-width="3"/><g fill="#2b4d70" stroke="#6fa3d6" stroke-width="1.2"><path d="M12 34c8-6 18-7 26-2 5 4 2 9-3 12-6 3-6 8-11 10-6 2-9 7-12 4-5-5-4-19 0-24z"/><path d="M70 82c7-4 17-3 24 2 5 4 3 11-4 13-7 2-9 7-16 6-7-1-9-8-7-14 1-3 2-5 3-7z"/></g><g fill="none" stroke="#6fa3d6" stroke-width="1.3" stroke-dasharray="3 4" opacity=".7"><circle cx="58" cy="56" r="40"/><circle cx="58" cy="56" r="30"/></g><circle cx="58" cy="56" r="24" fill="rgba(255,255,255,.1)" stroke="#ffd24a" stroke-width="5"/><path d="M76 74l24 24" stroke="#ffd24a" stroke-width="8" stroke-linecap="round"/><path d="M47 56h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M58 38c-6-4-8-12-3-16 4-3 10-1 11 4 1 5-2 9-8 12z" fill="#e0321f" stroke="#fff" stroke-width="1.5" transform="translate(0 4)"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MAPAS</span>
         <span class="ch-card__titulo">ZOOM OUT</span>
         <span class="ah-card__desc">El mapa se aleja poco a poco desde una ciudad: reconócela cuanto antes entre cuatro opciones y gana más puntos.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2863,7 +2886,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card ma-card mj-card mj-card--bru" data-mapasj="brujula">
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="mjb" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#17418a"/><stop offset="1" stop-color="#0a1c3a"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#mjb)" stroke="#ffd24a" stroke-width="4"/><circle cx="60" cy="60" r="43" fill="none" stroke="#6fa3d6" stroke-width="1.2" stroke-dasharray="2 5"/><g stroke="#ffd24a" stroke-width="3" stroke-linecap="round"><path d="M60 13v10M60 97v10M13 60h10M97 60h10"/></g><g stroke="#9fc2ea" stroke-width="2" stroke-linecap="round"><path d="M27 27l7 7M93 27l-7 7M27 93l7-7M93 93l-7-7"/></g><text x="60" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="13" fill="#fff">N</text><g transform="rotate(48 60 60)"><path d="M60 22l9 38H51z" fill="#ff5b45" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M60 98l-9-38h18z" fill="#eaf3fc" stroke="#6fa3d6" stroke-width="1.4" stroke-linejoin="round"/></g><circle cx="60" cy="60" r="7" fill="#fff" stroke="#16202b" stroke-width="2"/><path d="M60 56.5l3 2.2-1.1 3.6h-3.8L57 58.7z" fill="#16202b"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MAPAS</span>
         <span class="ch-card__titulo">BRÚJULA DEL FÚTBOL</span>
         <span class="ah-card__desc">¿Hacia dónde queda el estadio de ese club? Elige el rumbo entre ocho o decide cuál de tres sitios está más cerca.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2872,7 +2894,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card ma-card mj-card mj-card--ruta" data-mapasj="ruta">
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="mjr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1668"/><stop offset="1" stop-color="#0b4a5c"/></linearGradient></defs><rect x="5" y="5" width="110" height="110" rx="16" fill="url(#mjr)" stroke="#ffd24a" stroke-width="3"/><g fill="#34508a" stroke="#7fa4de" stroke-width="1.2" opacity=".75"><path d="M10 40c10-8 26-9 36-3 6 4 2 11-4 14-8 4-8 10-15 13-8 3-12 9-16 5-6-6-5-23-1-29z"/><path d="M66 20c9-5 24-4 32 2 6 5 10 11 4 16-6 5-14 3-20 7-7 4-10-3-14-7-5-5-7-14-2-18z"/></g><path d="M30 88C34 62 50 66 56 50S76 32 92 40" fill="none" stroke="#ffd24a" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/><g stroke="#fff" stroke-width="1.8"><path d="M30 92c-8-7-11-18-4-23 5-4 12-1 14 6 1 6-3 12-10 17z" fill="#e0321f"/><path d="M58 56c-7-6-9-15-3-20 5-4 12-1 13 5 1 6-2 11-10 15z" fill="#e0321f"/></g><circle cx="31" cy="75" r="3" fill="#fff"/><circle cx="58" cy="41" r="3" fill="#fff"/><circle cx="92" cy="40" r="10" fill="#fff" stroke="#34e089" stroke-width="3.5"/><path d="M92 34l5 3.5-2 6h-6.4l-2-6z" fill="#16202b"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MAPAS</span>
         <span class="ch-card__titulo">RUTA DEL CRACK</span>
         <span class="ah-card__desc">Unos pines marcan las ciudades de los clubes por los que pasó una leyenda: adivina qué jugador es.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -2881,7 +2902,6 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="ch-card ma-card mj-card mj-card--pais" data-mapasj="paises">
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="mjp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2a47"/><stop offset="1" stop-color="#14506a"/></linearGradient></defs><rect x="5" y="5" width="110" height="110" rx="16" fill="url(#mjp)" stroke="#ffd24a" stroke-width="3"/><g fill="#2b4d70" stroke="#6fa3d6" stroke-width="1.2"><path d="M12 30c8-6 20-8 28-3 6 4 2 10-3 13-6 3-6 9-12 11-6 2-9 8-13 5-5-5-4-20 0-26z"/><path d="M62 74c7-3 15 0 18 7 4 8-2 17-8 21-6 3-9-3-11-9-2-7-4-16 1-19z"/><path d="M84 28c8-3 16 1 20 8 3 6-3 12-10 13-8 1-14-4-14-10 0-5 1-9 4-11z"/></g><path d="M48 24c8-5 20-4 26 2 5 5 1 12-4 15-7 4-6 11-13 13-7 2-9-4-12-8-4-6-6-17 3-22z" fill="#ffd24a" stroke="#fff" stroke-width="2"/><circle cx="58" cy="40" r="11" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/><circle cx="58" cy="40" r="19" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><circle cx="58" cy="40" r="3.4" fill="#fff"/></svg></span>
       <span>
-        <span class="ah-card__sello">NUEVO · MAPAS</span>
         <span class="ch-card__titulo">ENCUENTRA EL PAÍS</span>
         <span class="ah-card__desc">Un mapa mudo del mundo: toca el país que te piden o adivina cuál está resaltado.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -9501,13 +9521,14 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
   TIKI.clases = { juego: function () { return clActivo; } };
   TIKI.chapas = { ch: ch, gol: chGol, datos: chDatos, pensar: chPensar, simular: chSimular, estilos: CH_EST, nuevo: chNuevoEstado, VSAQUE: CH_VSAQUE }; /* solo para las pruebas automáticas */
 
-  /* Contador de juegos de letras */
+  /* Contador de juegos de cada pestaña */
   (function () {
-    const c = document.querySelector("[data-vj-cuenta]"), g = document.getElementById("grupoLetras");
-    if (!c || !g) return;
     function cuenta() {
-      const n = Array.prototype.filter.call(g.children, function (e) { return e.tagName === "BUTTON" && !e.hidden && /(^| )(ch-card|ah-card|nd-card|tarjeta)( |$)/.test(e.className); }).length;
-      if (n > 1) { c.textContent = n + " juegos"; c.hidden = false; }
+      Array.prototype.forEach.call(document.querySelectorAll("[data-vj-cuenta]"), function (c) {
+        const g = c.closest(".vj-grupo"); if (!g) return;
+        const n = Array.prototype.filter.call(g.querySelectorAll("button.ch-card, button.ah-card, button.nd-card, button.tarjeta, button.novedad__tarjeta"), function (e) { return !e.hidden; }).length;
+        if (n > 1) { c.textContent = n + " juegos"; c.hidden = false; }
+      });
     }
     cuenta(); setTimeout(cuenta, 1500);
   })();

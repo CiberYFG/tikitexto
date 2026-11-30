@@ -2151,3 +2151,5 @@ Gestiona tu club ||| Manage your club ||| Gerencie seu clube ||| Gère ton club 
 PRÓXIMAMENTE ||| COMING SOON ||| EM BREVE ||| BIENTÔT ||| PRESTO ||| BALD
 🌙 Los tycoon llegan pronto ||| 🌙 Tycoon games are coming soon ||| 🌙 Os jogos tycoon chegam em breve ||| 🌙 Les jeux tycoon arrivent bientôt ||| 🌙 I giochi tycoon arrivano presto ||| 🌙 Tycoon-Spiele kommen bald
 P ||| ^(\d+) juegos$ ||| $1 games ||| $1 jogos ||| $1 jeux ||| $1 giochi ||| $1 Spiele
+Logros ||| Achievements ||| Conquistas ||| Succès ||| Traguardi ||| Erfolge
+Tu progreso ||| Your progress ||| Seu progresso ||| Ta progression ||| I tuoi progressi ||| Dein Fortschritt
