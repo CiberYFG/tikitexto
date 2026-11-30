@@ -511,3 +511,7 @@ Tests: `BASE_URL=http://localhost:8000/ SKIP_RANKING=1 python tests/check_site.p
 
 ## Vídeos para redes (`videos/`, 30-nov-2026)
 - `videos/tiki-0N-*.mp4` (1080×1920, 17-41 s) son los vídeos de Tiki para publicar en YouTube, Instagram y Facebook. Están aquí solo para tener un **enlace público** que las plataformas puedan descargar (`https://tikitexto.com/videos/…`); **no se enlazan desde ninguna página** ni van al sitemap ni al buscador. Se generan fuera del repositorio (herramientas del proyecto, voz Kokoro con licencia Apache 2.0). Para retirar uno, borrarlo de aquí.
+
+## La luna del globo · mundo Tycoon (30-nov-2026)
+- En la pantalla del globo (`#vistaSplit`, `split.js`) hay una **luna** detrás del globo (`.vs__luna`, CSS puro) con su etiqueta `.vs__chip` («Tycoon · Gestiona tu club · PRÓXIMAMENTE») y un aviso `.vs__aviso` («🌙 Los tycoon llegan pronto»). **No es un reino del globo** (siguen siendo 3 cuñas de 120°): es un cuarto destino aparte. Tocarla o pulsar la tecla `4` solo muestra el aviso, de momento. La coloca `colocaLuna()` (horizontal: esquina superior derecha con la etiqueta a la derecha; vertical: borde inferior derecho con la etiqueta debajo; `vs--mini` si no cabe). `TIKI_SPLIT.info().luna` solo para tests. Textos en `fuente.txt` (6 idiomas). Test 3bd.
+- Cuando exista el primer tycoon, la luna abrirá su hub (pestaña/panel propio) en vez del aviso. Idea de diseño: moneda propia (no tikitextos) y guardado local en `nv.<clave>`; añadir sus contadores al modo admin.
