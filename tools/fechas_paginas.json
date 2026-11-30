@@ -1082,22 +1082,27 @@
 "en/games/3d-football-runner-game/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "6e17710e96dd4a56"
+"h": "4432ac5276663203"
 },
 "en/games/3d-free-kick-game/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "0acf9d2697ff05e2"
+"h": "aa9ed6d3d954a529"
 },
 "en/games/3d-penalty-shootout-game/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "72e452485a25c3f4"
+"h": "8cb70ca2d0c66c5f"
+},
+"en/games/academy-tycoon-football-merge-game/index.html": {
+"pub": "2026-11-30",
+"mod": "2026-11-30",
+"h": "56225d84b49680f0"
 },
 "en/games/bottle-cap-football-game/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "bd5b849eff1bb6d4"
+"h": "49d297c8f08ce4ed"
 },
 "en/games/find-the-country-blank-world-map-game/index.html": {
 "pub": "2026-11-27",
@@ -1142,7 +1147,7 @@
 "en/games/football-pinball-game/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "a255699c319232e2"
+"h": "921c919f1ac88f3a"
 },
 "en/games/football-timeline-game/index.html": {
 "pub": "2026-11-23",
@@ -1177,7 +1182,7 @@
 "en/games/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "f9dd270b1f16759f"
+"h": "d86f82dbdd02f25c"
 },
 "en/games/pin-the-spot-football-map-game/index.html": {
 "pub": "2026-11-26",
@@ -1282,7 +1287,7 @@
 "index.html": {
 "pub": "2026-10-30",
 "mod": "2026-11-30",
-"h": "fa6e720806e9001b"
+"h": "fde9d7a60c81f542"
 },
 "it/curiosidades/campeones/index.html": {
 "pub": "2026-10-31",
@@ -1309,10 +1314,15 @@
 "mod": "2026-11-30",
 "h": "3d21ee19dbb4a45f"
 },
+"juegos/cantera-tycoon-juego-de-futbol/index.html": {
+"pub": "2026-11-30",
+"mod": "2026-11-30",
+"h": "47f015b511c59b41"
+},
 "juegos/chapas-futbol-online/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "053ff0be48696eea"
+"h": "1e23f78e003b3432"
 },
 "juegos/clava-el-sitio-juego-mapas-futbol/index.html": {
 "pub": "2026-11-26",
@@ -1352,7 +1362,7 @@
 "juegos/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "1ca08ea2593a54c2"
+"h": "02ebdf4f839eaaee"
 },
 "juegos/linea-del-tiempo-futbol/index.html": {
 "pub": "2026-11-23",
@@ -1372,12 +1382,12 @@
 "juegos/penaltis-3d-futbol/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "b097866717b2ae0c"
+"h": "12d0d2ed1a80b368"
 },
 "juegos/pinball-futbol-golazo/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "4ab295af9d3a07ca"
+"h": "56dfc12cf9d9710c"
 },
 "juegos/ruta-del-crack-juego-de-mapas-futbol/index.html": {
 "pub": "2026-11-27",
@@ -1387,7 +1397,7 @@
 "juegos/slalom-futbol-3d/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "b43ea7952e901248"
+"h": "957a7031a9beda84"
 },
 "juegos/sopa-de-letras-futbol/index.html": {
 "pub": "2026-11-23",
@@ -1397,7 +1407,7 @@
 "juegos/tiros-libres-3d-futbol/index.html": {
 "pub": "2026-11-16",
 "mod": "2026-11-30",
-"h": "36966873690ddda7"
+"h": "b1131dbe47509f31"
 },
 "juegos/toques-futbol-malabares/index.html": {
 "pub": "2026-11-16",

@@ -292,3 +292,6 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from juegos_data_mapas import J as _JM
 J.extend(_JM)
+# 30-nov-2026: guía de Cantera Tycoon (texto en tools/juegos_data_tycoon.py)
+from juegos_data_tycoon import J as _JT
+J.extend(_JT)

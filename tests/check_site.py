@@ -1710,7 +1710,7 @@ with sync_playwright() as p:
         check("split (escritorio): las etiquetas están repartidas cada 120°", all(105 < x < 135 for x in _hue), str(_hue))
         check("split (escritorio): textos de las tres etiquetas", psd.evaluate("[...document.querySelectorAll('#vistaSplit .vs__lado .vs__in b')].map(e => e.textContent).join('|')") == "Juegos de letras|Videojuegos|Juegos de mapas")
         _lu = inf["luna"]
-        check("split (escritorio): la luna (Tycoon, próximamente) está detrás del globo, fuera de las tres etiquetas y dentro de la pantalla", bool(_lu) and psd.is_visible("#vistaSplit .vs__luna") and psd.is_visible("#vistaSplit .vs__chip") and _lu["x"] + _lu["r"] <= 1280 and _lu["y"] - _lu["r"] >= 0 and _lu["cx"] + _lu["w"] / 2 <= 1280 and psd.evaluate("document.querySelector('#vistaSplit .vs__chip b').textContent") == "Tycoon", str(_lu))
+        check("split (escritorio): la luna (Tycoon) está detrás del globo, fuera de las tres etiquetas y dentro de la pantalla", bool(_lu) and psd.is_visible("#vistaSplit .vs__luna") and psd.is_visible("#vistaSplit .vs__chip") and _lu["x"] + _lu["r"] <= 1280 and _lu["y"] - _lu["r"] >= 0 and _lu["cx"] + _lu["w"] / 2 <= 1280 and psd.evaluate("document.querySelector('#vistaSplit .vs__chip b').textContent") == "Tycoon", str(_lu))
         mal_l = ""
         _ca = psd.evaluate("(r => ({x: r.left, y: r.top, r: r.right, b: r.bottom}))(document.querySelector('#vistaSplit .vs__chip').getBoundingClientRect())")
         for _i in range(26):
@@ -1719,8 +1719,6 @@ with sync_playwright() as p:
                 if _ca["x"] < c["r"] and c["x"] < _ca["r"] and _ca["y"] < c["b"] and c["y"] < _ca["b"]: mal_l = c["n"]
             if mal_l: break
         check("split (escritorio): la etiqueta de la luna no se toca con las del globo en ninguna posición del giro", mal_l == "", mal_l)
-        psd.keyboard.press("4"); psd.wait_for_timeout(150)
-        check("split (escritorio): tocar la luna (tecla 4) muestra el aviso «próximamente» y no cambia de pantalla", psd.is_visible("#vistaSplit .vs__aviso") and not psd.evaluate("document.getElementById('vistaSplit').hidden") and psd.evaluate("TIKI_SPLIT.info().sel") is None)
         check("split (escritorio): las etiquetas no se tocan entre sí ni salen de la pantalla", _solapan(_cajas(psd)) == "" and all(c["x"] >= 0 and c["y"] >= 0 and c["r"] <= 1280 and c["b"] <= 720 for c in _cajas(psd)))
         # el globo gira solo
         s0 = psd.evaluate("TIKI_SPLIT.info().spin"); a0 = psd.evaluate("TIKI_SPLIT.info().anclas.letras"); psd.wait_for_timeout(1500)
@@ -1879,6 +1877,76 @@ with sync_playwright() as p:
             pass
     except Exception as e:
         check("pantalla «mundo» (3bd)", False, str(e)[:300])
+
+    print("3bg) Mundo Tycoon · Cantera Tycoon")
+    try:
+        cty = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        pty = cty.new_page(); errs_ty = []
+        pty.on("pageerror", lambda e: errs_ty.append(str(e)))
+        pty.on("console", lambda m: errs_ty.append(m.text) if m.type == "error" and re.search(r"Content Security Policy|Refused|tycoon|cantera", m.text, re.I) else None)
+        pty.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pty.goto(BASE + "#juegos", wait_until="networkidle", timeout=60000); pty.wait_for_timeout(500)
+        pty.evaluate("document.querySelector('[data-grupo-btn=dinamicos]').click()"); pty.wait_for_timeout(200)
+        check("tycoon: tarjeta Cantera Tycoon en Videojuegos", pty.is_visible("[data-tycoon=cantera]"))
+        pty.goto(BASE + "?modo=tycoon", wait_until="networkidle", timeout=60000)
+        for _i in range(60):
+            if pty.locator("#tyRaiz .ty-hub").count(): break
+            pty.wait_for_timeout(250)
+        check("tycoon: ?modo=tycoon abre el menú con Cantera jugable y tres próximamente", pty.locator("#tyRaiz .ty-card").count() == 4 and pty.locator("#tyRaiz .ty-card[disabled]").count() == 3)
+        pty.click("#tyRaiz [data-ty-id=cantera]")
+        for _i in range(60):
+            if pty.evaluate("!!(TIKI.tycoon.juego() && TIKI.tycoon.juego().juego())"): break
+            pty.wait_for_timeout(250)
+        J = "TIKI.tycoon.juego().juego()"
+        check("tycoon: Cantera abre con lienzo, monedas, fichar y partido", pty.locator(".cn canvas.cn-cv").count() == 1 and pty.is_visible("[data-cn=fichar]") and pty.is_visible("[data-cn=partido]"))
+        r = pty.evaluate("(()=>{const g=" + J + "; g.S.mon=1000; const m0=g.S.mon, p0=g.precioFichar(); g.fichar(); const p1=g.precioFichar(); g.fichar(); return {gasto: m0-g.S.mon, sube: p1>p0, n: g.S.p.filter(Boolean).length};})()")
+        check("tycoon: fichar cuesta monedas, coloca al jugador y sube el precio", r["n"] == 2 and r["gasto"] > 0 and r["sube"], str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; const ok=g.soltar('p1','p0'); return {ok, L:g.S.p[0]&&g.S.p[0].L, vacio:!g.S.p[1], best:g.S.best, fus:g.S.st.fus};})()")
+        check("tycoon: arrastrar un jugador sobre otro igual los fusiona en uno de nivel superior", r["ok"] and r["L"] == 2 and r["vacio"] and r["best"] == 2 and r["fus"] == 1, str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; g.S.p[3]={L:7,g:0,id:9001,sk:1}; g.S.p[4]={L:7,g:0,id:9002,sk:2}; const ok=g.soltar('p3','p4'); return {ok, L:g.S.p[4].L, cap:g.cap(0)};})()")
+        check("tycoon: no se puede pasar del nivel máximo de la división", r["ok"] is False and r["L"] == 7 and r["cap"] == 7, str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; const m0=g.S.mon, ps=g.porSeg(); g.paso(0.05); for(let i=0;i<70;i++) g.paso(0.05); return {ps, gana: g.S.mon-m0};})()")
+        check("tycoon: los jugadores del campo producen monedas solos", r["ps"] > 0 and r["gana"] > 0, str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; const m0=g.S.mon; g.tocar('p4'); return {d: g.S.mon-m0, tap: g.S.st.tap};})()")
+        check("tycoon: tocar a un jugador da monedas extra", r["d"] > 0 and r["tap"] >= 1, str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; g.S.mon=1e9; const fl=g.S.fl, n0=g.S.ent; g.mejorar('ent'); g.mejorar('oje'); const ok=g.mejorar('cam'); return {ent:g.S.ent-n0, fl:g.S.fl-fl, cam:ok};})()")
+        check("tycoon: mejoras (entrenador y ojeador sí; ampliar campo bloqueado en la división 1)", r["ent"] == 1 and r["fl"] == 1 and r["cam"] is False, str(r))
+        r = pty.evaluate("(()=>{const g=" + J + "; const o=g.lanzaOro(); g.cogeOro(); return {boost:g.R.boost, oro:g.S.st.oro, ps2:g.porSeg()>0};})()")
+        check("tycoon: el balón dorado duplica los ingresos 30 s", r["boost"] == 30 and r["oro"] == 1, str(r))
+        pty.evaluate(J + ".jugarPartido('gana')"); pty.wait_for_timeout(5200)
+        check("tycoon: el partido muestra marcador y resultado", pty.is_visible(".cn-marcador") and pty.is_visible("[data-cn=capa-x]"))
+        pty.click("[data-cn=capa-x]"); pty.wait_for_timeout(300)
+        r = pty.evaluate("(()=>{const g=" + J + "; return {w:g.S.w, cd:g.S.ptT>0};})()")
+        check("tycoon: ganar suma una victoria y el siguiente partido espera", r["w"] == 1 and r["cd"], str(r))
+        pty.evaluate("(()=>{const g=" + J + "; g.S.w=g.victorias(0)-1; g.S.ptT=0; g.jugarPartido('gana');})()"); pty.wait_for_timeout(5200)
+        pty.click("[data-cn=capa-x]"); pty.wait_for_timeout(500)
+        r = pty.evaluate("(()=>{const g=" + J + "; return {d:g.S.d, dm:g.S.dm, w:g.S.w, cap:g.cap(g.S.d), asc: !!document.querySelector('.cn-modal--asc')};})()")
+        check("tycoon: con las victorias necesarias se asciende (nivel máximo +3) y sale la pantalla de ascenso", r["d"] == 1 and r["dm"] == 1 and r["w"] == 0 and r["cap"] == 10 and r["asc"], str(r))
+        pty.click("[data-cn=capa-x]")
+        r = pty.evaluate("(()=>{const g=" + J + "; const m=g.misiones(); return {n:m.length, txt:document.querySelector('[data-cn-div]').textContent};})()")
+        check("tycoon: tres objetivos y la división en la barra", r["n"] == 3 and "División 2" in r["txt"], str(r))
+        pty.click("[data-cn=salir]"); pty.wait_for_timeout(400)
+        d = pty.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('tikitexto:jugadores')); const P=s.perfiles[s.actual]; return P.nv.ty.cantera;})()")
+        check("tycoon: al salir se guarda el progreso (nv.ty.cantera) y se vuelve al menú de tycoon", d["d"] == 1 and d["best"] >= 2 and pty.is_visible("#tyRaiz .ty-hub"), str({k: d.get(k) for k in ("d", "best", "mon")}))
+        pty.keyboard.press("Escape"); pty.wait_for_timeout(300)
+        check("tycoon: Esc cierra el menú de tycoon", pty.locator("#tyRaiz").count() == 0)
+        pty.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('tikitexto:jugadores')); const P=s.perfiles[s.actual]; P.nv.ty.cantera.t=Date.now()-3600*1000; localStorage.setItem('tikitexto:jugadores', JSON.stringify(s));})()")
+        pty.goto(BASE + "?modo=cantera", wait_until="networkidle", timeout=60000)
+        for _i in range(60):
+            if pty.locator(".cn [data-cn=cobrar]").count(): break
+            pty.wait_for_timeout(250)
+        check("tycoon: al volver tras una hora sale «Mientras no estabas…» con monedas para cobrar", pty.locator(".cn [data-cn=cobrar]").count() == 1)
+        pty.set_viewport_size({"width": 1280, "height": 720})
+        pty.goto(BASE, wait_until="networkidle", timeout=60000); pty.evaluate("document.querySelector('#volverPortal') && document.querySelector('#volverPortal').click()"); pty.wait_for_timeout(300)
+        pty.evaluate("document.querySelector('#portalJuegos').click()"); pty.wait_for_timeout(1500)
+        pty.keyboard.press("4"); pty.wait_for_timeout(2500)
+        check("tycoon: tocar la luna del globo (tecla 4) abre el Mundo Tycoon y cierra el globo", pty.is_visible("#tyRaiz .ty-hub") and pty.evaluate("document.getElementById('vistaSplit').hidden"))
+        pty.keyboard.press("Escape"); pty.wait_for_timeout(300)
+        check("tycoon: sin errores de JavaScript ni de CSP", not errs_ty, "; ".join(errs_ty)[:200])
+        cty.close()
+        check("tycoon: ficheros del motor y la guía", all(os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)) for f in ("tycoon/tycoon.js", "tycoon/cantera.js", "tycoon/tycoon.css", "juegos/cantera-tycoon-juego-de-futbol/index.html", "en/games/academy-tycoon-football-merge-game/index.html")))
+    except Exception as e:
+        check("tycoon", False, str(e)[:200])
 
     print("3be) Minijuegos de mapas (Zoom out, Brújula, Ruta del crack, Encuentra el país)")
     try:
@@ -2231,7 +2299,7 @@ with sync_playwright() as p:
           for (const l of L) { ids.add(l.id); if (l.t.length!==6||l.d.length!==6||l.tiers.length!==3||!(l.tiers[0]<l.tiers[1]&&l.tiers[1]<l.tiers[2])||!l.d.every(x=>x.includes('{n}'))) mal++; }
           const v0 = m.calcular({}, {}), v1 = m.calcular({pts:300,jugadas:200,mejor:20,diaMejor:40}, {sl:{mejorm:7000,bal:6000}});
           return {mal, n:L.length, uni:ids.size, vacio:v0.every(e=>e.nivel===0), oro:v1.filter(e=>e.nivel===3).length, r0:m.resumen(v0).rango, r1:m.resumen(v1).rango}; })()""")
-        check("logros: 38 logros únicos con 6 idiomas y 3 niveles crecientes", r["mal"] == 0 and r["n"] >= 36 and r["uni"] == r["n"], str(r))
+        check("logros: 38 logros únicos con 6 idiomas y 3 niveles crecientes", r["mal"] == 0 and r["n"] >= 38 and r["uni"] == r["n"], str(r))
         check("logros: perfil vacío = 0 medallas; marcas altas = oro", r["vacio"] and r["oro"] >= 5 and r["r0"] == 0 and r["r1"] >= 1, str(r))
         # perfil de ejemplo en el almacenamiento
         plg.evaluate("""(()=>{ const d = JSON.parse(localStorage.getItem('tikitexto:jugadores')); const p = d.perfiles[d.actual];
@@ -2239,9 +2307,9 @@ with sync_playwright() as p:
           localStorage.setItem('tikitexto:jugadores', JSON.stringify(d)); })()""")
         plg.goto(BASE, wait_until="networkidle", timeout=60000); plg.wait_for_timeout(5000)
         check("logros: la primera vez avisa de lo ya conseguido (una sola vez)", plg.locator(".lg-toast").count() >= 1)
-        check("logros: el banner muestra medallas y rango", re.match(r"^\d+/108", plg.locator("[data-lg-cnt]").first.inner_text().strip()) is not None, plg.locator("[data-lg-cnt]").first.inner_text())
+        check("logros: el banner muestra medallas y rango", re.match(r"^\d+/114", plg.locator("[data-lg-cnt]").first.inner_text().strip()) is not None, plg.locator("[data-lg-cnt]").first.inner_text())
         plg.evaluate("document.querySelector('[data-logros]').click()"); plg.wait_for_timeout(1800)
-        check("logros: se abre la vitrina con las 36 tarjetas", plg.locator(".lg-raiz").count() == 1 and plg.locator(".lg-card").count() == 36)
+        check("logros: se abre la vitrina con las 38 tarjetas", plg.locator(".lg-raiz").count() == 1 and plg.locator(".lg-card").count() == 38)
         check("logros: botón de compartir y anillo de progreso", plg.locator("[data-lg=compartir]").count() == 1 and plg.locator(".lg-anillo .prog").count() == 1)
         check("logros: hay medallas de oro, plata y bronce y bloqueadas", plg.locator(".lg-card--3").count() >= 1 and plg.locator(".lg-card--2").count() >= 1 and plg.locator(".lg-card--1").count() >= 1 and plg.locator(".lg-card--0").count() >= 1)
         plg.click("[data-f=ganadas]"); plg.wait_for_timeout(300)

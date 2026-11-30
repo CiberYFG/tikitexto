@@ -239,7 +239,9 @@
   }
 
   function avisoLuna() {
-    if (!aviso || E.sel) return;
+    if (E.sel) return;
+    if (typeof window.TIKI_TYCOON === "function") { terminar(); window.TIKI_TYCOON("hub"); return; }
+    if (!aviso) return;
     aviso.hidden = false; clearTimeout(E.avisoT);
     E.avisoT = setTimeout(function () { aviso.hidden = true; }, 2600);
   }

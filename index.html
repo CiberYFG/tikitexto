@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-K8iIhezOJWREBM5kMTxUYRpOgm7u3Wb4zBUaa/7UIU0=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-yKrP65oqj6+gH4nL9ih1PCov/UiCKkYYccYO7S/xX98=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-yKrP65oqj6+gH4nL9ih1PCov/UiCKkYYccYO7S/xX98=' 'sha256-zNuIZODrxZidwYU4J9SvjdoAyfQETV6i/nJMAyiJmsU=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1754,7 +1754,7 @@ html.vs-abierto { overflow: hidden; }
 .vs__chip .vs__in { gap: calc(4px * var(--vs-k, 1)); }
 .vs__chip .vs__in b { font-size: clamp(.82rem, calc(1.1rem * var(--vs-k, 1)), 1.35rem); }
 .vs__chip .vs__in small { font-size: clamp(.66rem, calc(.82rem * var(--vs-k, 1)), .9rem); }
-.vs__pronto { background: #b9a7ff; color: #1d1450; }
+.vs__pronto { background: #ff2e63; color: #fff; }
 .vs__chip.vs--mini .vs__in small, .vs__chip.vs--mini .vs__pronto { display: none; }
 .vs--compacto .vs__chip .vs__in small { display: none; }
 .vs--globo .vs__luna, .vs--globo .vs__chip { display: block; }
@@ -1837,6 +1837,8 @@ html.vs-abierto { overflow: hidden; }
 .vj-compacto > .vj-aura { --aura: rgba(255,255,255,.6); --aura2: rgba(255,255,255,.2); animation: vjAura 2.8s ease-in-out infinite; }
 .vj-compacto > .tarjeta.vj-aura { --aura: rgba(46,200,120,.75); --aura2: rgba(120,230,90,.3); }
 .vj-compacto > .sl-card.vj-aura { --aura: rgba(255,138,61,.8); --aura2: rgba(123,44,191,.45); }
+.vj-compacto > .ty-tile { background: linear-gradient(155deg, #3a1f8f, #102060 60%, #0b3a2a); }
+.vj-compacto > .ty-tile.vj-aura { --aura: rgba(255,210,58,.8); --aura2: rgba(143,91,255,.45); }
 .vj-compacto > .ma-card.vj-aura { --aura: rgba(255,200,61,.8); --aura2: rgba(25,180,220,.35); }
 .vj-compacto > .ah-card.vj-aura { animation: vjAuraArco 6s linear infinite; }
 /* Insignia NUEVO (solo en unos pocos juegos) */
@@ -2695,6 +2697,17 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
       </span>
     </button>
 
+
+    <button type="button" class="ch-card ty-tile vj-aura" data-tycoon="cantera">
+      <span class="vj-nuevo" aria-hidden="true">NUEVO</span>
+      <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="tyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d7a"/><stop offset="1" stop-color="#0d1440"/></linearGradient></defs><rect x="6" y="6" width="108" height="108" rx="14" fill="url(#tyg)" stroke="#ffd23a" stroke-width="3"/><rect x="14" y="54" width="92" height="52" rx="8" fill="#22b14c"/><path d="M14 80h92M60 54v52" stroke="rgba(255,255,255,.5)" stroke-width="2"/><circle cx="34" cy="74" r="12" fill="#ff3b6b"/><text x="34" y="79" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="system-ui">3</text><circle cx="86" cy="74" r="12" fill="#ff3b6b"/><text x="86" y="79" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="system-ui">3</text><path d="M48 74h24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/><circle cx="60" cy="36" r="17" fill="#ffd23a" stroke="#fff" stroke-width="3"/><text x="60" y="42" text-anchor="middle" font-size="17" font-weight="900" fill="#2b1b00" font-family="system-ui">4</text><circle cx="96" cy="26" r="9" fill="#ffd23a" stroke="#a86500" stroke-width="2"/><circle cx="24" cy="30" r="6" fill="#ffd23a" stroke="#a86500" stroke-width="2"/><path d="M60 12l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#fff"/></svg></span>
+      <span>
+        <span class="ah-card__sello">TYCOON</span>
+        <span class="ch-card__titulo">CANTERA TYCOON</span>
+        <span class="ah-card__desc">Ficha chavales, fusiona dos iguales para subirlos de nivel, gana partidos y asciende de división hasta la leyenda.</span>
+        <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </button>
 
     <button type="button" class="ch-card" data-chapas>
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#1f8f45" stroke="#fff" stroke-width="3"/><path d="M6 60h108" stroke="rgba(255,255,255,.8)" stroke-width="3"/><circle cx="60" cy="60" r="16" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"/><circle cx="38" cy="86" r="14" fill="#3b8bff" stroke="#fff" stroke-width="3"/><circle cx="38" cy="86" r="7" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><circle cx="82" cy="34" r="14" fill="#ff5a6a" stroke="#fff" stroke-width="3"/><circle cx="82" cy="34" r="7" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/><circle cx="64" cy="66" r="7" fill="#fff" stroke="#10131f" stroke-width="2"/></svg></span>
@@ -6035,6 +6048,7 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
           const nv2 = p.nv;
           nv2.c = Object.assign(nv2.c || {}, { gan: G, gol: G, golc: G, par: G, racha: G, mejor: G, gast: 0 });
           nv2.sl = Object.assign(nv2.sl || {}, { bal: G, gast: 0 });
+          nv2.ty = nv2.ty || {}; if (nv2.ty.cantera && nv2.ty.cantera.v) nv2.ty.cantera.mon = G;
           guardarJ();
           sessionStorage.setItem("tikitexto:z9m", "1");
         } else {
@@ -9017,6 +9031,7 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
     if (o.closest("[data-logros]")) { abrirLogros(); return; }
     if (o.closest("[data-racha]")) { abrirRacha(); return; }
     if (o.closest("[data-clases]")) { e.preventDefault(); abrirClases(); return; }
+    if (o.closest("[data-tycoon]")) { e.preventDefault(); abrirTycoon(o.closest("[data-tycoon]").getAttribute("data-tycoon")); return; }
     if (o.closest("#chLogo, #chInicio")) { if (ch.activo && !ch.fin && !pantallaCh.hidden) modalSalirNv.hidden = false; else salirNovedad(); return; }
     if (o.closest("#chVerTutorial")) { abrirTutNv("chapas", false); return; }
   });
@@ -9078,7 +9093,7 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
     let g = "letras";
     try { g = sessionStorage.getItem("tikitexto:grupo") || "letras"; } catch (e) { /* sin almacenamiento */ }
     const m = new URLSearchParams(location.search).get("modo");
-    if (m && ["chapas", "tarjetas", "fichajes", "penaltis", "pinball", "tirolibre", "slalom"].indexOf(m) >= 0) g = "dinamicos";
+    if (m && ["chapas", "tarjetas", "fichajes", "penaltis", "pinball", "tirolibre", "slalom", "cantera", "tycoon"].indexOf(m) >= 0) g = "dinamicos";
     if (m === "mapas" || m === "zoomout" || m === "brujula" || m === "rutacrack" || m === "encuentrapais") g = "mapas";
     if (m === "serpiente" || m === "cuartetos" || m === "pertenece" || m === "pasapalabra" || m === "duelo" || m === "trivia" || m === "lineatiempo" || m === "sopa" || m === "parejas" || m === "cruces") g = "letras";
     poner(g === "dinamicos" || g === "mapas" ? g : "letras", false);
@@ -9538,6 +9553,34 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
     }).catch(function (err) { try { console.error("mapas: no se pudo cargar", err); } catch (e) { /* sin consola */ } vg.error(); });
   }
 
+  /* ───── MUNDO TYCOON (tycoon/tycoon.js + tycoon/cantera.js + tycoon/tycoon.css, carga perezosa) ───── */
+  var tyActivo = null, tyCargando = false;
+  function abrirTycoon(clave) {
+    if (tyActivo || tyCargando) return;
+    tyCargando = true;
+    const raiz = document.createElement("div"); raiz.id = "tyRaiz"; raiz.className = "ty-raiz";
+    document.body.appendChild(raiz);
+    const vg = vigilaCarga(raiz, function () { tyCargando = false; }, function () { abrirTycoon(clave); });
+    const css = new Promise(function (ok) {
+      if (document.getElementById("tyCss")) { ok(); return; }
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "tyCss"; l.href = "tycoon/tycoon.css"; l.onload = ok; l.onerror = ok; document.head.appendChild(l);
+    });
+    Promise.all([import("./tycoon/tycoon.js" + (cgIntento ? "?r=" + cgIntento : "")), css]).then(function (r) {
+      const api = {
+        t: function (s) { return TIKI.t ? TIKI.t(s) : s; },
+        locale: TIKI.locale,
+        sonido: function () { return TIKI.ajustes.sonido(); },
+        datos: function (k) { const n = nvDatos(); if (!n.ty) n.ty = {}; if (!n.ty[k]) n.ty[k] = {}; return n.ty[k]; },
+        guardar: guardarJ, tiki: nvSumarTikitexto,
+        salir: function () { raiz.remove(); tyActivo = null; document.title = "TIKITEXTO · Adivina el nombre del día"; },
+      };
+      vg.fin();
+      return r[0].abrir(api, raiz, clave).then(function (o) { tyActivo = o; tyCargando = false; document.title = "TIKITEXTO · Tycoon"; });
+    }).catch(function (err) { try { console.error("tycoon: no se pudo cargar", err); } catch (e) { /* sin consola */ } vg.error(); });
+  }
+  window.TIKI_TYCOON = function (clave) { abrirTycoon(clave || "hub"); };
+  TIKI.tycoon = { juego: function () { return tyActivo; } };
+
   /* ───── MAPAS · minijuegos (mapas_juegos.js / mapas_juegos.css, carga perezosa; reutilizan mapas.css y el motor del mapa) ───── */
   var mjActivo = null, mjCargando = false;
   var MJ_URL = { zoomout: "zoom", brujula: "brujula", rutacrack: "ruta", encuentrapais: "paises" };
@@ -9711,6 +9754,7 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
     if (m === "ahorcado" && tieneCuenta() && modalTutorial.hidden && $("#modalCuenta").hidden && !estado.modo) { abrirAhorcado(); return; }
     if (m === "chapas" && tieneCuenta() && modalTutorial.hidden && $("#modalCuenta").hidden && !estado.modo) { abrirChapas(); return; }
     if (m === "clases") { abrirClases(); return; }
+    if (m === "tycoon" || m === "cantera") { abrirTycoon(m === "tycoon" ? "hub" : "cantera"); return; }
     if (m === "serpiente" && tieneCuenta() && modalTutorial.hidden && $("#modalCuenta").hidden && !estado.modo) { abrirSerpiente(); return; }
     if (m === "cuartetos" && tieneCuenta() && modalTutorial.hidden && $("#modalCuenta").hidden && !estado.modo) { abrirCuartetos(); return; }
     if (m === "pinball" && tieneCuenta() && modalTutorial.hidden && $("#modalCuenta").hidden && !estado.modo) { abrirPinball(); return; }
@@ -9840,9 +9884,9 @@ document.addEventListener("click", function (e) { var a = e.target.closest && e.
       <button type="button" class="vs__lado vs__lado--mapas" data-vs="mapas">
         <span class="vs__in"><i class="vs__ico vs__ico--m" aria-hidden="true">📍</i><b>Juegos de mapas</b><small>Clava el sitio</small><span class="vs__nuevo">NUEVO</span></span>
       </button>
-      <button type="button" class="vs__luna" data-luna aria-label="Tycoon: próximamente" data-no-t><span class="vs__lunaI"><canvas width="160" height="160" aria-hidden="true"></canvas></span></button>
+      <button type="button" class="vs__luna" data-luna aria-label="Tycoon" data-no-t><span class="vs__lunaI"><canvas width="160" height="160" aria-hidden="true"></canvas></span></button>
       <button type="button" class="vs__chip" data-luna>
-        <span class="vs__in"><b>Tycoon</b><small>Gestiona tu club</small><span class="vs__nuevo vs__pronto">PRÓXIMAMENTE</span></span>
+        <span class="vs__in"><b>Tycoon</b><small>Gestiona tu club</small><span class="vs__nuevo vs__pronto">NUEVO</span></span>
       </button>
       <p class="vs__aviso" role="status" hidden>🌙 Los tycoon llegan pronto</p>
       <div class="vs__velo" aria-hidden="true"></div>
