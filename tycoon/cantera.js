@@ -6,7 +6,7 @@
 const C = {
   G: 2.3,          // ingreso ×G por nivel
   INC0: 0.48,      // monedas/s de un jugador de nivel 1 (×0,8 desde el 30-nov-2026)
-  PRICE0: 6, PGROW: 1.1,          // fichar: PRICE0 · G^(nivelFichaje−1) · PGROW^n
+  PRICE0: 6, PGROW: 1.13,         // fichar: PRICE0 · G^(nivelFichaje−1) · PGROW^n (1,13 desde el 1-dic-2026)
   DIVM: 1.5,                      // ×1,5 de ingresos por división
   OJ0: 500, OJG: 3.05,            // ojeador
   ENT0: 60, ENG: 2.4, ENT: 0.2,   // entrenador: +20 % por nivel
@@ -21,23 +21,23 @@ const C = {
   BANCO: 8, DIVS: 10,
 };
 const cap = (d) => 7 + 3 * d;                          // nivel máximo de jugador en la división d
-const victorias = (d) => 4 + 3 * d;                    // victorias para ascender (4, 7, 10…)
+const victorias = (d) => (d >= 8 ? 15 : 2 + 3 * d);    // victorias para subir (2, 5, 8… y 15 para ser campeón); no se muestran al jugador
 const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival
 const ojeMax = (d) => Math.min(cap(d) - 3, 1 + 3 * (d + 1));
 
-const DIV = [
-  ["Barrio", "Neighbourhood", "Bairro", "Quartier", "Quartiere", "Kiez"],
-  ["Regional", "Regional", "Regional", "Régional", "Regionale", "Regionalliga"],
-  ["Preferente", "Premier Regional", "Estadual", "Excellence", "Eccellenza", "Oberliga"],
-  ["Tercera", "Third Division", "Série D", "National 2", "Serie D", "Dritte Liga"],
-  ["Segunda B", "Second Division B", "Série C", "National", "Serie C", "Zweite Liga B"],
-  ["Segunda", "Second Division", "Série B", "Ligue 2", "Serie B", "2. Liga"],
-  ["Primera", "First Division", "Série A", "Ligue 1", "Serie A", "1. Liga"],
-  ["Europa", "Europe", "Europa", "Europe", "Europa", "Europa"],
-  ["Champions", "Champions", "Champions", "Champions", "Champions", "Champions"],
-  ["Leyenda", "Legend", "Lenda", "Légende", "Leggenda", "Legende"],
+/* Ligas: Aficionado (1 nivel), Amateur, Tercera, Segunda y Primera (2 niveles cada una); d = 9 es «Campeón de Primera». */
+const LIGAS = [
+  { ico: "🥾", col: "#38e07b", n: ["Liga Aficionado", "Sunday League", "Liga de Várzea", "Ligue du dimanche", "Lega di quartiere", "Freizeitliga"] },
+  { ico: "🏘️", col: "#19d3ff", n: ["Liga Amateur", "Amateur League", "Liga Amadora", "Ligue amateur", "Lega amatoriale", "Amateurliga"] },
+  { ico: "🥉", col: "#ff8a3d", n: ["Tercera División", "Third Division", "Terceira Divisão", "Troisième division", "Terza divisione", "Dritte Liga"] },
+  { ico: "🥈", col: "#c7cfff", n: ["Segunda División", "Second Division", "Segunda Divisão", "Deuxième division", "Seconda divisione", "Zweite Liga"] },
+  { ico: "🏆", col: "#ffd23a", n: ["Primera División", "First Division", "Primeira Divisão", "Première division", "Prima divisione", "Erste Liga"] },
 ];
+const liga = (d) => (d <= 0 ? 0 : Math.min(4, Math.floor((d + 1) / 2)));
+const nivelLiga = (d) => (d <= 0 ? 1 : ((d - 1) % 2) + 1);
+const nuevaLiga = (d) => d === 1 || d === 3 || d === 5 || d === 7;
 const RIVALES = ["Unión Barrio Sur", "CD Ribera", "Atlético Faro", "Sporting Valle", "Deportivo Cumbre", "CF Puerto Alto", "Olímpica Norte", "Racing Imperial", "Galaxia FC", "Leyendas XI"];
+const DERBI = "Real Rival de Siempre";
 const TIER = [
   ["Benjamín", "Kid", "Infantil", "Poussin", "Pulcino", "Bambini"],
   ["Juvenil", "Youth", "Juvenil", "Junior", "Primavera", "Jugend"],
@@ -74,6 +74,16 @@ const T = {
   ahora: ["Ahora juegas en {x}", "You now play in {x}", "Agora você joga na {x}", "Tu joues maintenant en {x}", "Ora giochi in {x}", "Du spielst jetzt in der {x}"],
   desbloq: ["Nivel máximo de jugador: {n} · Ingresos ×1,5", "Max player level: {n} · Income ×1.5", "Nível máximo: {n} · Renda ×1,5", "Niveau max : {n} · Revenus ×1,5", "Livello massimo: {n} · Entrate ×1,5", "Höchststufe: {n} · Einnahmen ×1,5"],
   tiki: ["+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 Tikitexto"],
+  nuevaLiga: ["¡NUEVA LIGA!", "NEW LEAGUE!", "NOVA LIGA!", "NOUVELLE LIGUE !", "NUOVA LEGA!", "NEUE LIGA!"],
+  subeNivel: ["¡SUBES DE NIVEL!", "LEVEL UP!", "SUBIU DE NÍVEL!", "NIVEAU SUPÉRIEUR !", "SALI DI LIVELLO!", "STUFE HÖHER!"],
+  campeones: ["¡CAMPEONES!", "CHAMPIONS!", "CAMPEÕES!", "CHAMPIONS !", "CAMPIONI!", "MEISTER!"],
+  campeon: ["Campeón de Primera", "First Division champions", "Campeão da Primeira", "Champion de Première", "Campione di Prima", "Meister der Ersten Liga"],
+  ganaste: ["Has ganado la Primera División con tu cantera", "You won the First Division with your academy", "Você venceu a Primeira Divisão com sua base", "Tu as gagné la Première division avec ton centre", "Hai vinto la Prima divisione con il tuo vivaio", "Du hast mit deiner Akademie die Erste Liga gewonnen"],
+  esp1: ["Ya puedes ampliar el campo y pronto tendrás un asistente", "You can now enlarge the pitch, and an assistant is coming soon", "Já pode ampliar o campo e logo terá um assistente", "Tu peux agrandir le terrain et un assistant arrive bientôt", "Ora puoi allargare il campo e presto avrai un assistente", "Du kannst das Feld vergrößern, bald kommt ein Assistent"],
+  esp2: ["Partidos de noche con focos y un estadio de verdad", "Night matches under floodlights in a real stadium", "Jogos noturnos com refletores num estádio de verdade", "Matchs de nuit sous les projecteurs dans un vrai stade", "Partite in notturna con i riflettori in un vero stadio", "Flutlichtspiele in einem echten Stadion"],
+  esp3: ["Llegan los derbis: algunos partidos dan premio ×3", "Derbies arrive: some matches pay ×3", "Chegam os clássicos: algumas partidas pagam ×3", "Les derbys arrivent : certains matchs rapportent ×3", "Arrivano i derby: alcune partite pagano ×3", "Derbys kommen: manche Spiele zahlen ×3"],
+  esp4: ["Fuegos artificiales y balones dorados el doble de a menudo", "Fireworks and golden balls twice as often", "Fogos de artifício e bolas douradas com o dobro da frequência", "Feux d’artifice et ballons dorés deux fois plus souvent", "Fuochi d’artificio e palloni d’oro il doppio delle volte", "Feuerwerk und doppelt so oft goldene Bälle"],
+  derbi: ["🔥 DERBI · premio ×3", "🔥 DERBY · reward ×3", "🔥 CLÁSSICO · prêmio ×3", "🔥 DERBY · récompense ×3", "🔥 DERBY · premio ×3", "🔥 DERBY · Belohnung ×3"],
   completado: ["¡Cantera completada! Eres una leyenda", "Academy complete! You are a legend", "Base completa! Você é uma lenda", "Centre terminé ! Tu es une légende", "Vivaio completato! Sei una leggenda", "Akademie geschafft! Du bist eine Legende"],
   seguir: ["Seguir jugando", "Keep playing", "Continuar", "Continuer", "Continua", "Weiterspielen"],
   cerrar: ["Cerrar", "Close", "Fechar", "Fermer", "Chiudi", "Schließen"],
@@ -158,7 +168,7 @@ export function crear(api, raiz, X) {
       '<div class="cn-mon" aria-live="off"><span class="cn-moneda" aria-hidden="true"></span><b data-cn-mon>0</b><small data-cn-ps></small></div>' +
       '<button type="button" class="cn-ic" data-cn="musica" aria-label="' + t("musica") + '" aria-pressed="true">♫</button>' +
     '</header>' +
-    '<div class="cn-liga"><div class="cn-liga__info"><span class="cn-escudo" aria-hidden="true" data-cn-esc></span><div><b data-cn-div></b><span class="cn-prog"><i data-cn-prog></i></span><small data-cn-wins></small></div></div>' +
+    '<div class="cn-liga"><div class="cn-liga__info"><span class="cn-escudo" aria-hidden="true" data-cn-esc></span><div><small class="cn-liga__k" data-cn-lk></small><b data-cn-div></b></div></div>' +
       '<button type="button" class="cn-partido" data-cn="partido"><span class="cn-partido__bola" aria-hidden="true">⚽</span><b>' + t("partido") + '</b><em data-cn-pt></em><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" data-cn-ring></circle></svg></button></div>' +
     '<div class="cn-zona"><canvas class="cn-cv" aria-label="Cantera"></canvas>' +
       '<button type="button" class="cn-regalo" data-cn="regalo" aria-label="🎁"><span aria-hidden="true">🎁</span><em data-cn-reg></em></button>' +
@@ -173,7 +183,7 @@ export function crear(api, raiz, X) {
   raiz.appendChild(w);
   const $ = (s) => w.querySelector(s);
   const cv = $(".cn-cv"), g = cv.getContext("2d"), zona = $(".cn-zona");
-  const el = { mon: $("[data-cn-mon]"), ps: $("[data-cn-ps]"), div: $("[data-cn-div]"), prog: $("[data-cn-prog]"), wins: $("[data-cn-wins]"), pt: $("[data-cn-pt]"), ring: $("[data-cn-ring]"), partido: $("[data-cn=partido]"),
+  const el = { mon: $("[data-cn-mon]"), ps: $("[data-cn-ps]"), div: $("[data-cn-div]"), lk: $("[data-cn-lk]"), pt: $("[data-cn-pt]"), ring: $("[data-cn-ring]"), partido: $("[data-cn=partido]"),
     fichar: $("[data-cn=fichar]"), fl: $("[data-cn-fl]"), precio: $("[data-cn-precio]"), reg: $("[data-cn-reg]"), regalo: $("[data-cn=regalo]"), boost: $("[data-cn-boost]"), hint: $("[data-cn-hint]"),
     hoja: $("[data-cn-hoja]"), ht: $("[data-cn-ht]"), hc: $("[data-cn-hc]"), capa: $("[data-cn-capa]"), toast: $("[data-cn-toast]"), pm: $("[data-cn-pm]"), po: $("[data-cn-po]"), mus: $("[data-cn=musica]"), esc: $("[data-cn-esc]") };
 
@@ -319,7 +329,8 @@ export function crear(api, raiz, X) {
     const goles = []; for (let i = 0; i < a; i++) goles.push(0); for (let i = 0; i < b; i++) goles.push(1);
     goles.sort(() => Math.random() - 0.5);
     const ps = porSeg(true);
-    R.partido = { gana, a, b, goles, i: 0, t0: performance.now(), premio: Math.max(20, ps * (gana ? 20 : 5)) };
+    const derbi = liga(S.d) >= 3 && S.st.par % 4 === 3;
+    R.partido = { gana, a, b, goles, i: 0, t0: performance.now(), derbi, premio: Math.max(20, ps * (gana ? 20 : 5)) * (derbi ? 3 : 1) };
     S.st.par++; if (gana) S.st.gan++;
     capaPartido(p);
     au.silbato();
@@ -339,10 +350,20 @@ export function crear(api, raiz, X) {
     if (S.d > S.dm) { S.dm = S.d; tk = true; try { api.tiki(); } catch (e) { /* sin tikitexto */ } }
     medir(); guarda(); pintaHud();
     au.ascenso(); for (let i = 0; i < 4; i++) setTimeout(() => confeti(M.W * (0.2 + 0.2 * i), M.H * 0.3, 60, M.c), i * 220);
-    const fin = S.d >= C.DIVS - 1;
-    el.capa.innerHTML = '<div class="cn-modal cn-modal--asc"><p class="cn-modal__kick">' + t("ascenso") + '</p><div class="cn-copa" aria-hidden="true">🏆</div><h2>' + t("ahora", { x: DIV[S.d][L] }) + '</h2>' +
-      '<p>' + t("desbloq", { n: cap(S.d) }) + '</p>' + (tk ? '<p class="cn-tiki">⚡ ' + t("tiki") + '</p>' : '') + (fin ? '<p class="cn-fin">' + t("completado") + '</p>' : '') +
-      '<button type="button" class="cn-bt" data-cn="capa-x">' + t("seguir") + '</button></div>';
+    const fin = S.d >= C.DIVS - 1, lg = LIGAS[liga(S.d)], nl = nuevaLiga(S.d);
+    const extra = (tk ? '<p class="cn-tiki">⚡ ' + t("tiki") + '</p>' : '') + '<button type="button" class="cn-bt" data-cn="capa-x">' + t("seguir") + '</button></div>';
+    if (fin) {
+      el.capa.innerHTML = '<div class="cn-modal cn-modal--asc cn-modal--camp" style="--c:#ffd23a"><p class="cn-modal__kick">' + t("campeones") + '</p><div class="cn-trofeo" aria-hidden="true">🏆</div>' +
+        '<h2>' + t("ganaste") + '</h2><p class="cn-fin">' + t("completado") + '</p>' + extra;
+      for (let i = 0; i < 10; i++) setTimeout(() => fuegos(M.W * (0.15 + Math.random() * 0.7), M.H * (0.15 + Math.random() * 0.3)), 300 + i * 350);
+    } else if (nl) {
+      el.capa.innerHTML = '<div class="cn-modal cn-modal--asc cn-modal--liga" style="--c:' + lg.col + '"><p class="cn-modal__kick">' + t("nuevaLiga") + '</p><div class="cn-insignia" aria-hidden="true"><span>' + lg.ico + '</span></div>' +
+        '<h2>' + lg.n[L] + '</h2><p class="cn-esp">✨ ' + t("esp" + liga(S.d)) + '</p><p>' + t("desbloq", { n: cap(S.d) }) + '</p>' + extra;
+      for (let i = 0; i < 5; i++) setTimeout(() => fuegos(M.W * (0.2 + Math.random() * 0.6), M.H * 0.25), 250 + i * 300);
+    } else {
+      el.capa.innerHTML = '<div class="cn-modal cn-modal--asc" style="--c:' + lg.col + '"><p class="cn-modal__kick">' + t("subeNivel") + '</p><div class="cn-copa" aria-hidden="true">' + lg.ico + '</div>' +
+        '<h2>' + lg.n[L] + ' · ' + t("nivel", { n: nivelLiga(S.d) }) + '</h2><p>' + t("desbloq", { n: cap(S.d) }) + '</p>' + extra;
+    }
     el.capa.hidden = false; el.capa.querySelector("button").focus();
   }
 
@@ -395,6 +416,13 @@ export function crear(api, raiz, X) {
     for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (60 + Math.random() * 220) * (s / 90 + 0.4);
       parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, vida: 1.2 + Math.random() * 0.8, t: 0, col: PALETA[Math.floor(Math.random() * 10)], tam: 3 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14, tipo: "c" }); }
   }
+  function fuegos(x, y) {
+    const cols = [["#ff3b6b", "#ffd23a"], ["#19d3ff", "#ffffff"], ["#8f5bff", "#ff5edb"], ["#38e07b", "#b4ff3b"], ["#ffd23a", "#ffffff"]][Math.floor(Math.random() * 5)];
+    const n = reducido ? 12 : 46;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = 90 + Math.random() * 70;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1 + Math.random() * 0.5, t: 0, col: cols[i % 2], tam: 2.4, tipo: "f" }); }
+    au.fuego();
+  }
   function chispas(x, y, cols, n, v) {
     if (reducido) n = Math.min(n, 8);
     for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = (40 + Math.random() * 160) * (v || 1) / 2;
@@ -420,30 +448,53 @@ export function crear(api, raiz, X) {
 
   /* ───── dibujo ───── */
   function rr(x, y, w2, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w2, y, x + w2, y + h, r); g.arcTo(x + w2, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w2, y, r); g.closePath(); }
-  const CIELOS = [["#4fc3ff", "#b8ecff"], ["#3aa8ff", "#a8e4ff"], ["#2f8cff", "#ffd1a8"], ["#ff7a59", "#ffc38a"], ["#ff5f8f", "#ffb36b"], ["#6b3fd6", "#ff7aa8"], ["#2a1d6e", "#7a3fd6"], ["#141447", "#4b2a9e"], ["#0b0b2e", "#2c1a6b"], ["#08061e", "#3d1260"]];
+  /* Cada liga tiene su escenario: campo de barrio, estadio pequeño, focos, derbis y la gran noche de Primera */
+  const CIELO_L = [["#5cc8ff", "#c8f0ff"], ["#4aa3ff", "#ffd9a0"], ["#1b2766", "#4a3d9e"], ["#3a1a6e", "#ff6b9a"], ["#070824", "#2a1660"]];
   function fondo(ts) {
-    const d = Math.min(9, S.d), cs = CIELOS[d];
-    let gr = g.createLinearGradient(0, 0, 0, M.st + 20); gr.addColorStop(0, cs[0]); gr.addColorStop(1, cs[1]);
-    g.fillStyle = gr; g.fillRect(0, 0, M.W, M.st + 20);
-    if (d >= 6) { g.fillStyle = "#fff"; for (let i = 0; i < 26; i++) { const x = (i * 97.3) % M.W, y = (i * 37.7) % (M.st * 0.5); g.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(ts / 700 + i)); g.fillRect(x, y, 1.5, 1.5); } g.globalAlpha = 1; }
-    /* grada: filas de público que salta */
-    const filas = 3 + Math.min(3, Math.floor(d / 2)), fh = (M.st - 6) / filas;
-    for (let f = 0; f < filas; f++) {
-      const y = M.st * 0.35 + f * fh * 0.9;
-      g.fillStyle = f % 2 ? "rgba(20,20,60,.55)" : "rgba(30,30,80,.55)"; g.fillRect(0, y, M.W, fh);
-      const n = Math.floor(M.W / (8 - Math.min(3, d * 0.4))), dens = 0.35 + d * 0.065;
-      for (let i = 0; i < n; i++) {
-        if (((i * 7919 + f * 131) % 100) / 100 > dens) continue;
-        const x = (i + 0.5) * (M.W / n), salta = Math.max(0, Math.sin(ts / 170 + i * 1.7 + f)) * (R.partido || R.boost > 0 ? 4 : 1.6);
-        g.fillStyle = PALETA[(i * 3 + f * 5) % 10]; g.beginPath(); g.arc(x, y + fh * 0.55 - salta, Math.max(1.6, fh * 0.22), 0, 6.283); g.fill();
+    const lg = liga(S.d), camp = S.d >= C.DIVS - 1, cs = CIELO_L[lg], H0 = M.st + 20;
+    let gr = g.createLinearGradient(0, 0, 0, H0); gr.addColorStop(0, cs[0]); gr.addColorStop(1, cs[1]);
+    g.fillStyle = gr; g.fillRect(0, 0, M.W, H0);
+    if (lg >= 2) { g.fillStyle = "#fff"; for (let i = 0; i < 30; i++) { const x = (i * 97.3) % M.W, y = (i * 37.7) % (M.st * 0.45); g.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(ts / 700 + i)); g.fillRect(x, y, 1.5, 1.5); } g.globalAlpha = 1; }
+    if (lg === 0) {
+      /* barrio: árboles, valla de madera, unos pocos vecinos y pájaros */
+      g.fillStyle = "#2f9e44"; for (let i = 0; i < 9; i++) { const x = (i + 0.3) * M.W / 8, r = M.st * (0.28 + (i % 3) * 0.05); g.beginPath(); g.arc(x, M.st * 0.62, r, 0, 6.283); g.fill(); }
+      g.fillStyle = "#6b4a2b"; g.fillRect(0, M.st * 0.72, M.W, 4); g.fillRect(0, M.st * 0.86, M.W, 4);
+      for (let x = 4; x < M.W; x += 16) g.fillRect(x, M.st * 0.66, 4, M.st * 0.34);
+      for (let i = 0; i < 7; i++) { const x = (i * 131.7 + 40) % M.W, sal = Math.max(0, Math.sin(ts / 180 + i * 2)) * (R.partido ? 4 : 1.5);
+        g.fillStyle = PALETA[(i * 3) % 10]; g.beginPath(); g.arc(x, M.st * 0.78 - sal, M.st * 0.07, 0, 6.283); g.fill(); g.fillStyle = PIEL[i % 5]; g.beginPath(); g.arc(x, M.st * 0.66 - sal, M.st * 0.05, 0, 6.283); g.fill(); }
+      g.strokeStyle = "rgba(30,30,60,.7)"; g.lineWidth = 1.5; for (let i = 0; i < 3; i++) { const x = ((ts / 40 + i * 140) % (M.W + 60)) - 30, y = M.st * (0.18 + i * 0.08) + Math.sin(ts / 300 + i) * 3, a = Math.sin(ts / 90 + i) * 3;
+        g.beginPath(); g.moveTo(x - 5, y - a); g.lineTo(x, y); g.lineTo(x + 5, y - a); g.stroke(); }
+    } else {
+      /* gradas: más filas y más gente en cada liga */
+      const filas = [0, 2, 3, 4, 5][lg], dens = [0, 0.4, 0.62, 0.78, 0.93][lg], fh = (M.st * 0.68) / filas;
+      for (let f = 0; f < filas; f++) {
+        const y = M.st * 0.3 + f * fh;
+        g.fillStyle = f % 2 ? "rgba(20,20,60,.6)" : "rgba(34,30,88,.6)"; g.fillRect(0, y, M.W, fh);
+        const n = Math.floor(M.W / 7.5);
+        for (let i = 0; i < n; i++) {
+          if (((i * 7919 + f * 131) % 100) / 100 > dens) continue;
+          const x = (i + 0.5) * (M.W / n), sal = Math.max(0, Math.sin(ts / 170 + i * 1.7 + f)) * (R.partido || R.boost > 0 || camp ? 4 : 1.6);
+          g.fillStyle = camp && (i + f) % 3 === 0 ? "#ffd23a" : PALETA[(i * 3 + f * 5) % 10]; g.beginPath(); g.arc(x, y + fh * 0.55 - sal, Math.max(1.5, fh * 0.24), 0, 6.283); g.fill();
+        }
+      }
+      if (lg === 1) { /* banderines en lo alto de la grada */
+        for (let i = 0; i < 12; i++) { const x = (i + 0.5) * M.W / 12, y = M.st * 0.3, o = Math.sin(ts / 260 + i) * 3;
+          g.fillStyle = "#fff"; g.fillRect(x - 0.8, y - 14, 1.6, 14); g.fillStyle = PALETA[i % 10]; g.beginPath(); g.moveTo(x + 0.8, y - 14); g.lineTo(x + 11 + o, y - 10); g.lineTo(x + 0.8, y - 6); g.fill(); }
+      }
+      if (lg >= 3) { /* bufandas al viento */
+        for (let i = 0; i < 9; i++) { const x = (i + 0.5) * M.W / 9, y = M.st * 0.42 + (i % 2) * M.st * 0.15, a = Math.sin(ts / 200 + i) * 0.5;
+          g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = i % 2 ? "#ff3b6b" : "#ffffff"; g.fillRect(-12, -2.5, 24, 5); g.fillStyle = i % 2 ? "#ffffff" : "#3b7bff"; g.fillRect(-4, -2.5, 8, 5); g.restore(); }
+      }
+      if (lg >= 4 && !reducido) { /* flashes de cámaras */
+        for (let i = 0; i < 4; i++) { const k = Math.floor(ts / 90) * 7 + i * 131; if (k % 11 < 2) { g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc((k * 53) % M.W, M.st * 0.35 + (k * 17) % (M.st * 0.55), 2.2, 0, 6.283); g.fill(); } }
       }
     }
-    /* focos */
-    if (d >= 3) for (const fx of [0.08, 0.92]) {
-      const x = M.W * fx, y = M.st * 0.18;
-      gr = g.createRadialGradient(x, y, 0, x, y, M.st * 1.6); gr.addColorStop(0, "rgba(255,255,220,.55)"); gr.addColorStop(1, "rgba(255,255,220,0)");
-      g.fillStyle = gr; g.fillRect(x - M.st * 1.6, 0, M.st * 3.2, M.st * 2);
-      g.fillStyle = "#fffbe0"; rr(x - 9, y - 4, 18, 8, 3); g.fill();
+    /* focos desde la Tercera */
+    if (lg >= 2) for (const fx of [0.07, 0.93]) {
+      const x = M.W * fx, y = M.st * 0.16;
+      gr = g.createRadialGradient(x, y, 0, x, y, M.st * 1.7); gr.addColorStop(0, "rgba(255,255,220,.55)"); gr.addColorStop(1, "rgba(255,255,220,0)");
+      g.fillStyle = gr; g.fillRect(x - M.st * 1.7, 0, M.st * 3.4, M.st * 2);
+      g.fillStyle = "#fffbe0"; rr(x - 10, y - 4, 20, 8, 3); g.fill();
     }
     /* césped */
     const y0 = M.st, h = M.by - M.st - 8;
@@ -592,10 +643,11 @@ export function crear(api, raiz, X) {
   /* ───── interfaz ───── */
   function pintaHud() {
     el.ps.textContent = "+" + fmt(porSeg()) + "/s";
-    el.div.textContent = t("division") + " " + (S.d + 1) + " · " + DIV[S.d][L];
-    const need = victorias(S.d); el.prog.style.width = (S.d >= C.DIVS - 1 ? 100 : Math.min(100, S.w / need * 100)) + "%";
-    el.wins.textContent = S.d >= C.DIVS - 1 ? "★ " + DIV[S.d][L] : S.w + "/" + need + " " + t("vic");
-    el.esc.textContent = String(S.d + 1); el.esc.style.setProperty("--c", PALETA[S.d % PALETA.length]);
+    const lg = LIGAS[liga(S.d)], camp = S.d >= C.DIVS - 1;
+    el.div.textContent = camp ? t("campeon") : lg.n[L];
+    el.lk.textContent = camp ? "★ ★ ★" : t("nivel", { n: nivelLiga(S.d) });
+    el.esc.textContent = camp ? "🏆" : lg.ico; el.esc.style.setProperty("--c", lg.col);
+    w.dataset.liga = camp ? "c" : String(liga(S.d));
     el.fl.textContent = t("nv") + " " + S.fl; el.precio.textContent = fmt(precioFichar());
     el.fichar.classList.toggle("cn-off", S.mon < precioFichar() || !libre());
     let pm = false; for (const id in MEJ) { const m = MEJ[id]; if (m.lvl() < m.max && m.ok() && S.mon >= m.precio()) pm = true; } el.pm.hidden = !pm;
@@ -648,11 +700,11 @@ export function crear(api, raiz, X) {
     el.hc.innerHTML = h + "</ul>";
   }
   function capaPartido(p) {
-    const r = RIVALES[S.d];
+    const r = R.partido && R.partido.derbi ? DERBI : RIVALES[S.d];
     el.capa.innerHTML = '<div class="cn-modal cn-modal--par"><div class="cn-marcador"><span class="cn-eq cn-eq--yo"><i style="--c:' + PALETA[S.d % PALETA.length] + '">' + (S.d + 1) + '</i>Cantera</span>' +
       '<b class="cn-goles"><span data-g0>0</span>–<span data-g1>0</span></b><span class="cn-eq"><i style="--c:#ff3b6b">R</i>' + r + '</span></div>' +
       '<div class="cn-campito" aria-hidden="true"><span class="cn-campito__bola"></span></div>' +
-      '<p class="cn-prob">' + t("prob") + ': <b>' + Math.round(p * 100) + ' %</b> · ' + t("fuerza") + ' ' + fmt(fuerza()) + ' vs ' + fmt(rival(S.d)) + '</p>' +
+      '' + (R.partido && R.partido.derbi ? '<p class="cn-derbi">' + t("derbi") + '</p>' : '') + '<p class="cn-prob">' + t("prob") + ': <b>' + Math.round(p * 100) + ' %</b> · ' + t("fuerza") + ' ' + fmt(fuerza()) + ' vs ' + fmt(rival(S.d)) + '</p>' +
       '<p class="cn-res" data-res></p><button type="button" class="cn-bt" data-cn="capa-x" hidden>' + t("seguir") + '</button></div>';
     el.capa.hidden = false;
   }
@@ -708,8 +760,11 @@ export function crear(api, raiz, X) {
     if (R.boost > 0) R.boost = Math.max(0, R.boost - dt);
     if (R.sh > 0) R.sh = Math.max(0, R.sh - dt);
     /* balón dorado */
-    if (!R.oroB) { R.oroT -= dt; if (R.oroT <= 0) { R.oroT = 45 + Math.random() * 45; lanzaOro(); } }
+    if (!R.oroB) { R.oroT -= dt; if (R.oroT <= 0) { R.oroT = (45 + Math.random() * 45) * (liga(S.d) >= 4 ? 0.5 : 1); lanzaOro(); } }
     else { const o = R.oroB; o.t += dt; o.x += o.vx * dt; o.y = o.y0 + Math.sin(o.t * 3 + o.ph) * M.c * 0.35; if (o.x < -60 || o.x > M.W + 60) R.oroB = null; }
+    /* Primera: fuegos artificiales sobre la grada; campeón: confeti dorado */
+    if (liga(S.d) >= 4 && !reducido) { R.fgT = (R.fgT || 3) - dt; if (R.fgT <= 0) { R.fgT = 2.5 + Math.random() * 3; fuegos(M.W * (0.1 + Math.random() * 0.8), M.st * (0.2 + Math.random() * 0.4)); } }
+    if (S.d >= C.DIVS - 1 && !reducido && Math.random() < dt * 6) parts.push({ x: Math.random() * M.W, y: -6, vx: (Math.random() - 0.5) * 30, vy: 40, vida: 4, t: 0, col: Math.random() < 0.6 ? "#ffd23a" : "#fff3a0", tam: 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 8, tipo: "c" });
     /* asistente */
     if (S.asi) { R.asiT += dt; if (R.asiT >= C.ASI[S.asi]) { R.asiT = 0; asistente(); } }
     /* partido en curso */
@@ -729,7 +784,7 @@ export function crear(api, raiz, X) {
       }
     }
     /* partículas */
-    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t > p.vida) { parts.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.tipo === "c" ? 420 : 120) * dt; p.vx *= 0.99; if (p.rot !== undefined) p.rot += p.vr * dt; }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t > p.vida) { parts.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.tipo === "c" ? 420 : p.tipo === "f" ? 50 : 120) * dt; if (p.tipo === "f") { p.vx *= 0.97; p.vy *= 0.97; } p.vx *= 0.99; if (p.rot !== undefined) p.rot += p.vr * dt; }
     for (let i = textos.length - 1; i >= 0; i--) { const q = textos[i]; q.t += dt; q.y -= 32 * dt; if (q.t > q.vida) textos.splice(i, 1); }
     for (let i = aros.length - 1; i >= 0; i--) { const a = aros[i]; a.t += dt; a.r += 260 * dt; if (a.t > 0.55) aros.splice(i, 1); }
     for (let i = monedas.length - 1; i >= 0; i--) {

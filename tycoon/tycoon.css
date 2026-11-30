@@ -145,3 +145,22 @@
 .cn-fila { display: flex; gap: 10px; justify-content: center; } .cn-fila .cn-bt { margin: 14px 0 0; }
 .cn-bt--gris { color: #fff; background: rgba(255, 255, 255, .16); box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
 .cn-bt--rojo { color: #fff; background: linear-gradient(180deg, #ff6b8a, #e5484d); box-shadow: 0 4px 0 #9b1f2f; }
+/* ligas (1-dic-2026): nombre pequeño arriba, sin progreso; color de cada liga */
+.cn-liga__k { font-size: .62rem !important; font-weight: 900 !important; letter-spacing: .12em; text-transform: uppercase; color: var(--lc, #9dffb8) !important; }
+.cn-liga__info b { font-size: .92rem; }
+.cn-escudo { font-size: 1.05rem; text-shadow: none; }
+.cn { --lc: #38e07b; }
+.cn[data-liga="1"] { --lc: #19d3ff; } .cn[data-liga="2"] { --lc: #ff8a3d; } .cn[data-liga="3"] { --lc: #c7cfff; } .cn[data-liga="4"], .cn[data-liga="c"] { --lc: #ffd23a; }
+.cn-liga { box-shadow: inset 0 -2px 0 var(--lc); }
+.cn[data-liga="4"] .cn-top, .cn[data-liga="c"] .cn-top { background: linear-gradient(180deg, #3b2a6e, #1b1460); box-shadow: inset 0 -1px 0 rgba(255, 210, 58, .5); }
+.cn[data-liga="c"] .cn-escudo { animation: cnLate 1.4s ease-in-out infinite; }
+.cn-modal--liga, .cn-modal--asc { box-shadow: 0 20px 50px rgba(0, 0, 0, .6), inset 0 0 0 2px var(--c, rgba(255, 255, 255, .12)), 0 0 60px color-mix(in srgb, var(--c, #fff) 35%, transparent); }
+.cn-modal--asc .cn-modal__kick { color: var(--c, #ffe27a) !important; }
+.cn-insignia { position: relative; display: grid; place-items: center; width: 120px; height: 120px; margin: 4px auto 6px; }
+.cn-insignia::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c) 70%, transparent) 0 10deg, transparent 10deg 20deg); animation: cnGira 8s linear infinite; mask: radial-gradient(circle, transparent 40%, #000 42%, #000 68%, transparent 70%); -webkit-mask: radial-gradient(circle, transparent 40%, #000 42%, #000 68%, transparent 70%); }
+.cn-insignia span { position: relative; display: grid; place-items: center; width: 92px; height: 104px; font-size: 3rem; background: var(--c); clip-path: polygon(50% 0, 100% 14%, 100% 60%, 50% 100%, 0 60%, 0 14%); animation: cnPop .6s cubic-bezier(.2, 1.6, .4, 1), cnSalta 1.6s ease-in-out .6s infinite; filter: drop-shadow(0 0 20px var(--c)); }
+.cn-esp { font-weight: 800; color: #fff !important; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 8px 10px; }
+.cn-trofeo { font-size: 5rem; line-height: 1; filter: drop-shadow(0 0 26px #ffd23a); animation: cnPop .7s cubic-bezier(.2, 1.6, .4, 1), cnSalta 1.2s ease-in-out .7s infinite; }
+.cn-derbi { display: inline-block; margin: 8px auto 0 !important; padding: 4px 12px; border-radius: 999px; font-weight: 900; color: #fff !important; background: linear-gradient(90deg, #ff3b3b, #ff8a1f); box-shadow: 0 0 18px rgba(255, 90, 40, .6); animation: cnLate 1s ease-in-out infinite; }
+/* sin zoom por doble toque al tocar muy rápido (el lienzo ya lleva touch-action: none) */
+.ty-raiz, .ty-raiz :not(canvas) { touch-action: manipulation; -webkit-text-size-adjust: 100%; }

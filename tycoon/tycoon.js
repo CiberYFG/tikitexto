@@ -104,6 +104,7 @@ export function crearAudio(api) {
       m.forEach((f, i) => { tono(f, 0.22, "square", 0.06, 0, i * 0.13); tono(f / 2, 0.22, "triangle", 0.08, 0, i * 0.13); });
       A.ovacion(1.6); },
     /* música de fondo: pequeña melodía alegre en bucle (programada por adelantado) */
+    fuego() { ruido(0.6, 260, 0.6, 0.12); tono(90, 0.35, "sine", 0.16, 40); ruido(0.5, 5000, 0.5, 0.04, 0.1, "highpass"); },
     musica(on) {
       musOn = !!on;
       const c = musOn && ok() ? despierta() : ctx;
@@ -150,7 +151,7 @@ const TH = {
 const LISTA = [
   { id: "cantera", ico: "⚽", col: ["#16c172", "#0a7cff"],
     n: ["Cantera Tycoon", "Academy Tycoon", "Base Tycoon", "Centre de formation Tycoon", "Vivaio Tycoon", "Nachwuchs-Tycoon"],
-    d: ["Ficha chavales, fusiónalos para que suban de nivel y asciende de división en división hasta la leyenda.", "Sign youngsters, merge them to level up and climb division after division to legend status.", "Contrate garotos, funda-os para subir de nível e suba de divisão até virar lenda.", "Recrute des jeunes, fusionne-les pour monter de niveau et grimpe de division en division jusqu’à la légende.", "Ingaggia ragazzi, fondili per salire di livello e scala le divisioni fino alla leggenda.", "Hol Talente, verschmelze sie für höhere Stufen und steig Liga für Liga bis zur Legende auf."] },
+    d: ["Ficha chavales, fusiónalos para que suban de nivel y asciende de liga en liga hasta ser campeón de Primera.", "Sign youngsters, merge them to level up and climb division after division to legend status.", "Contrate garotos, funda-os para subir de nível e suba de divisão até virar lenda.", "Recrute des jeunes, fusionne-les pour monter de niveau et grimpe de division en division jusqu’à la légende.", "Ingaggia ragazzi, fondili per salire di livello e scala le divisioni fino alla leggenda.", "Hol Talente, verschmelze sie für höhere Stufen und steig Liga für Liga bis zur Legende auf."] },
   { id: "estadio", ico: "🏟️", col: ["#ff8a3d", "#c2187a"], pronto: true,
     n: ["Estadio Tycoon", "Stadium Tycoon", "Estádio Tycoon", "Stade Tycoon", "Stadio Tycoon", "Stadion-Tycoon"],
     d: ["Construye tu estadio grada a grada.", "Build your stadium stand by stand.", "Construa seu estádio arquibancada por arquibancada.", "Construis ton stade tribune par tribune.", "Costruisci il tuo stadio tribuna dopo tribuna.", "Bau dein Stadion Tribüne für Tribüne."] },
@@ -162,6 +163,11 @@ const LISTA = [
     d: ["Toca, chuta y marca sin parar.", "Tap, shoot and score nonstop.", "Toque, chute e marque sem parar.", "Touche, tire et marque sans arrêt.", "Tocca, tira e segna senza sosta.", "Tippen, schießen, treffen – ohne Pause."] },
 ];
 
+const LIGA_N = [["Liga Aficionado", "Sunday League", "Liga de Várzea", "Ligue du dimanche", "Lega di quartiere", "Freizeitliga"], ["Liga Amateur", "Amateur League", "Liga Amadora", "Ligue amateur", "Lega amatoriale", "Amateurliga"],
+  ["Tercera División", "Third Division", "Terceira Divisão", "Troisième division", "Terza divisione", "Dritte Liga"], ["Segunda División", "Second Division", "Segunda Divisão", "Deuxième division", "Seconda divisione", "Zweite Liga"],
+  ["Primera División", "First Division", "Primeira Divisão", "Première division", "Prima divisione", "Erste Liga"]];
+const CAMPEON = ["🏆 Campeón de Primera", "🏆 First Division champions", "🏆 Campeão da Primeira", "🏆 Champion de Première", "🏆 Campione di Prima", "🏆 Meister der Ersten Liga"];
+function ligaTxt(d, L) { return d >= 9 ? CAMPEON[L] : LIGA_N[d <= 0 ? 0 : Math.min(4, Math.floor((d + 1) / 2))][L]; }
 export async function abrir(api, raiz, clave) {
   const L = idiomaDe(api);
   raiz.classList.add("ty-raiz"); raiz.setAttribute("data-no-t", "");
@@ -169,6 +175,10 @@ export async function abrir(api, raiz, clave) {
   const cerrarTodo = () => { if (juego && juego.cerrar) juego.cerrar(); document.removeEventListener("keydown", tecla); api.salir(); };
   function tecla(e) { if (e.key === "Escape" && !juego) { e.preventDefault(); cerrarTodo(); } }
   document.addEventListener("keydown", tecla);
+  /* tocar muy rápido nunca debe ampliar la pantalla (doble toque y pellizco en iOS) */
+  const sinZoom = (e) => { e.preventDefault(); };
+  raiz.addEventListener("dblclick", sinZoom);
+  ["gesturestart", "gesturechange", "gestureend"].forEach((n) => raiz.addEventListener(n, sinZoom));
 
   async function lanzar(id) {
     if (id !== "cantera") return;
@@ -192,7 +202,7 @@ export async function abrir(api, raiz, clave) {
       const d = t.pronto ? null : (api.datos(t.id) || {});
       h += '<button type="button" class="ty-card' + (t.pronto ? " ty-card--pronto" : "") + '" data-ty-id="' + t.id + '"' + (t.pronto ? " disabled" : "") + ' style="--c1:' + t.col[0] + ';--c2:' + t.col[1] + '">' +
         '<span class="ty-card__ico" aria-hidden="true">' + t.ico + '</span><span class="ty-card__txt"><b>' + t.n[L] + '</b><small>' + t.d[L] + '</small>' +
-        (d && d.d ? '<em>' + TH.div[L] + ' ' + (d.d + 1) + '/10</em>' : '') + '</span>' +
+        (d && d.v ? '<em>' + ligaTxt(d.d || 0, L) + '</em>' : '') + '</span>' +
         (t.pronto ? '<span class="ty-card__tag">' + TH.pronto[L] + '</span>' : '<span class="ty-card__tag ty-card__tag--nuevo">' + TH.nuevo[L] + '</span><span class="ty-card__ir">' + TH.jugar[L] + ' ›</span>') + '</button>';
     });
     w.innerHTML = h + "</div>";
