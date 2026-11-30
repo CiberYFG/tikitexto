@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-SeSctom3ekMrPURkZsWRH4rwrILQ7wTRf/JwjzxvMA0=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-n04q1GGcc7VDy1wzskMTKWZpGSRWJZMPPkfd9jMZOmQ=' 'sha256-oMYQz1NXkbX2s9bymskXVb7zr703Sp6M9oi7O8iDmUY=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-n04q1GGcc7VDy1wzskMTKWZpGSRWJZMPPkfd9jMZOmQ=' 'sha256-oMYQz1NXkbX2s9bymskXVb7zr703Sp6M9oi7O8iDmUY=' 'sha256-q/XIlQkgCFq7cK4QzD3ZMmfR9G22kjBu33q3OS8BGfw=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1867,6 +1867,55 @@ html.vs-abierto { overflow: hidden; }
 .vj-grupo > .tarjeta .tarjeta__icono { width: 100%; height: 130px; display: grid; place-items: center; border-radius: 14px; }
 .vj-grupo > .tarjeta .tarjeta__icono svg { width: 76px; height: 76px; }
 .vj-grupo .rejilla-modos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+/* Letras compacto (30-nov-2026): cuadrícula de mosaicos para ver todos los juegos de un vistazo. Para volver al diseño anterior basta quitar la clase vj-compacto de #grupoLetras. */
+.vj-cuenta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 10px; font: 900 .72rem/1.3 var(--fuente); letter-spacing: .02em; color: #fff; background: linear-gradient(90deg, #2e9e6b, #2456d6); border-radius: 999px; }
+.vj-cuenta[hidden] { display: none; }
+#grupoLetras.vj-compacto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+#grupoLetras.vj-compacto > .inicio__descripcion { margin: -4px 0 2px; }
+.vj-compacto > .ch-card, .vj-compacto > .ah-card, .vj-compacto > .tarjeta { min-width: 0; padding: 10px 10px 12px; gap: 7px; border-radius: 18px; }
+.vj-compacto > .ch-card .ch-card__dib, .vj-compacto > .ah-card .ah-card__dib { height: 100px; border-radius: 12px; }
+.vj-compacto > .ch-card .ch-card__dib svg, .vj-compacto > .ah-card .ah-card__dib svg { height: 86px; }
+.vj-compacto > .ch-card > span:last-child, .vj-compacto > .ah-card > span:last-child { min-width: 0; }
+.vj-compacto .ah-card__sello { padding: 2px 8px; font-size: .56rem; letter-spacing: .08em; }
+.vj-compacto .ch-card__titulo, .vj-compacto .ah-card__titulo { margin: 5px 0 3px; font-size: clamp(.95rem, 4.3vw, 1.12rem); line-height: 1.1; overflow-wrap: anywhere; }
+.vj-compacto .ah-card__desc { display: -webkit-box; font-size: .76rem; line-height: 1.32; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vj-compacto .ah-card__accion { margin-top: 6px; font-size: .8rem; }
+/* Tarjetas anchas: Navidad y el diario */
+.vj-compacto > .nd-card, .vj-compacto > .tarjeta { grid-column: span 2; }
+.vj-compacto > .nd-card { grid-template-columns: 76px 1fr; align-items: center; gap: 12px; padding: 12px 14px; }
+.vj-compacto > .nd-card .nd-card__dib { width: 76px; height: 84px; background: rgba(255,255,255,.06); }
+.vj-compacto .nd-card__sello { padding: 2px 8px; font-size: .58rem; }
+.vj-compacto .nd-card__titulo { margin-top: 5px; font-size: 1.2rem; }
+.vj-compacto .nd-card__desc { display: -webkit-box; margin-top: 3px; font-size: .78rem; line-height: 1.32; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vj-compacto .nd-card__cuenta { margin-top: 5px; font-size: .74rem; }
+.vj-compacto .nd-card__accion { margin-top: 4px; font-size: .82rem; }
+.vj-compacto > .tarjeta { grid-template-columns: 76px 1fr; grid-template-areas: "ico cuerpo" "ico pie"; align-items: center; gap: 4px 12px; padding: 12px 14px; }
+.vj-compacto > .tarjeta .tarjeta__icono { grid-area: ico; width: 76px; height: 76px; }
+.vj-compacto > .tarjeta .tarjeta__icono svg { width: 40px; height: 40px; }
+.vj-compacto > .tarjeta .tarjeta__cuerpo { grid-area: cuerpo; min-width: 0; }
+.vj-compacto > .tarjeta .tarjeta__pie { grid-area: pie; margin-top: 2px; padding-top: 6px; }
+.vj-compacto > .tarjeta .tarjeta__texto { display: -webkit-box; font-size: .8rem; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vj-compacto > .ah-card { grid-column: span 2; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; padding: 12px 14px; }
+.vj-compacto > .ah-card .ah-card__dib { width: 96px; height: 92px; }
+.vj-compacto > .ah-card .ah-card__dib svg { height: 80px; }
+.vj-compacto .ah-card__titulo { font-size: clamp(1.05rem, 4.6vw, 1.3rem); }
+@media (min-width: 700px) {
+  .vj-compacto > .ah-card { grid-template-columns: 42% 1fr; align-content: stretch; gap: 16px; padding: 12px 18px 12px 12px; }
+  .vj-compacto > .ah-card .ah-card__dib { width: 100%; height: 100%; min-height: 150px; }
+  .vj-compacto > .ah-card .ah-card__dib svg { height: 150px; }
+  .vj-compacto .ah-card__titulo { font-size: 1.55rem; }
+  .vj-compacto > .ah-card .ah-card__desc { font-size: .86rem; -webkit-line-clamp: 3; }
+}
+@media (max-width: 699px) {
+  #grupoLetras.vj-compacto { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #grupoLetras.vj-compacto > .inicio__descripcion { font-size: .84rem; }
+  .vj-compacto > .ch-card .ah-card__sello { display: none; }
+  .vj-compacto > .ch-card .ch-card__dib { height: 88px; }
+  .vj-compacto > .ch-card .ch-card__dib svg { height: 76px; }
+  .vj-compacto > .ah-card .ah-card__dib { width: 76px; height: 80px; }
+  .vj-compacto > .ah-card { grid-template-columns: 76px 1fr; }
+}
+@media (max-width: 329px) { #grupoLetras.vj-compacto { grid-template-columns: 1fr; } .vj-compacto > .nd-card, .vj-compacto > .tarjeta, .vj-compacto > .ah-card { grid-column: auto; } }
 .vj__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 10px; }
 .vj__volver { border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; font: 800 .9rem/1 var(--fuente-titulo); color: var(--texto); background: rgba(127,127,127,.15); box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
 .vj__volver:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
@@ -2526,8 +2575,8 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <button type="button" class="lg-banner" data-logros aria-label="Vitrina de logros"><span class="lg-banner__ico" aria-hidden="true"><i>🥉</i><i>🥈</i><i>🥇</i></span><span class="lg-banner__txt"><b>Vitrina de logros</b><small>Medallas de bronce, plata y oro</small></span><em class="lg-banner__cnt" data-lg-cnt data-no-t><span data-lg-n></span><span class="lg-banner__rg" data-lg-r></span></em><span class="lg-banner__go" aria-hidden="true">›</span></button>
     <button type="button" class="rg-banner" data-racha aria-label="Racha diaria"><span class="rg-banner__ico" aria-hidden="true">🔥</span><span class="rg-banner__txt"><b>Racha diaria</b><small data-rg-s>Completa un reto cada día</small></span><em class="rg-banner__n" data-rg-n data-no-t>0</em><span class="rg-banner__go" aria-hidden="true">›</span></button>
 
-    <div class="vj-grupo" id="grupoLetras" role="tabpanel" aria-labelledby="tabLetras" data-grupo="letras">
-    <h2 class="inicio__juegos" id="tituloJuegos">Juegos de letras</h2>
+    <div class="vj-grupo vj-compacto" id="grupoLetras" role="tabpanel" aria-labelledby="tabLetras" data-grupo="letras">
+    <h2 class="inicio__juegos" id="tituloJuegos">Juegos de letras <span class="vj-cuenta" data-vj-cuenta hidden></span></h2>
     <p class="inicio__descripcion">Seis intentos para descubrir el jugador oculto. Cada letra te dice si está en la posición correcta, si aparece en otro sitio o si no forma parte del nombre.</p>
     <button type="button" class="nd-card" data-navidad id="ndCard" hidden>
       <span class="nd-card__dib" aria-hidden="true"><i class="nd-arbol">🎄</i><i class="nd-muneco">⛄</i><i class="nd-estrella">⭐</i></span>
@@ -9451,6 +9500,17 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
   TIKI.mapasj = { juego: function () { return mjActivo; } };
   TIKI.clases = { juego: function () { return clActivo; } };
   TIKI.chapas = { ch: ch, gol: chGol, datos: chDatos, pensar: chPensar, simular: chSimular, estilos: CH_EST, nuevo: chNuevoEstado, VSAQUE: CH_VSAQUE }; /* solo para las pruebas automáticas */
+
+  /* Contador de juegos de letras */
+  (function () {
+    const c = document.querySelector("[data-vj-cuenta]"), g = document.getElementById("grupoLetras");
+    if (!c || !g) return;
+    function cuenta() {
+      const n = Array.prototype.filter.call(g.children, function (e) { return e.tagName === "BUTTON" && !e.hidden && /(^| )(ch-card|ah-card|nd-card|tarjeta)( |$)/.test(e.className); }).length;
+      if (n > 1) { c.textContent = n + " juegos"; c.hidden = false; }
+    }
+    cuenta(); setTimeout(cuenta, 1500);
+  })();
 
   /* Juegos de letras / dinámicos */
   (function () {
