@@ -1,13 +1,14 @@
 /* CANTERA TYCOON · primer juego del Mundo Tycoon de TIKITEXTO
    Ficha chavales, fusiona dos iguales para subirlos de nivel, gana partidos y asciende de división.
    Todo se dibuja en <canvas> con código propio (jugadores inventados, sin escudos, fotos ni nombres reales).
-   Economía ajustada por simulación: un jugador perfecto tarda ~4,5 h en llegar a la última división (una persona, bastante más). */
+   Economía ajustada por simulación (1-dic-2026): 5 ligas × 6 niveles + campeón; un jugador perfecto tarda ~2 h 45 min en ser campeón
+   y una persona, unas 3-4 h. */
 
 const C = {
   G: 2.3,          // ingreso ×G por nivel
   INC0: 0.48,      // monedas/s de un jugador de nivel 1 (×0,8 desde el 30-nov-2026)
   PRICE0: 6, PGROW: 1.13,         // fichar: PRICE0 · G^(nivelFichaje−1) · PGROW^n (1,13 desde el 1-dic-2026)
-  DIVM: 1.5,                      // ×1,5 de ingresos por división
+  DIVM: 1.129,                    // +12,9 % de ingresos por nivel de liga (≈ ×1,5 cada tres niveles)
   OJ0: 500, OJG: 3.05,            // ojeador
   ENT0: 60, ENG: 2.4, ENT: 0.2,   // entrenador: +20 % por nivel
   FIS0: 150, FIG: 2.5, FIS: 0.25, FISMAX: 25,  // fisio: +25 % por toque
@@ -18,14 +19,14 @@ const C = {
   PARTIDO: 40,                    // un partido cada 40 s
   REGALO: 180,                    // regalo del ojeador cada 3 min
   ORO_P: 0.08,                    // probabilidad de jugador dorado al fusionar
-  BANCO: 8, DIVS: 10,
+  BANCO: 8, DIVS: 31, NIV: 6,     // 5 ligas × 6 niveles (d 0-29) y d 30 = campeón
 };
-const cap = (d) => 7 + 3 * d;                          // nivel máximo de jugador en la división d
-const victorias = (d) => (d >= 8 ? 15 : 2 + 3 * d);    // victorias para subir (2, 5, 8… y 15 para ser campeón); no se muestran al jugador
+const cap = (d) => 7 + d;                              // nivel máximo de jugador en la etapa d (7 … 37)
+const victorias = (d) => (d >= 29 ? 8 : 2 + Math.floor(d / 6)); // victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón (no se muestran)
 const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival
-const ojeMax = (d) => Math.min(cap(d) - 3, 1 + 3 * (d + 1));
+const ojeMax = (d) => Math.min(cap(d) - 3, d + 2);
 
-/* Ligas: Aficionado (1 nivel), Amateur, Tercera, Segunda y Primera (2 niveles cada una); d = 9 es «Campeón de Primera». */
+/* Ligas: Aficionado, Amateur, Tercera, Segunda y Primera, con 6 niveles cada una (d 0-29); d = 30 es «Campeón de Primera». */
 const LIGAS = [
   { ico: "🥾", col: "#38e07b", n: ["Liga Aficionado", "Sunday League", "Liga de Várzea", "Ligue du dimanche", "Lega di quartiere", "Freizeitliga"] },
   { ico: "🏘️", col: "#19d3ff", n: ["Liga Amateur", "Amateur League", "Liga Amadora", "Ligue amateur", "Lega amatoriale", "Amateurliga"] },
@@ -33,10 +34,16 @@ const LIGAS = [
   { ico: "🥈", col: "#c7cfff", n: ["Segunda División", "Second Division", "Segunda Divisão", "Deuxième division", "Seconda divisione", "Zweite Liga"] },
   { ico: "🏆", col: "#ffd23a", n: ["Primera División", "First Division", "Primeira Divisão", "Première division", "Prima divisione", "Erste Liga"] },
 ];
-const liga = (d) => (d <= 0 ? 0 : Math.min(4, Math.floor((d + 1) / 2)));
-const nivelLiga = (d) => (d <= 0 ? 1 : ((d - 1) % 2) + 1);
-const nuevaLiga = (d) => d === 1 || d === 3 || d === 5 || d === 7;
-const RIVALES = ["Unión Barrio Sur", "CD Ribera", "Atlético Faro", "Sporting Valle", "Deportivo Cumbre", "CF Puerto Alto", "Olímpica Norte", "Racing Imperial", "Galaxia FC", "Leyendas XI"];
+const liga = (d) => Math.min(4, Math.floor(d / C.NIV));
+const nivelLiga = (d) => (d % C.NIV) + 1;
+const nuevaLiga = (d) => d > 0 && d < C.DIVS - 1 && d % C.NIV === 0;
+const RIVALES = ["Unión Barrio Sur", "Peña Los Pinos", "CD Ribera", "Atlético Faro", "Juventud Molinos", "Sporting Valle",
+  "Deportivo Cumbre", "CF Puerto Alto", "Atlético Arenal", "Unión Lagos", "Real Sierra Azul", "CD Viento Norte",
+  "Olímpica Norte", "Racing Imperial", "Club Estrella Polar", "Deportivo Volcán", "Atlético Tormenta", "CF Marea Roja",
+  "Sporting Cordillera", "Unión Relámpago", "Real Horizonte", "Galaxia FC", "Titanes CF", "Club Meteoro",
+  "Atlético Aurora", "Deportivo Eclipse", "Real Cometa", "Imperio FC", "Dinastía United", "Leyendas XI", "Leyendas XI"];
+/* nombre de una etapa: «Liga Amateur · Nivel 3» */
+const etapa = (d, L, t) => LIGAS[liga(d)].n[L] + " · " + t("nivel", { n: nivelLiga(d) });
 const DERBI = "Real Rival de Siempre";
 const TIER = [
   ["Benjamín", "Kid", "Infantil", "Poussin", "Pulcino", "Bambini"],
@@ -72,7 +79,7 @@ const T = {
   premio: ["Premio", "Reward", "Prêmio", "Récompense", "Premio", "Belohnung"],
   ascenso: ["¡ASCENSO!", "PROMOTED!", "ACESSO!", "PROMOTION !", "PROMOZIONE!", "AUFSTIEG!"],
   ahora: ["Ahora juegas en {x}", "You now play in {x}", "Agora você joga na {x}", "Tu joues maintenant en {x}", "Ora giochi in {x}", "Du spielst jetzt in der {x}"],
-  desbloq: ["Nivel máximo de jugador: {n} · Ingresos ×1,5", "Max player level: {n} · Income ×1.5", "Nível máximo: {n} · Renda ×1,5", "Niveau max : {n} · Revenus ×1,5", "Livello massimo: {n} · Entrate ×1,5", "Höchststufe: {n} · Einnahmen ×1,5"],
+  desbloq: ["Nivel máximo de jugador: {n} · Ingresos +13 %", "Max player level: {n} · Income +13%", "Nível máximo: {n} · Renda +13 %", "Niveau max : {n} · Revenus +13 %", "Livello massimo: {n} · Entrate +13%", "Höchststufe: {n} · Einnahmen +13 %"],
   tiki: ["+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 tikitexto", "+1 Tikitexto"],
   nuevaLiga: ["¡NUEVA LIGA!", "NEW LEAGUE!", "NOVA LIGA!", "NOUVELLE LIGUE !", "NUOVA LEGA!", "NEUE LIGA!"],
   subeNivel: ["¡SUBES DE NIVEL!", "LEVEL UP!", "SUBIU DE NÍVEL!", "NIVEAU SUPÉRIEUR !", "SALI DI LIVELLO!", "STUFE HÖHER!"],
@@ -90,7 +97,7 @@ const T = {
   reclamar: ["Reclamar", "Claim", "Resgatar", "Réclamer", "Riscatta", "Abholen"],
   max: ["Máx.", "Max", "Máx.", "Max", "Max", "Max"],
   nivel: ["Nivel {n}", "Level {n}", "Nível {n}", "Niveau {n}", "Livello {n}", "Stufe {n}"],
-  bloq: ["Se desbloquea en la división {n}", "Unlocks in division {n}", "Libera na divisão {n}", "Débloqué en division {n}", "Si sblocca nella divisione {n}", "Ab Liga {n}"],
+  bloq: ["Se desbloquea en: {n}", "Unlocks at: {n}", "Libera em: {n}", "Débloqué en : {n}", "Si sblocca in: {n}", "Ab: {n}"],
   ojeTope: ["Asciende para mejorar al ojeador", "Get promoted to upgrade the scout", "Suba de divisão para melhorar o olheiro", "Monte pour améliorer le recruteur", "Sali di divisione per migliorare l’osservatore", "Steig auf, um den Scout zu verbessern"],
   record: ["¡Nuevo récord: nivel {n}!", "New record: level {n}!", "Novo recorde: nível {n}!", "Nouveau record : niveau {n} !", "Nuovo record: livello {n}!", "Neuer Rekord: Stufe {n}!"],
   combo: ["COMBO", "COMBO", "COMBO", "COMBO", "COMBO", "COMBO"],
@@ -136,6 +143,12 @@ export function crear(api, raiz, X) {
   const nuevo = !S.v;
   if (nuevo) Object.assign(S, { v: 1, mon: 12, fl: 1, n: 0, ent: 0, fis: 0, cam: 0, asi: 0, d: 0, dm: 0, w: 0, mus: true, sid: 1,
     p: new Array(12).fill(null), b: new Array(C.BANCO).fill(null), best: 1, regT: 0, ptT: 0, st: { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 }, mis: null, hint: 0, t: Date.now() });
+  if (nuevo) S.v = 2;
+  /* partidas de la versión 1 (10 etapas): se pasa a 5 ligas × 6 niveles sin bajar el nivel máximo de jugador */
+  if (S.v === 1) {
+    const MAPA = [0, 6, 9, 12, 15, 18, 21, 24, 27, 30], m = (x) => MAPA[Math.max(0, Math.min(9, x | 0))];
+    S.d = m(S.d); S.dm = Math.max(S.d, m(S.dm)); S.w = 0; S.v = 2;
+  }
   S.p = S.p || new Array(12).fill(null); S.b = S.b || new Array(C.BANCO).fill(null); S.st = S.st || { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 };
 
   /* ───── economía ───── */
@@ -150,8 +163,8 @@ export function crear(api, raiz, X) {
     ent: { precio: () => C.ENT0 * Math.pow(C.ENG, S.ent), lvl: () => S.ent, max: 200, ok: () => true },
     oje: { precio: () => C.OJ0 * Math.pow(C.OJG, S.fl), lvl: () => S.fl, max: 40, ok: () => S.fl < ojeMax(S.d) },
     fis: { precio: () => C.FIS0 * Math.pow(C.FIG, S.fis), lvl: () => S.fis, max: C.FISMAX, ok: () => true },
-    cam: { precio: () => C.CAM0 * Math.pow(C.CAMG, S.cam), lvl: () => S.cam, max: 3, ok: () => S.d >= 1 + 2 * S.cam, req: () => 2 + 2 * S.cam },
-    asi: { precio: () => C.ASI0 * Math.pow(C.ASIG, S.asi), lvl: () => S.asi, max: 4, ok: () => S.d >= 2, req: () => 3 },
+    cam: { precio: () => C.CAM0 * Math.pow(C.CAMG, S.cam), lvl: () => S.cam, max: 3, ok: () => S.d >= C.NIV * (1 + S.cam), req: () => C.NIV * (1 + S.cam) },
+    asi: { precio: () => C.ASI0 * Math.pow(C.ASIG, S.asi), lvl: () => S.asi, max: 4, ok: () => S.d >= C.NIV + 3, req: () => C.NIV + 3 },
   };
 
   /* ───── estado de la sesión ───── */
@@ -347,7 +360,7 @@ export function crear(api, raiz, X) {
   function ascender() {
     S.d++; S.w = 0;
     let tk = false;
-    if (S.d > S.dm) { S.dm = S.d; tk = true; try { api.tiki(); } catch (e) { /* sin tikitexto */ } }
+    if (S.d > S.dm) { S.dm = S.d; if (S.d % 3 === 0 || S.d >= C.DIVS - 1) { tk = true; try { api.tiki(); } catch (e) { /* sin tikitexto */ } } }
     medir(); guarda(); pintaHud();
     au.ascenso(); for (let i = 0; i < 4; i++) setTimeout(() => confeti(M.W * (0.2 + 0.2 * i), M.H * 0.3, 60, M.c), i * 220);
     const fin = S.d >= C.DIVS - 1, lg = LIGAS[liga(S.d)], nl = nuevaLiga(S.d);
@@ -680,7 +693,7 @@ export function crear(api, raiz, X) {
         : id === "cam" ? t("huecosN", { n: 9 + S.cam }) + " → " + t("huecosN", { n: 10 + S.cam })
         : (S.asi ? t("cada", { n: C.ASI[S.asi] }) : t("noTienes")) + " → " + t("cada", { n: C.ASI[Math.min(4, S.asi + 1)] });
       if (!max) d += '<em class="cn-ahora">' + t("ahora") + ": " + ah + "</em>";
-      if (!ok && !max) d += '<em class="cn-bloq">🔒 ' + (id === "oje" ? t("ojeTope") : t("bloq", { n: m.req ? m.req() : 3 })) + "</em>";
+      if (!ok && !max) d += '<em class="cn-bloq">🔒 ' + (id === "oje" ? t("ojeTope") : t("bloq", { n: etapa(m.req ? m.req() : C.NIV, L, t) })) + "</em>";
       h += '<li class="cn-item' + (puede ? " cn-item--ok" : "") + '"><span class="cn-item__ico" aria-hidden="true">' + ico[id] + '</span><span class="cn-item__txt"><b>' + t("up_" + id) +
         ' <small>' + (id === "oje" ? t("nv") + " " + lv : t("nivel", { n: lv })) + '</small></b><small class="cn-desc">' + d + '</small></span>' +
         '<button type="button" class="cn-comprar" data-cn-up="' + id + '"' + (puede ? "" : " disabled") + '>' + (max ? t("max") : '<span class="cn-moneda cn-moneda--s"></span>' + fmt(pr)) + '</button></li>';
@@ -700,7 +713,7 @@ export function crear(api, raiz, X) {
     el.hc.innerHTML = h + "</ul>";
   }
   function capaPartido(p) {
-    const r = R.partido && R.partido.derbi ? DERBI : RIVALES[S.d];
+    const r = R.partido && R.partido.derbi ? DERBI : RIVALES[Math.min(S.d, RIVALES.length - 1)];
     el.capa.innerHTML = '<div class="cn-modal cn-modal--par"><div class="cn-marcador"><span class="cn-eq cn-eq--yo"><i style="--c:' + PALETA[S.d % PALETA.length] + '">' + (S.d + 1) + '</i>Cantera</span>' +
       '<b class="cn-goles"><span data-g0>0</span>–<span data-g1>0</span></b><span class="cn-eq"><i style="--c:#ff3b6b">R</i>' + r + '</span></div>' +
       '<div class="cn-campito" aria-hidden="true"><span class="cn-campito__bola"></span></div>' +

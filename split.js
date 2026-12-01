@@ -141,7 +141,7 @@
       ectx.beginPath(); ectx.arc(x, y, s.r, 0, TAU); ectx.fill();
       if (s.cap === 2 && a > 0.75) { ectx.globalAlpha = (a - 0.75) * 1.6; ectx.fillRect(x - 3.5, y - 0.3, 7, 0.6); ectx.fillRect(x - 0.3, y - 3.5, 0.6, 7); }
     }
-    if (!reducido) pintaOvni(t);
+    if (!reducido) { pintaOvni(t); pintaLucesLuna(t); }
     var fg = E.fuga;
     if (fg && !reducido) {
       var q = (t - fg.t0) / 900;
@@ -321,38 +321,65 @@
 
   /* ---------- ovnis y satélites que cruzan despacio el fondo (de vez en cuando, uno a la vez, detrás del globo) ---------- */
   function pintaOvni(t) {
-    var ov = E.ovni, q, x, y, a, k, i, g = ectx;
-    if (!ov) {
-      if (!E.ovniT) E.ovniT = t + 4500 + Math.random() * 4000;
-      if (t < E.ovniT) return;
-      var dir = Math.random() < 0.5 ? 1 : -1, tipo = Math.random() < 0.55 ? "sat" : "ovni", y0 = Math.random() < 0.5 ? E.H * (0.07 + Math.random() * 0.2) : E.H * (0.72 + Math.random() * 0.2);
-      ov = E.ovni = { tipo: tipo, t0: t, dur: (tipo === "sat" ? 26000 : 19000) + Math.random() * 8000, x0: dir > 0 ? -40 : E.W + 40, x1: dir > 0 ? E.W + 40 : -40, y0: y0, y1: y0 + (Math.random() - 0.5) * E.H * 0.22, ph: Math.random() * TAU, dir: dir };
+    var L = E.ovnis || (E.ovnis = []), j, ov, q, x, y, a, k, i, g = ectx;
+    if (!E.ovniT) E.ovniT = t + 1500 + Math.random() * 2000;
+    if (t >= E.ovniT && L.length < 2) {
+      var dir = Math.random() < 0.5 ? 1 : -1, tipo = Math.random() < 0.5 ? "sat" : "ovni", arriba = L.length ? L[0].y0 > E.H * 0.5 : Math.random() < 0.5;
+      var y0 = arriba ? E.H * (0.06 + Math.random() * 0.22) : E.H * (0.7 + Math.random() * 0.22);
+      L.push({ tipo: tipo, t0: t, dur: (tipo === "sat" ? 21000 : 16000) + Math.random() * 7000, x0: dir > 0 ? -70 : E.W + 70, x1: dir > 0 ? E.W + 70 : -70, y0: y0, y1: y0 + (Math.random() - 0.5) * E.H * 0.2, ph: Math.random() * TAU, dir: dir });
+      E.ovniT = t + 3500 + Math.random() * 4500;
     }
-    q = (t - ov.t0) / ov.dur;
-    if (q >= 1 || q < 0) { E.ovni = null; E.ovniT = t + 9000 + Math.random() * 11000; return; }
-    x = ov.x0 + (ov.x1 - ov.x0) * q; y = ov.y0 + (ov.y1 - ov.y0) * q;
-    a = 0.75 * Math.min(1, q * 10, (1 - q) * 10); k = clamp(E.k, 0.8, 1.25);
-    g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(k, k);
-    if (ov.tipo === "sat") {
-      g.rotate(ov.ph + t * 0.00025 * ov.dir);
-      g.fillStyle = "#9aa3b8"; g.fillRect(-7, -0.6, 14, 1.2);
-      g.fillStyle = "#2c5bd0"; g.fillRect(-16, -3.2, 9, 6.4); g.fillRect(7, -3.2, 9, 6.4);
-      g.strokeStyle = "rgba(170,205,255,.75)"; g.lineWidth = 0.6;
-      for (i = 0; i < 2; i++) { linea(g, -13 + i * 3, -3.2, -13 + i * 3, 3.2); linea(g, 10 + i * 3, -3.2, 10 + i * 3, 3.2); }
-      g.fillStyle = "#e3e6ef"; g.fillRect(-3.5, -4, 7, 8); g.fillStyle = "#e0b84a"; g.fillRect(-3.5, 1.2, 7, 2.8);
-      g.strokeStyle = "#c9cfdd"; g.lineWidth = 0.8; linea(g, 0, -4, 0, -8);
-      if (((t / 850) | 0) % 2) { g.fillStyle = "#ff4d4d"; elip(g, 0, -8.6, 1.4, 1.4); g.fill(); }
-    } else {
-      g.translate(0, Math.sin(t * 0.0017 + ov.ph) * 7); g.rotate(Math.sin(t * 0.0021 + ov.ph) * 0.13);
-      g.fillStyle = "rgba(120,255,200,.32)"; elip(g, 0, 3.6, 7, 1.8); g.fill();
-      g.fillStyle = "rgba(150,255,240,.6)"; g.beginPath(); g.ellipse(0, -2, 6.2, 5.6, 0, Math.PI, TAU); g.fill();
-      g.strokeStyle = "rgba(215,255,250,.85)"; g.lineWidth = 0.7; g.stroke();
-      var gr = g.createLinearGradient(0, -4, 0, 4); gr.addColorStop(0, "#eef0f8"); gr.addColorStop(1, "#717a98");
-      g.fillStyle = gr; elip(g, 0, 0, 14.5, 4.2); g.fill();
-      var CL = ["#ff5fa2", "#ffd23a", "#5dff9a", "#19d3ff"];
-      for (i = 0; i < 5; i++) { g.fillStyle = CL[(i + ((t / 170) | 0)) % 4]; elip(g, -10 + i * 5, 0.8, 1.15, 1.15); g.fill(); }
+    for (j = L.length - 1; j >= 0; j--) {
+      ov = L[j]; q = (t - ov.t0) / ov.dur;
+      if (q >= 1 || q < 0) { L.splice(j, 1); continue; }
+      x = ov.x0 + (ov.x1 - ov.x0) * q; y = ov.y0 + (ov.y1 - ov.y0) * q;
+      a = 0.9 * Math.min(1, q * 10, (1 - q) * 10); k = clamp(E.k, 0.8, 1.25) * 1.9;
+      g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(k, k);
+      if (ov.tipo === "sat") {
+        g.rotate(ov.ph + t * 0.00025 * ov.dir);
+        g.fillStyle = "#9aa3b8"; g.fillRect(-7, -0.6, 14, 1.2);
+        var br = 0.5 + 0.5 * Math.sin(t * 0.004 + ov.ph);
+        g.fillStyle = "#2c5bd0"; g.fillRect(-16, -3.2, 9, 6.4); g.fillRect(7, -3.2, 9, 6.4);
+        g.fillStyle = "rgba(190,225,255," + (0.35 * br).toFixed(3) + ")"; g.fillRect(-16, -3.2, 9, 6.4); g.fillRect(7, -3.2, 9, 6.4);
+        g.strokeStyle = "rgba(170,205,255,.75)"; g.lineWidth = 0.6;
+        for (i = 0; i < 2; i++) { linea(g, -13 + i * 3, -3.2, -13 + i * 3, 3.2); linea(g, 10 + i * 3, -3.2, 10 + i * 3, 3.2); }
+        g.fillStyle = "#e3e6ef"; g.fillRect(-3.5, -4, 7, 8); g.fillStyle = "#e0b84a"; g.fillRect(-3.5, 1.2, 7, 2.8);
+        g.strokeStyle = "#c9cfdd"; g.lineWidth = 0.8; linea(g, 0, -4, 0, -8);
+        if (((t / 850) | 0) % 2) { g.shadowColor = "#ff4d4d"; g.shadowBlur = 6; g.fillStyle = "#ff4d4d"; elip(g, 0, -8.6, 1.5, 1.5); g.fill(); g.shadowBlur = 0; }
+      } else {
+        g.translate(0, Math.sin(t * 0.0017 + ov.ph) * 7); g.rotate(Math.sin(t * 0.0021 + ov.ph) * 0.13);
+        /* de vez en cuando enciende el rayo tractor */
+        var rb = Math.max(0, Math.sin(t * 0.0011 + ov.ph * 3)), rh = rb > 0.55 ? (rb - 0.55) / 0.45 : 0;
+        if (rh > 0) {
+          var cr = g.createLinearGradient(0, 3, 0, 34); cr.addColorStop(0, "rgba(140,255,210," + (0.45 * rh).toFixed(3) + ")"); cr.addColorStop(1, "rgba(140,255,210,0)");
+          g.fillStyle = cr; g.beginPath(); g.moveTo(-5, 3); g.lineTo(5, 3); g.lineTo(13, 34); g.lineTo(-13, 34); g.closePath(); g.fill();
+        }
+        g.fillStyle = "rgba(120,255,200,.4)"; elip(g, 0, 3.6, 7.5, 2); g.fill();
+        g.fillStyle = "rgba(150,255,240,.65)"; g.beginPath(); g.ellipse(0, -2, 6.2, 5.6, 0, Math.PI, TAU); g.fill();
+        g.strokeStyle = "rgba(215,255,250,.85)"; g.lineWidth = 0.7; g.stroke();
+        var gr = g.createLinearGradient(0, -4, 0, 4); gr.addColorStop(0, "#eef0f8"); gr.addColorStop(1, "#717a98");
+        g.fillStyle = gr; elip(g, 0, 0, 14.5, 4.2); g.fill();
+        var CL = ["#ff5fa2", "#ffd23a", "#5dff9a", "#19d3ff"];
+        g.shadowBlur = 5;
+        for (i = 0; i < 5; i++) { g.fillStyle = g.shadowColor = CL[(i + ((t / 170) | 0)) % 4]; elip(g, -10 + i * 5, 0.8, 1.2, 1.2); g.fill(); }
+        g.shadowBlur = 0;
+      }
+      g.restore();
     }
-    g.restore();
+  }
+
+  /* luces que giran alrededor de la luna y parpadean (en la capa de estrellas, detrás de ella) */
+  function pintaLucesLuna(t) {
+    var Lu = E.luna, g = ectx, i, an, r, x, y, s, b;
+    if (!Lu || !Lu.r) return;
+    for (i = 0; i < 9; i++) {
+      an = t * 0.00022 * (i % 2 ? -1 : 1) + i * TAU / 9; r = Lu.r * (1.32 + 0.22 * Math.sin(i * 1.7 + t * 0.0007));
+      x = Lu.x + Math.cos(an) * r; y = Lu.y + Math.sin(an) * r * 0.92;
+      b = 0.5 + 0.5 * Math.sin(t * 0.0035 + i * 2.1); s = (1.6 + 2.6 * b) * clamp(E.k, 0.8, 1.3);
+      g.globalAlpha = 0.35 + 0.6 * b; g.fillStyle = i % 3 ? "#fff6d8" : "#d9ccff";
+      g.beginPath(); g.moveTo(x, y - s * 2.2); g.quadraticCurveTo(x, y, x + s * 2.2, y); g.quadraticCurveTo(x, y, x, y + s * 2.2); g.quadraticCurveTo(x, y, x - s * 2.2, y); g.quadraticCurveTo(x, y, x, y - s * 2.2); g.fill();
+    }
+    g.globalAlpha = 1;
   }
 
   /* ---------- cinemáticas al entrar en un reino (≈2 s): giro muy rápido del planeta, zambullida en el color del reino y una escena propia.
@@ -923,7 +950,7 @@
     info: function () {
       return {
         abierto: E.abierto, o: E.W / E.H >= 1.05 ? "h" : "v", W: E.W, H: E.H, nombres: ORDEN_TECLAS.slice(), centro: { x: E.cx, y: E.cy }, base: { x: E.base.x, y: E.base.y },
-        R: E.R, D: E.D, anclas: JSON.parse(JSON.stringify(E.anclas)), sel: E.sel, luna: E.luna ? JSON.parse(JSON.stringify(E.luna)) : null, reducido: reducido, spin: E.spin, tierra: E.tierra, N: G.N, coste: E.coste, cin: E.cin ? E.cin.tipo : null, ovni: E.ovni ? E.ovni.tipo : null, alien: alienS
+        R: E.R, D: E.D, anclas: JSON.parse(JSON.stringify(E.anclas)), sel: E.sel, luna: E.luna ? JSON.parse(JSON.stringify(E.luna)) : null, reducido: reducido, spin: E.spin, tierra: E.tierra, N: G.N, coste: E.coste, cin: E.cin ? E.cin.tipo : null, ovni: E.ovnis && E.ovnis.length ? E.ovnis[0].tipo : null, ovnis: E.ovnis ? E.ovnis.length : 0, alien: alienS
       };
     },
     reino: function (x, y) { return reinoEn(x, y); },

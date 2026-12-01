@@ -1746,6 +1746,11 @@ html.vs-abierto { overflow: hidden; }
 .vs__luna:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .vs__lunaI { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite; box-shadow: 0 0 26px rgba(240, 244, 255, .8), 0 0 80px rgba(190, 180, 255, .55), 0 0 160px rgba(140, 125, 255, .32); }
 .vs__lunaI canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.vs__luna::before { content: ""; position: absolute; inset: -62%; z-index: -1; border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(from 0deg, rgba(255, 248, 220, .26) 0deg 3deg, transparent 3deg 15deg); -webkit-mask: radial-gradient(circle closest-side, #000 42%, transparent 100%); mask: radial-gradient(circle closest-side, #000 42%, transparent 100%); animation: vsLunaRayos 60s linear infinite; }
+.vs__luna::after { content: ""; position: absolute; inset: -26%; z-index: -1; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 215, .6) 0 36%, rgba(200, 180, 255, .38) 50%, rgba(150, 120, 255, .12) 62%, transparent 72%); animation: vsLunaLatido 3.6s ease-in-out infinite; }
+@keyframes vsLunaRayos { to { transform: rotate(360deg); } }
+@keyframes vsLunaLatido { 0%, 100% { opacity: .55; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .vs__luna::before, .vs__luna::after { animation: none; } }
 .vs__lunaI .vs__alien { position: absolute; left: 0; top: 0; width: 30%; height: 30%; border-radius: 0; transform-origin: 50% 93%; pointer-events: none; }
 .vs__cine { position: absolute; inset: 0; z-index: 9; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .vs.vs--eligeL .vs__luna, .vs.vs--eligeL .vs__luna .vs__lunaI { opacity: 1; animation: none; transition: none; }

@@ -167,7 +167,13 @@ const LIGA_N = [["Liga Aficionado", "Sunday League", "Liga de Várzea", "Ligue d
   ["Tercera División", "Third Division", "Terceira Divisão", "Troisième division", "Terza divisione", "Dritte Liga"], ["Segunda División", "Second Division", "Segunda Divisão", "Deuxième division", "Seconda divisione", "Zweite Liga"],
   ["Primera División", "First Division", "Primeira Divisão", "Première division", "Prima divisione", "Erste Liga"]];
 const CAMPEON = ["🏆 Campeón de Primera", "🏆 First Division champions", "🏆 Campeão da Primeira", "🏆 Champion de Première", "🏆 Campione di Prima", "🏆 Meister der Ersten Liga"];
-function ligaTxt(d, L) { return d >= 9 ? CAMPEON[L] : LIGA_N[d <= 0 ? 0 : Math.min(4, Math.floor((d + 1) / 2))][L]; }
+const NIVEL_N = ["Nivel", "Level", "Nível", "Niveau", "Livello", "Stufe"];
+/* partidas v1: 10 etapas; desde la v2: 5 ligas × 6 niveles y la 30 = campeón */
+function ligaTxt(dat, L) {
+  const d = dat.d || 0;
+  if (dat.v === 1) return d >= 9 ? CAMPEON[L] : LIGA_N[d <= 0 ? 0 : Math.min(4, Math.floor((d + 1) / 2))][L];
+  return d >= 30 ? CAMPEON[L] : LIGA_N[Math.min(4, Math.floor(d / 6))][L] + " · " + NIVEL_N[L] + " " + ((d % 6) + 1);
+}
 export async function abrir(api, raiz, clave) {
   const L = idiomaDe(api);
   raiz.classList.add("ty-raiz"); raiz.setAttribute("data-no-t", "");
@@ -202,7 +208,7 @@ export async function abrir(api, raiz, clave) {
       const d = t.pronto ? null : (api.datos(t.id) || {});
       h += '<button type="button" class="ty-card' + (t.pronto ? " ty-card--pronto" : "") + '" data-ty-id="' + t.id + '"' + (t.pronto ? " disabled" : "") + ' style="--c1:' + t.col[0] + ';--c2:' + t.col[1] + '">' +
         '<span class="ty-card__ico" aria-hidden="true">' + t.ico + '</span><span class="ty-card__txt"><b>' + t.n[L] + '</b><small>' + t.d[L] + '</small>' +
-        (d && d.v ? '<em>' + ligaTxt(d.d || 0, L) + '</em>' : '') + '</span>' +
+        (d && d.v ? '<em>' + ligaTxt(d, L) + '</em>' : '') + '</span>' +
         (t.pronto ? '<span class="ty-card__tag">' + TH.pronto[L] + '</span>' : '<span class="ty-card__tag ty-card__tag--nuevo">' + TH.nuevo[L] + '</span><span class="ty-card__ir">' + TH.jugar[L] + ' ›</span>') + '</button>';
     });
     w.innerHTML = h + "</div>";

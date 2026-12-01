@@ -134,7 +134,7 @@ export const LOGROS = [
   { id: "monedas", g: "din", ico: "🪙", tiers: [100, 1000, 5000], get: (P, NV) => num((NV.sl || {}).bal),
     t: ["Cazamonedas", "Coin collector", "Caçador de moedas", "Chasseur de pièces", "Cacciatore di monete", "Münzsammler"],
     d: ["Recoge {n} monedas en TIKI RUSH", "Collect {n} coins in TIKI RUSH", "Recolha {n} moedas no TIKI RUSH", "Ramasse {n} pièces dans TIKI RUSH", "Raccogli {n} monete in TIKI RUSH", "Sammle {n} Münzen in TIKI RUSH"] },
-  { id: "cantera", g: "din", ico: "🏟️", tiers: [2, 5, 9], get: (P, NV) => num(((NV.ty || {}).cantera || {}).dm),
+  { id: "cantera", g: "din", ico: "🏟️", tiers: [6, 18, 30], get: (P, NV) => num(((NV.ty || {}).cantera || {}).dm),
     t: ["Presidente", "Chairman", "Presidente", "Président", "Presidente", "Präsident"],
     d: ["Asciende {n} veces en Cantera Tycoon", "Get promoted {n} times in Academy Tycoon", "Suba {n} vezes no Base Tycoon", "Monte {n} fois dans Centre de formation Tycoon", "Sali {n} volte in Vivaio Tycoon", "Steig {n}-mal im Nachwuchs-Tycoon auf"] },
   { id: "canteran", g: "din", ico: "⭐", tiers: [10, 20, 30], get: (P, NV) => num(((NV.ty || {}).cantera || {}).best),
