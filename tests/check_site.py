@@ -635,7 +635,10 @@ with sync_playwright() as p:
         check("portada: Saber con enlaces reales", ph.evaluate("document.querySelectorAll('.portal__chips a[href]').length >= 4") and ph.get_attribute('.portal__enlace', 'href') == 'curiosidades/')
         ph.click('#portalJuegos'); ph.wait_for_timeout(300)
         check("pantalla dividida: aparece al entrar en Juegos con el globo y los reinos Letras, Videojuegos y Mapas", ph.is_visible('#vistaSplit') and ph.is_visible('[data-vs=letras]') and ph.is_visible('[data-vs=dinamicos]') and ph.is_visible('[data-vs=mapas]') and ph.evaluate("document.querySelectorAll('#vistaSplit .vs__globo').length === 1"))
-        ph.evaluate("document.querySelector('[data-vs=dinamicos]').click()"); ph.wait_for_timeout(1400)
+        ph.evaluate("document.querySelector('[data-vs=dinamicos]').click()")
+        for _ in range(50):
+            if ph.is_hidden('#vistaSplit'): break
+            ph.wait_for_timeout(100)
         check("pantalla dividida: elegir Videojuegos abre los dinámicos y la oculta", ph.is_hidden('#vistaSplit') and ph.is_visible('#grupoDinamicos') and not ph.is_visible('#grupoLetras'))
         ph.evaluate("document.querySelector('[data-grupo-btn=letras]').click()"); ph.wait_for_timeout(300)
         check("portada: Juegos muestra los modos y #juegos", ph.is_visible('[data-modo="diario"]') and not ph.is_visible('#portal') and ph.url.endswith('#juegos'))
@@ -1663,7 +1666,7 @@ with sync_playwright() as p:
     print("3bd) Pantalla «mundo» al entrar en Juegos: globo con tres reinos (Letras, Videojuegos, Mapas)")
     try:
         _INIT_S = "localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')"
-        def _espera_oculta(pg, ms=3500):
+        def _espera_oculta(pg, ms=5000):
             for _ in range(ms // 100):
                 if pg.evaluate("document.getElementById('vistaSplit').hidden"): return True
                 pg.wait_for_timeout(100)
@@ -1774,10 +1777,32 @@ with sync_playwright() as p:
             c1 = br.new_context(viewport={"width": 1280, "height": 720}, service_workers="block"); p1 = c1.new_page()
             p1.add_init_script(_INIT_S); p1.goto(BASE, wait_until="networkidle", timeout=60000); p1.wait_for_timeout(300)
             _abre_split(p1, False); an = p1.evaluate("TIKI_SPLIT.info().anclas")[_n]
-            p1.mouse.click(an["x"], an["y"])
+            s_a = p1.evaluate("TIKI_SPLIT.info().spin"); p1.mouse.click(an["x"], an["y"]); p1.wait_for_timeout(350)
+            ci = p1.evaluate("TIKI_SPLIT.info()")
+            check("split: al elegir «%s» empieza su cinemática y el planeta gira muy rápido" % _n, ci["cin"] == _n and abs(ci["spin"] - s_a) > 1.5 and not p1.evaluate("document.getElementById('vistaSplit').hidden"), "%s %.2f" % (ci["cin"], ci["spin"] - s_a))
+            p1.wait_for_timeout(1000)
+            check("split: la escena propia de «%s» se dibuja encima tras la zambullida" % _n, float(p1.evaluate("getComputedStyle(document.querySelector('.vs__cine')).opacity")) > 0.5 and p1.evaluate("document.querySelector('.vs__cine').width") > 0)
             ok_h = _espera_oculta(p1); p1.wait_for_timeout(300)
             check("split: clic real sobre «%s» abre su pestaña y oculta la pantalla" % _n, ok_h and p1.is_visible(_VISTA[_n]) and p1.locator("[data-grupo-btn=%s][aria-selected=true]" % _n).count() == 1)
             c1.close()
+        # un toque durante la cinemática la salta; las cuatro escenas se pueden dibujar; alien y ovnis
+        c1 = br.new_context(viewport={"width": 1280, "height": 720}, service_workers="block"); p1 = c1.new_page(); errs_c = []
+        p1.on("pageerror", lambda e: errs_c.append(str(e)))
+        p1.add_init_script(_INIT_S); p1.goto(BASE, wait_until="networkidle", timeout=60000); p1.wait_for_timeout(300)
+        _abre_split(p1, False)
+        check("split: un alien verde vive sobre la luna", p1.evaluate("TIKI_SPLIT.info().alien") > 10 and p1.is_visible("#vistaSplit .vs__alien"))
+        _fotos = [p1.evaluate("TIKI_SPLIT.foto('%s', 0.6)" % k) for k in ("letras", "dinamicos", "mapas", "luna")]
+        _px = p1.evaluate("(() => { const c = document.querySelector('.vs__cine'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 200) n++; return n; })()")
+        check("split: las cuatro escenas (letras, videojuegos, mapas y luna) se dibujan", all(_fotos) and _px > 1000, str(_px))
+        p1.evaluate("document.querySelector('.vs__cine').style.opacity = '0'")
+        for _ in range(110):
+            if p1.evaluate("TIKI_SPLIT.info().ovni"): break
+            p1.wait_for_timeout(100)
+        check("split: de vez en cuando cruza un ovni o un satélite por el fondo", p1.evaluate("TIKI_SPLIT.info().ovni") in ("sat", "ovni"))
+        p1.evaluate("document.querySelector('[data-vs=mapas]').click()"); p1.wait_for_timeout(600)
+        t0 = p1.evaluate("performance.now()"); p1.mouse.click(40, 360); ok_s = _espera_oculta(p1, 1500)
+        check("split: un toque durante la cinemática la salta y entra en el reino", ok_s and p1.is_visible("#grupoMapas") and not errs_c, "; ".join(errs_c)[:200])
+        c1.close()
         # teclado: 3 abre Mapas, ← → giran, Esc vuelve a la portada
         c2 = br.new_context(viewport={"width": 1280, "height": 720}, service_workers="block"); p2 = c2.new_page()
         p2.add_init_script(_INIT_S); p2.goto(BASE, wait_until="networkidle", timeout=60000); p2.wait_for_timeout(300)
@@ -1946,7 +1971,11 @@ with sync_playwright() as p:
         pty.set_viewport_size({"width": 1280, "height": 720})
         pty.goto(BASE, wait_until="networkidle", timeout=60000); pty.evaluate("document.querySelector('#volverPortal') && document.querySelector('#volverPortal').click()"); pty.wait_for_timeout(300)
         pty.evaluate("document.querySelector('#portalJuegos').click()"); pty.wait_for_timeout(1500)
-        pty.keyboard.press("4"); pty.wait_for_timeout(2500)
+        pty.keyboard.press("4"); pty.wait_for_timeout(300)
+        check("tycoon: la luna lanza su cinemática (sin girar el planeta) antes de abrir el Mundo Tycoon", pty.evaluate("TIKI_SPLIT.info().cin") == "luna")
+        for _i in range(60):
+            if pty.locator("#tyRaiz .ty-hub").count() and pty.evaluate("document.getElementById('vistaSplit').hidden"): break
+            pty.wait_for_timeout(100)
         check("tycoon: tocar la luna del globo (tecla 4) abre el Mundo Tycoon y cierra el globo", pty.is_visible("#tyRaiz .ty-hub") and pty.evaluate("document.getElementById('vistaSplit').hidden"))
         pty.keyboard.press("Escape"); pty.wait_for_timeout(300)
         check("tycoon: sin errores de JavaScript ni de CSP", not errs_ty, "; ".join(errs_ty)[:200])

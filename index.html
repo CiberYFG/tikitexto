@@ -1744,8 +1744,12 @@ html.vs-abierto { overflow: hidden; }
 .vs__luna { z-index: 0; border-radius: 50%; background: none; }
 .vs__luna:focus { outline: none; }
 .vs__luna:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.vs__lunaI { display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite; box-shadow: 0 0 22px rgba(215, 222, 255, .55), 0 0 70px rgba(165, 150, 255, .4), 0 0 140px rgba(120, 110, 255, .22); }
+.vs__lunaI { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; transition: filter .25s, transform .25s; animation: vsLunaF 8s ease-in-out infinite; box-shadow: 0 0 26px rgba(240, 244, 255, .8), 0 0 80px rgba(190, 180, 255, .55), 0 0 160px rgba(140, 125, 255, .32); }
 .vs__lunaI canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.vs__lunaI .vs__alien { position: absolute; left: 0; top: 0; width: 30%; height: 30%; border-radius: 0; transform-origin: 50% 93%; pointer-events: none; }
+.vs__cine { position: absolute; inset: 0; z-index: 9; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.vs.vs--eligeL .vs__luna, .vs.vs--eligeL .vs__luna .vs__lunaI { opacity: 1; animation: none; transition: none; }
+.vs.vs--eligeL .vs__luna { z-index: 5; }
 .vs__luna:hover .vs__lunaI, .vs__luna:focus-visible .vs__lunaI, .vs__luna.vs--resalta .vs__lunaI { filter: brightness(1.12); transform: scale(1.06); }
 .vs__chip { z-index: 4; width: max-content; max-width: min(190px, 46vw); padding: calc(9px * var(--vs-k, 1)) calc(13px * var(--vs-k, 1)) calc(10px * var(--vs-k, 1)); border-radius: 20px; background: linear-gradient(160deg, rgba(8, 12, 34, .82), rgba(8, 12, 34, .6)); border: 2px solid #b9a7ff; box-shadow: 0 8px 26px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 24px rgba(185, 167, 255, .45); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: box-shadow .2s, scale .2s; }
 .vs__chip:hover, .vs__chip:focus-visible, .vs__chip.vs--resalta { scale: 1.07; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 40px #b9a7ff; }
@@ -1777,7 +1781,7 @@ html.vs-abierto { overflow: hidden; }
 .vs--abre .vs__chip { animation: vsPop .5s .45s both; }
 
 /* respaldo (sin JavaScript o sin canvas): tres franjas con el mismo color de cada reino */
-.vs:not(.vs--globo) .vs__estrellas, .vs:not(.vs--globo) .vs__mundo, .vs:not(.vs--globo) .vs__hub, .vs:not(.vs--globo) .vs__velo { display: none; }
+.vs:not(.vs--globo) .vs__estrellas, .vs:not(.vs--globo) .vs__mundo, .vs:not(.vs--globo) .vs__hub, .vs:not(.vs--globo) .vs__velo, .vs:not(.vs--globo) .vs__cine { display: none; }
 .vs:not(.vs--globo) .vs__lado { position: absolute; left: 0; right: 0; height: 33.34%; display: grid; place-items: center; }
 .vs:not(.vs--globo) .vs__lado--letras { top: 0; padding-top: 88px; box-sizing: border-box; background: linear-gradient(160deg, #0f6b52, #1b5fd6 62%, #1a2a7a); }
 .vs:not(.vs--globo) .vs__lado--dinamicos { top: 33.33%; background: linear-gradient(200deg, #2a0f4f, #7a1fa2 50%, #ff2e63 130%); }
@@ -9884,12 +9888,13 @@ document.addEventListener("click", function (e) { var a = e.target.closest && e.
       <button type="button" class="vs__lado vs__lado--mapas" data-vs="mapas">
         <span class="vs__in"><i class="vs__ico vs__ico--m" aria-hidden="true">📍</i><b>Juegos de mapas</b><small>Clava el sitio</small><span class="vs__nuevo">NUEVO</span></span>
       </button>
-      <button type="button" class="vs__luna" data-luna aria-label="Tycoon" data-no-t><span class="vs__lunaI"><canvas width="160" height="160" aria-hidden="true"></canvas></span></button>
+      <button type="button" class="vs__luna" data-luna aria-label="Tycoon" data-no-t><span class="vs__lunaI"><canvas width="160" height="160" aria-hidden="true"></canvas><canvas class="vs__alien" width="60" height="60" aria-hidden="true"></canvas></span></button>
       <button type="button" class="vs__chip" data-luna>
         <span class="vs__in"><b>Tycoon</b><small>Gestiona tu club</small><span class="vs__nuevo vs__pronto">NUEVO</span></span>
       </button>
       <p class="vs__aviso" role="status" hidden>🌙 Los tycoon llegan pronto</p>
       <div class="vs__velo" aria-hidden="true"></div>
+      <canvas class="vs__cine" data-no-t aria-hidden="true"></canvas>
     </div>
 <script src="split.js" defer></script>
 <script src="/buscador.js" defer></script>
