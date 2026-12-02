@@ -2153,3 +2153,5 @@ PRÓXIMAMENTE ||| COMING SOON ||| EM BREVE ||| BIENTÔT ||| PRESTO ||| BALD
 P ||| ^(\d+) juegos$ ||| $1 games ||| $1 jogos ||| $1 jeux ||| $1 giochi ||| $1 Spiele
 Logros ||| Achievements ||| Conquistas ||| Succès ||| Traguardi ||| Erfolge
 Tu progreso ||| Your progress ||| Seu progresso ||| Ta progression ||| I tuoi progressi ||| Dein Fortschritt
+ESTADIO TYCOON ||| STADIUM TYCOON ||| ESTÁDIO TYCOON ||| STADE TYCOON ||| STADIO TYCOON ||| STADION-TYCOON
+Construye tu estadio grada a grada: bar, tienda, focos y pantallas. Llena el campo cada día de partido. ||| Build your stadium stand by stand: bar, shop, floodlights and screens. Pack the ground every match day. ||| Construa seu estádio arquibancada por arquibancada: bar, loja, refletores e telões. Lote o estádio a cada jogo. ||| Construis ton stade tribune par tribune : bar, boutique, projecteurs et écrans. Remplis-le à chaque match. ||| Costruisci il tuo stadio tribuna dopo tribuna: bar, negozio, riflettori e maxischermi. Riempilo a ogni partita. ||| Bau dein Stadion Tribüne für Tribüne: Imbiss, Fanshop, Flutlicht und Leinwände. Fülle es an jedem Spieltag.

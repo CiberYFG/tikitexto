@@ -1917,7 +1917,7 @@ with sync_playwright() as p:
         for _i in range(60):
             if pty.locator("#tyRaiz .ty-hub").count(): break
             pty.wait_for_timeout(250)
-        check("tycoon: ?modo=tycoon abre el menú con Cantera jugable y tres próximamente", pty.locator("#tyRaiz .ty-card").count() == 4 and pty.locator("#tyRaiz .ty-card[disabled]").count() == 3)
+        check("tycoon: ?modo=tycoon abre el menú con Cantera y Estadio jugables y dos próximamente", pty.locator("#tyRaiz .ty-card").count() == 4 and pty.locator("#tyRaiz .ty-card[disabled]").count() == 2)
         pty.click("#tyRaiz [data-ty-id=cantera]")
         for _i in range(60):
             if pty.evaluate("!!(TIKI.tycoon.juego() && TIKI.tycoon.juego().juego())"): break
@@ -2014,6 +2014,68 @@ with sync_playwright() as p:
         check("tycoon: ficheros del motor y la guía", all(os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)) for f in ("tycoon/tycoon.js", "tycoon/cantera.js", "tycoon/tycoon.css", "juegos/cantera-tycoon-juego-de-futbol/index.html", "en/games/academy-tycoon-football-merge-game/index.html")))
     except Exception as e:
         check("tycoon", False, str(e)[:200])
+
+    print("3bh) Estadio Tycoon (base)")
+    try:
+        ces = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        pes = ces.new_page(); errs_es = []
+        pes.on("pageerror", lambda e: errs_es.append(str(e)))
+        pes.on("console", lambda m: errs_es.append(m.text) if m.type == "error" and re.search(r"Content Security Policy|Refused|tycoon|estadio", m.text, re.I) else None)
+        pes.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pes.goto(BASE + "#juegos", wait_until="networkidle", timeout=60000); pes.wait_for_timeout(500)
+        pes.evaluate("document.querySelector('[data-grupo-btn=dinamicos]').click()"); pes.wait_for_timeout(200)
+        check("estadio: tarjeta Estadio Tycoon en Videojuegos", pes.is_visible("[data-tycoon=estadio]"))
+        pes.goto(BASE + "?modo=estadio", wait_until="networkidle", timeout=60000)
+        for _i in range(60):
+            if pes.evaluate("!!(TIKI.tycoon.juego() && TIKI.tycoon.juego().juego())"): break
+            pes.wait_for_timeout(250)
+        JE = "TIKI.tycoon.juego().juego()"
+        check("estadio: ?modo=estadio abre con lienzo, construir y animar", pes.locator(".es canvas.cn-cv").count() == 1 and pes.is_visible("[data-es=construir]") and pes.is_visible("[data-es=animar]"))
+        r = pes.evaluate("(()=>{const g=" + JE + "; return {cap:g.cap(), dem:g.demanda(), ps:g.porSeg(), norte:g.disponible('norte'), sur:g.disponible('sur'), tq:g.disponible('tq')};})()")
+        check("estadio: empieza con campo de barrio (20 de aforo), ingresos y solo grada sur / taquilla disponibles", r["cap"] == 20 and r["ps"] > 0 and r["sur"] and r["tq"] and not r["norte"], str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; const m0=g.S.mon; for(let i=0;i<100;i++) g.paso(0.05); return g.S.mon-m0;})()")
+        check("estadio: el día de partido factura solo", r > 0, str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; const m0=g.S.mon, t0=g.S.st.toq; g.animar(100,300); return {d:g.S.mon-m0, t:g.S.st.toq-t0};})()")
+        check("estadio: animar a la grada da monedas", r["d"] > 0 and r["t"] == 1, str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; g.S.mon=1e6; const m0=g.S.mon; g.comprar('sur'); const ob=!!g.S.ob.sur, nv0=(g.S.n.sur||0); g.S.ob.sur.fin=Date.now()/1000-1; g.terminadas(); return {gasto:m0-g.S.mon, ob, nv0, nv:g.S.n.sur, cap:g.cap(), norte:g.disponible('norte'), enObra:!!g.S.ob.sur};})()")
+        check("estadio: construir cobra, abre una obra y al terminar sube el aforo y desbloquea la grada norte", r["gasto"] > 0 and r["ob"] and r["nv0"] == 0 and r["nv"] == 1 and r["cap"] == 60 and r["norte"] and not r["enObra"], str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; const p0=g.precio('tq'); g.comprar('tq'); return {sube:g.precio('tq')>p0, nv:g.S.tq};})()")
+        check("estadio: la taquilla sube al instante (sin obra) y encarece", r["sube"] and r["nv"] == 1, str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; g.S.mon=0; const ok=g.comprar('norte'); return {ok, nv:g.S.n.norte||0};})()")
+        check("estadio: sin dinero no se construye", r["nv"] == 0, str(r))
+        r = pes.evaluate("(()=>{const g=" + JE + "; g.S.n={sur:6,norte:6,este:6,oeste:6,bar:3}; g.S.ob={}; g.terminadas(); const c=g.catDe(); g.lanzaDirigible(); const m0=g.S.mon; g.cogeDirigible(); return {c, ct:g.S.ct, cap:g.cap(), dir:g.S.st.dir, d:g.S.mon-m0};})()")
+        check("estadio: al llegar a 50.000 de aforo sube de categoría y el dirigible dorado da monedas", r["c"] == 5 and r["ct"] == 5 and r["cap"] > 50000 and r["dir"] == 1 and r["d"] > 0, str(r))
+        pes.evaluate("(()=>{" + JE + ".abreHoja('construir')})()"); pes.wait_for_timeout(200)
+        check("estadio: la hoja de construir lista gradas, servicios, atractivo e ingresos", pes.locator(".cn-hoja .cn-item").count() == 14 and pes.locator(".cn-hoja .es-grupo").count() == 4)
+        pes.evaluate("(()=>{" + JE + ".cierraHoja()})()")
+        r = pes.evaluate("(async()=>{const E=await import('/tycoon/estadio_eco.js'); const S={mon:40,n:{},ob:{},tq:0,ul:0}; const ids=[...E.ORDEN,'tq','ul']; let t=0, t50=0; for(;t<7200;t++){ S.mon+=E.porSeg(S); E.avanza(S,t); const c=ids.filter(i=>E.disponible(S,i)).map(i=>({i,p:E.precio(S,i)})).filter(x=>x.p<=S.mon).sort((a,b)=>a.p-b.p); if(c.length&&(c[0].i==='tq'||c[0].i==='ul'||c[0].p<S.mon*0.9)) E.compra(S,c[0].i,t); else if(c.length) {} if(!t50&&E.cap(S)>=50000) t50=t; } return {t50, cap:E.cap(S)};})()")
+        check("estadio: economía: un jugador pasivo que compra lo más barato llega al aforo de 50.000 entre 30 y 120 min", 1800 < r["t50"] < 7200, str(r))
+        pes.evaluate("(()=>{" + JE + ".guarda()})()")
+        d = pes.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('tikitexto:jugadores')); const P=s.perfiles[s.actual]; return P.nv.ty.estadio;})()")
+        check("estadio: el progreso se guarda en nv.ty.estadio", d["v"] == 1 and d["n"]["sur"] == 6 and d["ct"] == 5, str({k: d.get(k) for k in ("v", "ct", "af")}))
+        pes.evaluate("(()=>{" + JE + ".cerrar()})()"); pes.wait_for_timeout(500)
+        pes.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('tikitexto:jugadores')); const P=s.perfiles[s.actual]; P.nv.ty.estadio.t=Date.now()-3600*1000; P.nv.ty.estadio.ob={}; localStorage.setItem('tikitexto:jugadores', JSON.stringify(s));})()")
+        pes.goto(BASE + "?modo=estadio", wait_until="networkidle", timeout=60000)
+        for _i in range(60):
+            if pes.locator("[data-es=cobrar]").count(): break
+            pes.wait_for_timeout(250)
+        check("estadio: al volver tras una hora sale «Mientras no estabas» con las ganancias", pes.is_visible("[data-es=cobrar]"))
+        pes.click("[data-es=cobrar]"); pes.wait_for_timeout(200)
+        check("estadio: cobrar cierra la ventana", not pes.is_visible("[data-es=cobrar]"))
+        pes.keyboard.press("Escape"); pes.keyboard.press("Escape"); pes.wait_for_timeout(300)
+        ces.close()
+        cen = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); pen = cen.new_page()
+        pen.add_init_script("localStorage.setItem('tikitexto:idioma','en');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pen.goto(BASE + "?modo=estadio&lang=en", wait_until="networkidle", timeout=60000)
+        for _i in range(60):
+            if pen.locator("[data-es=construir]").count(): break
+            pen.wait_for_timeout(250)
+        check("estadio: en inglés (Build / CHEER!)", "Build" in pen.inner_text("[data-es=construir]") and "CHEER" in pen.inner_text("[data-es=animar]"))
+        cen.close()
+        check("estadio: sin errores de JavaScript ni de CSP", not errs_es, "; ".join(errs_es)[:200])
+        check("estadio: ficheros", all(os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)) for f in ("tycoon/estadio.js", "tycoon/estadio_eco.js")))
+    except Exception as e:
+        check("estadio", False, str(e)[:200])
 
     print("3be) Minijuegos de mapas (Zoom out, Brújula, Ruta del crack, Encuentra el país)")
     try:

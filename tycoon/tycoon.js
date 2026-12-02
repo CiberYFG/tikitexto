@@ -4,6 +4,7 @@
      offline (ganancias mientras no se juega).
    Todo se dibuja con código: sin imágenes, escudos, fotos ni recursos externos. */
 
+import { CAT_N } from "./estadio_eco.js";
 export const LANGS = ["es", "en", "pt", "fr", "it", "de"];
 export function idiomaDe(api) {
   const loc = String((api && api.locale) || "es").slice(0, 2).toLowerCase();
@@ -163,9 +164,9 @@ const LISTA = [
   { id: "cantera", ico: "⚽", col: ["#16c172", "#0a7cff"],
     n: ["Cantera Tycoon", "Academy Tycoon", "Base Tycoon", "Centre de formation Tycoon", "Vivaio Tycoon", "Nachwuchs-Tycoon"],
     d: ["Ficha chavales, fusiónalos para que suban de nivel y asciende de liga en liga hasta ser campeón de Primera.", "Sign youngsters, merge them to level up and climb division after division to legend status.", "Contrate garotos, funda-os para subir de nível e suba de divisão até virar lenda.", "Recrute des jeunes, fusionne-les pour monter de niveau et grimpe de division en division jusqu’à la légende.", "Ingaggia ragazzi, fondili per salire di livello e scala le divisioni fino alla leggenda.", "Hol Talente, verschmelze sie für höhere Stufen und steig Liga für Liga bis zur Legende auf."] },
-  { id: "estadio", ico: "🏟️", col: ["#ff8a3d", "#c2187a"], pronto: true,
+  { id: "estadio", ico: "🏟️", col: ["#ff8a3d", "#c2187a"],
     n: ["Estadio Tycoon", "Stadium Tycoon", "Estádio Tycoon", "Stade Tycoon", "Stadio Tycoon", "Stadion-Tycoon"],
-    d: ["Construye tu estadio grada a grada.", "Build your stadium stand by stand.", "Construa seu estádio arquibancada por arquibancada.", "Construis ton stade tribune par tribune.", "Costruisci il tuo stadio tribuna dopo tribuna.", "Bau dein Stadion Tribüne für Tribüne."] },
+    d: ["Construye tu estadio grada a grada: gradas, bar, tienda, focos y pantallas. Llena el campo cada día de partido.", "Build your stadium stand by stand: stands, bar, shop, floodlights and screens. Pack the ground every match day.", "Construa seu estádio arquibancada por arquibancada: bar, loja, refletores e telões. Lote o estádio a cada jogo.", "Construis ton stade tribune par tribune : bar, boutique, projecteurs et écrans. Remplis-le à chaque match.", "Costruisci il tuo stadio tribuna dopo tribuna: bar, negozio, riflettori e maxischermi. Riempilo a ogni partita.", "Bau dein Stadion Tribüne für Tribüne: Imbiss, Fanshop, Flutlicht und Leinwände. Fülle es an jedem Spieltag."] },
   { id: "tienda", ico: "👕", col: ["#7a5cff", "#19b5ff"], pronto: true,
     n: ["Tienda de camisetas", "Shirt Shop", "Loja de camisas", "Boutique de maillots", "Negozio di maglie", "Trikot-Shop"],
     d: ["Diseña, fabrica y vende camisetas.", "Design, make and sell shirts.", "Desenhe, fabrique e venda camisas.", "Dessine, fabrique et vends des maillots.", "Disegna, produci e vendi maglie.", "Entwirf, fertige und verkaufe Trikots."] },
@@ -198,16 +199,16 @@ export async function abrir(api, raiz, clave) {
   ["gesturestart", "gesturechange", "gestureend"].forEach((n) => raiz.addEventListener(n, sinZoom));
 
   async function lanzar(id) {
-    if (id !== "cantera") return;
+    if (id !== "cantera" && id !== "estadio") return;
     raiz.innerHTML = '<div class="ty-carga"><span class="ty-carga__bola"></span></div>';
     let m;
-    try { m = await import("./cantera.js"); } catch (err) {
-      try { console.error("tycoon: no se pudo cargar cantera.js", err); } catch (e) { /* sin consola */ }
+    try { m = await import("./" + id + ".js"); } catch (err) {
+      try { console.error("tycoon: no se pudo cargar " + id + ".js", err); } catch (e) { /* sin consola */ }
       raiz.innerHTML = '<div class="ty-carga"><p style="max-width:300px;text-align:center">⚠️ Error · <button type="button" class="ty-x" style="position:static;width:auto;padding:0 14px">' + TH.cerrar[L] + '</button></p></div>';
       raiz.querySelector("button").addEventListener("click", () => cerrarTodo()); return;
     }
     raiz.innerHTML = "";
-    juego = m.crear(api, raiz, { L, fmt, tx, crearAudio, offline, salir: () => { juego = null; if (clave === "cantera") cerrarTodo(); else hub(); } });
+    juego = m.crear(api, raiz, { L, fmt, tx, crearAudio, offline, salir: () => { juego = null; if (clave !== "hub") cerrarTodo(); else hub(); } });
   }
   function hub() {
     raiz.innerHTML = "";
@@ -219,7 +220,7 @@ export async function abrir(api, raiz, clave) {
       const d = t.pronto ? null : (api.datos(t.id) || {});
       h += '<button type="button" class="ty-card' + (t.pronto ? " ty-card--pronto" : "") + '" data-ty-id="' + t.id + '"' + (t.pronto ? " disabled" : "") + ' style="--c1:' + t.col[0] + ';--c2:' + t.col[1] + '">' +
         '<span class="ty-card__ico" aria-hidden="true">' + t.ico + '</span><span class="ty-card__txt"><b>' + t.n[L] + '</b><small>' + t.d[L] + '</small>' +
-        (d && d.v ? '<em>' + ligaTxt(d, L) + '</em>' : '') + '</span>' +
+        (d && d.v ? '<em>' + (t.id === "estadio" ? (CAT_N[Math.min(5, d.ct || 0)][L] + " · " + (d.af || 20).toLocaleString(api.locale || "es")) : ligaTxt(d, L)) + '</em>' : '') + '</span>' +
         (t.pronto ? '<span class="ty-card__tag">' + TH.pronto[L] + '</span>' : '<span class="ty-card__tag ty-card__tag--nuevo">' + TH.nuevo[L] + '</span><span class="ty-card__ir">' + TH.jugar[L] + ' ›</span>') + '</button>';
     });
     w.innerHTML = h + "</div>";
@@ -231,6 +232,6 @@ export async function abrir(api, raiz, clave) {
     });
     const f = w.querySelector(".ty-card:not([disabled])"); if (f) f.focus({ preventScroll: true });
   }
-  if (clave === "cantera") await lanzar("cantera"); else hub();
+  if (clave === "cantera" || clave === "estadio") await lanzar(clave); else hub();
   return { hub, lanzar, cerrar: cerrarTodo, juego: () => juego };
 }

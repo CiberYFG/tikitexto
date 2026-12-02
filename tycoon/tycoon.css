@@ -178,3 +178,25 @@
 @keyframes cnAviso { 50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 0 5px rgba(255, 210, 58, .5), 0 10px 26px rgba(0, 0, 0, .5); } }
 @media (max-width: 400px) { .cn-aviso { max-width: calc(100% - 128px); padding: 5px 10px 5px 8px; gap: 6px; } .cn-aviso i { font-size: .76rem; } .cn-aviso small { font-size: .6rem; } }
 .cn-subir { margin-top: 2px; font-size: .78rem; font-weight: 900; color: #ffe066; }
+
+/* ───── Estadio Tycoon (base, 3-dic-2026) ───── */
+.es .cn-top { background: linear-gradient(180deg, #7a2a12, #4a1a3a); }
+.es-info { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px 7px; background: #3a1a4a; border-bottom: 2px solid #ff8a3d; }
+.es-cat { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.es-cat__ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; font-size: 1.3rem; border-radius: 11px; background: rgba(255, 255, 255, .12); }
+.es-cat > div { display: grid; gap: 1px; min-width: 0; }
+.es-cat b { font-size: .92rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.es-cat small { font-size: .68rem; font-weight: 700; color: #ffd9a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.es-dia { display: grid; gap: 4px; flex: none; width: 40%; max-width: 190px; }
+.es-dia small { font-size: .66rem; font-weight: 800; color: #ffd9a8; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.es-dia .cn-prog i { background: linear-gradient(90deg, #ff8a3d, #ffd23a); transition: none; }
+.es-consejo { margin: 0; padding: 4px 10px; font-size: .72rem; font-weight: 800; text-align: center; color: #14183a; background: #ffd23a; }
+.es-consejo[data-k="vacia"] { background: #9dffb8; }
+.es-grupo { margin: 12px 0 6px; font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #ffd9a8; }
+.es-val { font-size: .95rem; color: #ffe27a; }
+.es .cn-fichar { background: linear-gradient(180deg, #ffd23a, #ff8a3d 60%, #e0561a); box-shadow: 0 5px 0 #8f3a0a, 0 10px 22px rgba(255, 138, 61, .4); color: #3a1500; }
+.es .cn-fichar:active { box-shadow: 0 1px 0 #8f3a0a; }
+.es .cn-comprar { color: #3a1500; background: linear-gradient(180deg, #ffe27a, #ffb13a); box-shadow: 0 3px 0 #8f5a0a; }
+.es .cn-comprar[disabled] { color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .1); box-shadow: none; }
+.es .cn-item--ok { box-shadow: inset 0 0 0 2px #ffb13a, 0 0 16px rgba(255, 177, 58, .25); }
+.es .cn-pista { bottom: 56px; }
