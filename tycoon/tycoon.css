@@ -74,7 +74,8 @@
 .cn-regalo.cn-listo { background: linear-gradient(135deg, #ff5edb, #8f5bff); animation: cnSalta 1s ease-in-out infinite; }
 @keyframes cnSalta { 50% { transform: translateY(-4px) rotate(-6deg); } }
 .cn-boost { position: absolute; left: 8px; top: 6px; padding: 5px 11px; border-radius: 14px; font-weight: 900; font-size: .8rem; color: #2b1b00; background: linear-gradient(90deg, #fff3a0, #ffd23a); box-shadow: 0 0 18px rgba(255, 210, 58, .7); animation: cnLate 1s ease-in-out infinite; }
-.cn-pista { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: max-content; max-width: 92%; margin: 0; padding: 7px 12px; border-radius: 12px; font-size: .78rem; font-weight: 800; text-align: center; color: #14183a; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); pointer-events: none; animation: cnSalta 1.4s ease-in-out infinite; }
+.cn-pista { position: absolute; left: 8px; bottom: 8px; width: max-content; max-width: calc(100% - 84px); margin: 0; padding: 7px 12px; border-radius: 12px; font-size: .78rem; font-weight: 800; text-align: center; color: #14183a; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); pointer-events: none; animation: cnPista 1.4s ease-in-out infinite; }
+@keyframes cnPista { 50% { transform: translateY(-4px); } }
 .cn-banner { position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); display: grid; gap: 2px; justify-items: center; padding: 12px 22px; border-radius: 20px; pointer-events: none; text-align: center;
   background: rgba(10, 10, 40, .82); box-shadow: 0 0 0 3px var(--c), 0 0 40px var(--c); animation: cnBanner 2.6s ease forwards; }
 .cn-banner b { font-size: 1.25rem; font-weight: 900; } .cn-banner small { font-size: .8rem; font-weight: 800; color: var(--c); text-transform: uppercase; letter-spacing: .1em; }
@@ -164,3 +165,13 @@
 .cn-derbi { display: inline-block; margin: 8px auto 0 !important; padding: 4px 12px; border-radius: 999px; font-weight: 900; color: #fff !important; background: linear-gradient(90deg, #ff3b3b, #ff8a1f); box-shadow: 0 0 18px rgba(255, 90, 40, .6); animation: cnLate 1s ease-in-out infinite; }
 /* sin zoom por doble toque al tocar muy rápido (el lienzo ya lleva touch-action: none) */
 .ty-raiz, .ty-raiz :not(canvas) { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+
+/* aviso blanco «Partido disponible» (arriba, sobre el campo) */
+.cn-aviso { position: absolute; left: 50%; top: 6px; z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 150px); padding: 6px 14px 6px 10px; border: 0; border-radius: 999px; color: #14183a; background: #fff; cursor: pointer; text-align: left; box-shadow: 0 0 0 3px rgba(255, 210, 58, .85), 0 8px 22px rgba(0, 0, 0, .45); animation: cnAviso 1.3s ease-in-out infinite; }
+.cn-aviso[hidden] { display: none; }
+.cn-aviso b { font-size: 1.35rem; line-height: 1; animation: cnGira 1.8s linear infinite; }
+.cn-aviso span { display: grid; gap: 1px; min-width: 0; }
+.cn-aviso i { font-style: normal; font-size: .84rem; font-weight: 900; white-space: nowrap; }
+.cn-aviso small { font-size: .66rem; font-weight: 800; color: #5a5f8a; white-space: nowrap; }
+@keyframes cnAviso { 50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 0 5px rgba(255, 210, 58, .5), 0 10px 26px rgba(0, 0, 0, .5); } }
+@media (max-width: 400px) { .cn-aviso { max-width: calc(100% - 128px); padding: 5px 10px 5px 8px; gap: 6px; } .cn-aviso i { font-size: .76rem; } .cn-aviso small { font-size: .6rem; } }

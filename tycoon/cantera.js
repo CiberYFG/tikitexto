@@ -23,7 +23,9 @@ const C = {
 };
 const cap = (d) => 7 + d;                              // nivel máximo de jugador en la etapa d (7 … 37)
 const victorias = (d) => (d >= 29 ? 8 : 2 + Math.floor(d / 6)); // victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón (no se muestran)
-const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival
+const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival al acabar el nivel
+/* el rival sube de forma continua con las victorias del nivel (sin saltos al ascender): de 2^-0,5 a 2^+0,5 sobre `rival` */
+const rivalAct = (d, w) => rival(d) * Math.pow(2, Math.min(1, Math.max(0, w / victorias(Math.min(d, 29)))) - 0.5);
 const ojeMax = (d) => Math.min(cap(d) - 3, d + 2);
 
 /* Ligas: Aficionado, Amateur, Tercera, Segunda y Primera, con 6 niveles cada una (d 0-29); d = 30 es «Campeón de Primera». */
@@ -61,6 +63,8 @@ const T = {
   objetivos: ["Objetivos", "Goals", "Objetivos", "Objectifs", "Obiettivi", "Ziele"],
   partido: ["Partido", "Match", "Partida", "Match", "Partita", "Spiel"],
   jugar: ["¡Jugar!", "Play!", "Jogar!", "Jouer !", "Gioca!", "Spielen!"],
+  disp: ["¡Partido disponible!", "Match ready!", "Partida disponível!", "Match disponible !", "Partita disponibile!", "Spiel bereit!"],
+  disp2: ["Pulsa para jugar", "Tap to play", "Toque para jogar", "Touche pour jouer", "Tocca per giocare", "Tippen zum Spielen"],
   division: ["División", "Division", "Divisão", "Division", "Divisione", "Liga"],
   vic: ["victorias", "wins", "vitórias", "victoires", "vittorie", "Siege"],
   banquillo: ["Banquillo", "Bench", "Banco", "Banc", "Panchina", "Bank"],
@@ -158,7 +162,7 @@ export function crear(api, raiz, X) {
   const porSeg = (sinBoost) => { let s = 0; for (let i = 0; i < huecos(); i++) if (S.p[i]) s += inc(S.p[i]); return s * (1 + C.ENT * S.ent) * Math.pow(C.DIVM, S.d) * (!sinBoost && R.boost > 0 ? 2 : 1); };
   const precioFichar = () => C.PRICE0 * Math.pow(C.G, S.fl - 1) * Math.pow(C.PGROW, S.n);
   const fuerza = () => { let f = 0; for (let i = 0; i < huecos(); i++) { const q = S.p[i]; if (q) f += Math.pow(2, q.L) * (q.g ? 1.5 : 1); } return f; };
-  const probGanar = () => { const f = fuerza(), r = rival(S.d); return f * f / (f * f + r * r); };
+  const probGanar = () => { const f = fuerza(), r = rivalAct(S.d, S.w); return f * f / (f * f + r * r); };
   const MEJ = {
     ent: { precio: () => C.ENT0 * Math.pow(C.ENG, S.ent), lvl: () => S.ent, max: 200, ok: () => true },
     oje: { precio: () => C.OJ0 * Math.pow(C.OJG, S.fl), lvl: () => S.fl, max: 40, ok: () => S.fl < ojeMax(S.d) },
@@ -185,7 +189,7 @@ export function crear(api, raiz, X) {
       '<button type="button" class="cn-partido" data-cn="partido"><span class="cn-partido__bola" aria-hidden="true">⚽</span><b>' + t("partido") + '</b><em data-cn-pt></em><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" data-cn-ring></circle></svg></button></div>' +
     '<div class="cn-zona"><canvas class="cn-cv" aria-label="Cantera"></canvas>' +
       '<button type="button" class="cn-regalo" data-cn="regalo" aria-label="🎁"><span aria-hidden="true">🎁</span><em data-cn-reg></em></button>' +
-      '<div class="cn-boost" data-cn-boost hidden></div><p class="cn-pista" data-cn-hint hidden></p></div>' +
+      '<button type="button" class="cn-aviso" data-cn="aviso" data-cn-aviso hidden><b aria-hidden="true">⚽</b><span><i>' + t("disp") + '</i><small>' + t("disp2") + '</small></span></button><div class="cn-boost" data-cn-boost hidden></div><p class="cn-pista" data-cn-hint hidden></p></div>' +
     '<footer class="cn-bot">' +
       '<button type="button" class="cn-lado" data-cn="mejoras"><span aria-hidden="true">🛠️</span>' + t("mejoras") + '<i class="cn-punto" data-cn-pm hidden></i></button>' +
       '<button type="button" class="cn-fichar" data-cn="fichar"><b>' + t("fichar") + '</b><span><em class="cn-niv" data-cn-fl></em><span class="cn-moneda cn-moneda--s" aria-hidden="true"></span><i data-cn-precio></i></span></button>' +
@@ -197,7 +201,7 @@ export function crear(api, raiz, X) {
   const $ = (s) => w.querySelector(s);
   const cv = $(".cn-cv"), g = cv.getContext("2d"), zona = $(".cn-zona");
   const el = { mon: $("[data-cn-mon]"), ps: $("[data-cn-ps]"), div: $("[data-cn-div]"), lk: $("[data-cn-lk]"), pt: $("[data-cn-pt]"), ring: $("[data-cn-ring]"), partido: $("[data-cn=partido]"),
-    fichar: $("[data-cn=fichar]"), fl: $("[data-cn-fl]"), precio: $("[data-cn-precio]"), reg: $("[data-cn-reg]"), regalo: $("[data-cn=regalo]"), boost: $("[data-cn-boost]"), hint: $("[data-cn-hint]"),
+    fichar: $("[data-cn=fichar]"), fl: $("[data-cn-fl]"), precio: $("[data-cn-precio]"), reg: $("[data-cn-reg]"), regalo: $("[data-cn=regalo]"), boost: $("[data-cn-boost]"), aviso: $("[data-cn-aviso]"), hint: $("[data-cn-hint]"),
     hoja: $("[data-cn-hoja]"), ht: $("[data-cn-ht]"), hc: $("[data-cn-hc]"), capa: $("[data-cn-capa]"), toast: $("[data-cn-toast]"), pm: $("[data-cn-pm]"), po: $("[data-cn-po]"), mus: $("[data-cn=musica]"), esc: $("[data-cn-esc]") };
 
   /* ───── medidas del lienzo ───── */
@@ -208,7 +212,7 @@ export function crear(api, raiz, X) {
     cv.width = Math.round(M.W * M.dpr); cv.height = Math.round(M.H * M.dpr);
     M.rows = Math.ceil(huecos() / 3);
     M.st = Math.max(34, Math.min(80, M.H * 0.09));
-    const disp = M.H - M.st - 34, anch = Math.min(M.W - 20, 500);
+    const disp = M.H - M.st - 34 - 50, anch = Math.min(M.W - 20, 500);
     M.c = Math.min(anch / 3, disp / (M.rows + 2 * 0.74 + 0.1));
     M.bc = Math.min(M.c * 0.74, (M.W - 16) / 4);
     M.px = (M.W - 3 * M.c) / 2; M.py = M.st + 6;
@@ -233,8 +237,9 @@ export function crear(api, raiz, X) {
   /* papelera: vender un jugador por la mitad de lo que vale */
   const valor = (q) => C.PRICE0 * Math.pow(C.G, q.L - 1) * (q.g ? 2 : 1);
   const venta = (q) => Math.max(1, Math.floor(valor(q) / 2));
-  function papelera() { const r = Math.max(17, Math.min(26, M.bc * 0.3)); return { x: M.bx + 4 * M.bc - r - 2, y: M.by - 12 - (D.mov ? 4 : 0), r: D.mov ? r * 1.35 : r }; }
-  function sobrePapelera(x, y) { const b = papelera(); return Math.hypot(x - b.x, y - b.y) < b.r + 14; }
+  /* debajo del banquillo, lejos del camino banquillo → campo (antes se vendía sin querer) */
+  function papelera() { const r = Math.max(15, Math.min(21, M.bc * 0.27)); return { x: M.bx + 4 * M.bc - r - 2, y: M.by + 2 * M.bc + 10 + r, r: D.mov ? r * 1.3 : r }; }
+  function sobrePapelera(x, y) { const b = papelera(); return Math.hypot(x - b.x, y - b.y) < b.r + 6; }
   function vender(k, confirmado) {
     const q = get(k); if (!q) return false;
     const v = venta(q);
@@ -717,7 +722,7 @@ export function crear(api, raiz, X) {
     el.capa.innerHTML = '<div class="cn-modal cn-modal--par"><div class="cn-marcador"><span class="cn-eq cn-eq--yo"><i style="--c:' + PALETA[S.d % PALETA.length] + '">' + (S.d + 1) + '</i>Cantera</span>' +
       '<b class="cn-goles"><span data-g0>0</span>–<span data-g1>0</span></b><span class="cn-eq"><i style="--c:#ff3b6b">R</i>' + r + '</span></div>' +
       '<div class="cn-campito" aria-hidden="true"><span class="cn-campito__bola"></span></div>' +
-      '' + (R.partido && R.partido.derbi ? '<p class="cn-derbi">' + t("derbi") + '</p>' : '') + '<p class="cn-prob">' + t("prob") + ': <b>' + Math.round(p * 100) + ' %</b> · ' + t("fuerza") + ' ' + fmt(fuerza()) + ' vs ' + fmt(rival(S.d)) + '</p>' +
+      '' + (R.partido && R.partido.derbi ? '<p class="cn-derbi">' + t("derbi") + '</p>' : '') + '<p class="cn-prob">' + t("prob") + ': <b>' + Math.round(p * 100) + ' %</b> · ' + t("fuerza") + ' ' + fmt(fuerza()) + ' vs ' + fmt(rivalAct(S.d, S.w)) + '</p>' +
       '<p class="cn-res" data-res></p><button type="button" class="cn-bt" data-cn="capa-x" hidden>' + t("seguir") + '</button></div>';
     el.capa.hidden = false;
   }
@@ -743,7 +748,7 @@ export function crear(api, raiz, X) {
     else if (a === "mejoras") abreHoja("mejoras");
     else if (a === "objetivos") abreHoja("objetivos");
     else if (a === "hoja-x") cierraHoja();
-    else if (a === "partido") jugarPartido();
+    else if (a === "partido" || a === "aviso") jugarPartido();
     else if (a === "regalo") regalo();
     else if (a === "capa-x") { if (R.partido) finPartido(); else cerrarCapa(); }
     else if (a === "cobrar") { S.mon += R.offline || 0; lanzaLluvia(R.offline || 0); R.offline = 0; cerrarCapa(); au.mejora(); guarda(); }
@@ -875,7 +880,8 @@ export function crear(api, raiz, X) {
     el.mon.textContent = fmt(R.monVis);
     if (R.hud > 0) { R.hud = Math.max(0, R.hud - dt * 5); el.mon.style.transform = "scale(" + (1 + R.hud * 0.12) + ")"; }
     const pr = S.ptT / C.PARTIDO; el.ring.style.strokeDashoffset = String(100.5 * pr);
-    el.partido.classList.toggle("cn-listo", S.ptT <= 0); el.pt.textContent = S.ptT > 0 ? Math.ceil(S.ptT) + " s" : t("jugar");
+    el.partido.classList.toggle("cn-listo", S.ptT <= 0);
+    el.aviso.hidden = !(S.ptT <= 0 && !R.partido && el.capa.hidden && el.hoja.hidden); el.pt.textContent = S.ptT > 0 ? Math.ceil(S.ptT) + " s" : t("jugar");
     el.regalo.classList.toggle("cn-listo", S.regT <= 0); el.reg.textContent = S.regT > 0 ? Math.floor(S.regT / 60) + ":" + String(Math.floor(S.regT % 60)).padStart(2, "0") : "!";
     el.boost.hidden = !(R.boost > 0); if (R.boost > 0) el.boost.textContent = "×2 · " + Math.ceil(R.boost) + " s";
     const hs = ["h1", "h2", "h3", "h4", "h5"][S.hint]; el.hint.hidden = !hs || !!R.partido; if (hs) el.hint.textContent = hs ? t(hs) : "";
