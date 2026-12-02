@@ -97,6 +97,17 @@ export function crearAudio(api) {
     ovacion(v) { ruido(1.6, 700, 0.5, 0.16 * (v || 1)); ruido(1.4, 1500, 0.7, 0.08 * (v || 1), 0.1); },
     gol() { A.ovacion(1.4); tono(220, 0.9, "sawtooth", 0.05, 0, 0.05); tono(277, 0.9, "sawtooth", 0.04, 0, 0.05); },
     abucheo() { ruido(1.0, 400, 0.8, 0.09); tono(200, 0.6, "sine", 0.04, 140); },
+    /* minijuego del partido: cada remate suena a una nota de la escala pentatónica que sube con la racha (siempre afinado) */
+    remate(n, perfecto) {
+      const PEN = [0, 2, 4, 7, 9], k = Math.max(0, n || 0), semi = PEN[k % 5] + 12 * Math.min(2, Math.floor(k / 5)), f = 523.25 * Math.pow(1.0595, semi);
+      tono(160, 0.11, "sine", 0.32, 55); ruido(0.05, 1500, 1.4, 0.1);
+      tono(f, 0.38, "triangle", 0.14, 0, 0.03); tono(f * 2, 0.26, "sine", perfecto ? 0.07 : 0.035, 0, 0.03);
+      if (perfecto) { tono(f * 3, 0.14, "square", 0.025, 0, 0.05); ruido(0.18, 7000, 0.7, 0.04, 0.04, "highpass"); }
+    },
+    racha(n) { const b = 659 * Math.pow(1.0595, Math.min(12, n || 0)); [0, 4, 7, 12, 16].forEach((s, i) => tono(b * Math.pow(1.0595, s), 0.2, "square", 0.05, 0, i * 0.045)); tono(b, 0.5, "sine", 0.1, b * 2, 0.2); },
+    falla() { tono(210, 0.2, "sawtooth", 0.06, 105); ruido(0.14, 500, 0.9, 0.06); },
+    golazo() { A.gol(); [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tono(f, 0.22, "square", 0.05, 0, 0.05 + i * 0.06)); ruido(0.5, 6500, 0.6, 0.05, 0.12, "highpass"); },
+    pita() { tono(2350, 0.14, "sine", 0.12); tono(2350, 0.14, "sine", 0.12, 0, 0.2); tono(2350, 0.4, "sine", 0.12, 0, 0.4); ruido(0.6, 2400, 8, 0.05); },
     destello() { for (let i = 0; i < 6; i++) tono(1568 * Math.pow(1.122, i), 0.18, "sine", 0.06, 0, i * 0.05); },
     combo(n) { tono(700 + n * 90, 0.08, "square", 0.05); },
     ascenso() {

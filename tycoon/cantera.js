@@ -10,19 +10,25 @@ const C = {
   PRICE0: 6, PGROW: 1.13,         // fichar: PRICE0 · G^(nivelFichaje−1) · PGROW^n (1,13 desde el 1-dic-2026)
   DIVM: 1.129,                    // +12,9 % de ingresos por nivel de liga (≈ ×1,5 cada tres niveles)
   OJ0: 500, OJG: 3.05,            // ojeador
-  ENT0: 60, ENG: 2.4, ENT: 0.2,   // entrenador: +20 % por nivel
-  FIS0: 150, FIG: 2.5, FIS: 0.25, FISMAX: 25,  // fisio: +25 % por toque
+  ENT0: 60, ENT: 0.04, ENTT: 9,   // entrenador: +4 % por nivel; precio = ENTT s de tus ingresos base (3-dic-2026: antes ×2,4 por nivel y se quedaba sin nada asequible)
+  FIS0: 150, FIS: 0.06, FIST: 12, // fisio: +6 % por toque por nivel; precio = FIST s de ingresos base
   CAM0: 3000, CAMG: 25,           // ampliar campo (9 → 12 huecos)
   ASI0: 20000, ASIG: 40, ASI: [0, 30, 20, 12, 6], // asistente: fusión automática cada n s
   PERIODO: 3,                     // cada jugador suelta una moneda cada 3 s
   TAP: 3,                         // un toque = 3 s de producción de ese jugador
-  PARTIDO: 40,                    // un partido cada 40 s
+  PARTIDO: 8,                     // tras cada partido, 8 s hasta el siguiente (el partido es un minijuego de 10 s)
+  MINI: 10,                       // duración del minijuego de remates
   REGALO: 180,                    // regalo del ojeador cada 3 min
   ORO_P: 0.08,                    // probabilidad de jugador dorado al fusionar
   BANCO: 8, DIVS: 31, NIV: 6,     // 5 ligas × 6 niveles (d 0-29) y d 30 = campeón
 };
 const cap = (d) => 7 + d;                              // nivel máximo de jugador en la etapa d (7 … 37)
-const victorias = (d) => (d >= 29 ? 8 : 2 + Math.floor(d / 6)); // victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón (se ven como «n/m victorias» junto al nivel)
+/* victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón; desde el 3-dic-2026 los partidos son más seguidos (ciclo ≈ 23 s en toda la partida), así que se multiplican ×1,2 (d 6-11) y ×1,7 (d 12+) para que subir tarde lo mismo que antes */
+const victorias = (d) => { const b = d >= 29 ? 8 : 2 + Math.floor(d / 6); return Math.max(2, Math.round(b * (d < 6 ? 1 : d < 12 ? 1.5 : 2.1))); };
+/* niveles «recomendados» de entrenador y fisio en cada etapa: hasta ahí cuestan unos 10 s de tus ingresos; más allá cada nivel sale un 10 % más caro (al ascender vuelven a ser baratos), así siempre hay algo que mejorar */
+const pasado = (n, max) => Math.pow(1.1, Math.max(0, n - max));
+const entMax = (d) => 10 + 9 * d;
+const fisMax = (d) => Math.min(120, 8 + 4 * d);
 /* arranque suave (2-dic-2026): hasta la división 18 el rival es más flojo (×0,08 al empezar, ×1 desde la 18) para que los primeros partidos se puedan ganar */
 const RIV0 = 0.1, RIVD = 18;
 const suave = (u) => Math.pow(RIV0, 1 - Math.min(1, u / RIVD));
@@ -30,7 +36,7 @@ const rival = (d) => 9 * Math.pow(2, cap(d) - 1) * suave(d);      // fuerza del 
 /* el rival sube de forma continua con las victorias del nivel (sin saltos al ascender): u = división + fracción de victorias */
 const rivalAct = (d, w) => { const u = d + Math.min(1, Math.max(0, w / victorias(Math.min(d, 29)))); return 9 * Math.pow(2, 5.5 + u) * suave(u); };
 /* más ritmo al principio: partidos y regalos más seguidos en las primeras ligas */
-const tPartido = (d) => (d < 6 ? 20 : d < 12 ? 28 : C.PARTIDO);
+const tPartido = () => C.PARTIDO;
 const tRegalo = (d) => (d < 6 ? 90 : C.REGALO);
 const ojeMax = (d) => Math.min(cap(d) - 3, d + 2);
 
@@ -100,6 +106,15 @@ const T = {
   esp2: ["Partidos de noche con focos y un estadio de verdad", "Night matches under floodlights in a real stadium", "Jogos noturnos com refletores num estádio de verdade", "Matchs de nuit sous les projecteurs dans un vrai stade", "Partite in notturna con i riflettori in un vero stadio", "Flutlichtspiele in einem echten Stadion"],
   esp3: ["Llegan los derbis: algunos partidos dan premio ×3", "Derbies arrive: some matches pay ×3", "Chegam os clássicos: algumas partidas pagam ×3", "Les derbys arrivent : certains matchs rapportent ×3", "Arrivano i derby: alcune partite pagano ×3", "Derbys kommen: manche Spiele zahlen ×3"],
   esp4: ["Fuegos artificiales y balones dorados el doble de a menudo", "Fireworks and golden balls twice as often", "Fogos de artifício e bolas douradas com o dobro da frequência", "Feux d’artifice et ballons dorés deux fois plus souvent", "Fuochi d’artificio e palloni d’oro il doppio delle volte", "Feuerwerk und doppelt so oft goldene Bälle"],
+  mini: ["Toca los círculos cuando se cierren", "Tap the circles as they close", "Toque nos círculos quando fecharem", "Touche les cercles quand ils se ferment", "Tocca i cerchi quando si chiudono", "Tippe die Kreise, wenn sie sich schließen"],
+  mPerf: ["¡PERFECTO!", "PERFECT!", "PERFEITO!", "PARFAIT !", "PERFETTO!", "PERFEKT!"],
+  mBien: ["¡BIEN!", "NICE!", "BOA!", "BIEN !", "BENE!", "GUT!"],
+  mFallo: ["¡FALLO!", "MISS!", "ERROU!", "RATÉ !", "MANCATO!", "DANEBEN!"],
+  mGol: ["¡GOOOL!", "GOOOAL!", "GOOOL!", "BUUUT !", "GOOOL!", "TOOOR!"],
+  mRebote: ["¡Gol de rebote!", "Rebound goal!", "Gol de rebote!", "But sur le rebond !", "Gol di rimbalzo!", "Abstauber-Tor!"],
+  mRival: ["¡GOL DEL RIVAL!", "RIVAL GOAL!", "GOL DO RIVAL!", "BUT ADVERSE !", "GOL AVVERSARIO!", "GEGENTOR!"],
+  mRacha: ["RACHA", "STREAK", "SEQUÊNCIA", "SÉRIE", "SERIE", "SERIE"],
+  mRitmo: ["Ritmo", "Rhythm", "Ritmo", "Rythme", "Ritmo", "Rhythmus"],
   derbi: ["🔥 DERBI · premio ×3", "🔥 DERBY · reward ×3", "🔥 CLÁSSICO · prêmio ×3", "🔥 DERBY · récompense ×3", "🔥 DERBY · premio ×3", "🔥 DERBY · Belohnung ×3"],
   completado: ["¡Cantera completada! Eres una leyenda", "Academy complete! You are a legend", "Base completa! Você é uma lenda", "Centre terminé ! Tu es une légende", "Vivaio completato! Sei una leggenda", "Akademie geschafft! Du bist eine Legende"],
   seguir: ["Seguir jugando", "Keep playing", "Continuar", "Continuer", "Continua", "Weiterspielen"],
@@ -126,11 +141,11 @@ const T = {
   cada: ["cada {n} s", "every {n} s", "a cada {n} s", "toutes les {n} s", "ogni {n} s", "alle {n} s"],
   huecosN: ["{n} huecos", "{n} slots", "{n} vagas", "{n} places", "{n} posti", "{n} Plätze"],
   up_ent: ["Entrenador · más ingresos", "Coach · more income", "Treinador · mais renda", "Entraîneur · plus de revenus", "Allenatore · più entrate", "Trainer · mehr Einnahmen"],
-  up_ent_d: ["Todos tus jugadores del campo ganan un 20 % más por cada nivel de entrenador.", "All your pitch players earn 20% more for each coach level.", "Todos os jogadores em campo ganham 20% a mais por nível de treinador.", "Tous tes joueurs sur le terrain gagnent 20 % de plus par niveau d’entraîneur.", "Tutti i giocatori in campo guadagnano il 20% in più per ogni livello di allenatore.", "Alle Feldspieler verdienen pro Trainerstufe 20 % mehr."],
+  up_ent_d: ["Todos tus jugadores del campo ganan un 4 % más por cada nivel de entrenador. Cada ascenso abarata los siguientes niveles.", "All your pitch players earn 4% more for each coach level. Every promotion makes the next levels cheaper.", "Todos os jogadores em campo ganham 4% a mais por nível de treinador. Cada acesso barateia os próximos níveis.", "Tous tes joueurs sur le terrain gagnent 4 % de plus par niveau d’entraîneur. Chaque promotion rend les niveaux suivants moins chers.", "Tutti i giocatori in campo guadagnano il 4% in più per ogni livello di allenatore. Ogni promozione rende più economici i livelli successivi.", "Alle Feldspieler verdienen pro Trainerstufe 4 % mehr. Jeder Aufstieg macht die nächsten Stufen günstiger."],
   up_oje: ["Ojeador · fichajes mejores", "Scout · better signings", "Olheiro · reforços melhores", "Recruteur · meilleures recrues", "Osservatore · ingaggi migliori", "Scout · bessere Neuzugänge"],
   up_oje_d: ["Los jugadores que fichas llegan con un nivel más. Además, el precio de fichar vuelve a empezar desde abajo.", "The players you sign arrive one level higher. The signing price also starts again from the bottom.", "Os jogadores contratados chegam com um nível a mais. O preço de contratar volta ao mínimo.", "Les joueurs recrutés arrivent avec un niveau de plus. Le prix de recrutement repart du minimum.", "I giocatori ingaggiati arrivano con un livello in più. Il prezzo d’ingaggio riparte dal minimo.", "Neue Spieler kommen eine Stufe höher. Der Preis fürs Holen fängt wieder unten an."],
   up_fis: ["Fisio · más por toque", "Physio · more per tap", "Fisio · mais por toque", "Kiné · plus par toucher", "Fisioterapista · più per tocco", "Physio · mehr pro Tipp"],
-  up_fis_d: ["Cada vez que tocas a un jugador del campo ganas un 25 % más de monedas.", "Each time you tap a pitch player you earn 25% more coins.", "Cada toque num jogador em campo rende 25% mais moedas.", "Chaque fois que tu touches un joueur du terrain, tu gagnes 25 % de pièces en plus.", "Ogni tocco su un giocatore in campo rende il 25% di monete in più.", "Jeder Tipp auf einen Feldspieler bringt 25 % mehr Münzen."],
+  up_fis_d: ["Cada vez que tocas a un jugador del campo ganas un 6 % más de monedas por nivel de fisio. Cada ascenso abarata los siguientes niveles.", "Each time you tap a pitch player you earn 6% more coins per physio level. Every promotion makes the next levels cheaper.", "Cada toque num jogador em campo rende 6% mais moedas por nível de fisio. Cada acesso barateia os próximos níveis.", "Chaque fois que tu touches un joueur du terrain, tu gagnes 6 % de pièces en plus par niveau de kiné. Chaque promotion rend les niveaux suivants moins chers.", "Ogni tocco su un giocatore in campo rende il 6% di monete in più per livello di fisioterapista. Ogni promozione rende più economici i livelli successivi.", "Jeder Tipp auf einen Feldspieler bringt 6 % mehr Münzen pro Physio-Stufe. Jeder Aufstieg macht die nächsten Stufen günstiger."],
   up_cam: ["Ampliar campo · más jugadores", "Bigger pitch · more players", "Ampliar campo · mais jogadores", "Agrandir le terrain · plus de joueurs", "Allarga il campo · più giocatori", "Größeres Feld · mehr Spieler"],
   up_cam_d: ["Añade un hueco más al campo, así tienes un jugador más ganando monedas y sumando fuerza en los partidos.", "Adds one more pitch slot, so one more player earns coins and adds power for matches.", "Adiciona uma vaga no campo: mais um jogador ganhando moedas e somando força nas partidas.", "Ajoute une place sur le terrain : un joueur de plus qui rapporte et renforce l’équipe en match.", "Aggiunge un posto in campo: un giocatore in più che guadagna e dà forza nelle partite.", "Ein Feldplatz mehr: ein Spieler mehr, der verdient und im Spiel Stärke bringt."],
   up_asi: ["Asistente · fusiona solo", "Assistant · merges for you", "Assistente · funde sozinho", "Assistant · fusionne pour toi", "Assistente · fonde per te", "Assistent · verschmilzt für dich"],
@@ -153,12 +168,14 @@ export function crear(api, raiz, X) {
   const nuevo = !S.v;
   if (nuevo) Object.assign(S, { v: 1, mon: 40, fl: 1, n: 0, ent: 0, fis: 0, cam: 0, asi: 0, d: 0, dm: 0, w: 0, mus: true, sid: 1,
     p: new Array(12).fill(null), b: new Array(C.BANCO).fill(null), best: 1, regT: 0, ptT: 30, st: { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 }, mis: null, hint: 0, t: Date.now() });
-  if (nuevo) S.v = 2;
+  if (nuevo) S.v = 3;
   /* partidas de la versión 1 (10 etapas): se pasa a 5 ligas × 6 niveles sin bajar el nivel máximo de jugador */
   if (S.v === 1) {
     const MAPA = [0, 6, 9, 12, 15, 18, 21, 24, 27, 30], m = (x) => MAPA[Math.max(0, Math.min(9, x | 0))];
     S.d = m(S.d); S.dm = Math.max(S.d, m(S.dm)); S.w = 0; S.v = 2;
   }
+  /* versión 3 (3-dic-2026): entrenador +4 % y fisio +6 % por nivel (antes +20 % y +25 %): cada nivel viejo = 5 y 4 nuevos, así no se pierde nada */
+  if (S.v === 2) { S.ent = Math.round((S.ent || 0) * 5); S.fis = Math.round((S.fis || 0) * 4); S.v = 3; }
   S.p = S.p || new Array(12).fill(null); S.b = S.b || new Array(C.BANCO).fill(null); S.st = S.st || { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 };
 
   /* ───── economía ───── */
@@ -166,13 +183,15 @@ export function crear(api, raiz, X) {
   const inc = (q) => C.INC0 * Math.pow(C.G, q.L - 1) * (q.g ? 2 : 1);
   const mult = () => (1 + C.ENT * S.ent) * Math.pow(C.DIVM, S.d) * (R.boost > 0 ? 2 : 1);
   const porSeg = (sinBoost) => { let s = 0; for (let i = 0; i < huecos(); i++) if (S.p[i]) s += inc(S.p[i]); return s * (1 + C.ENT * S.ent) * Math.pow(C.DIVM, S.d) * (!sinBoost && R.boost > 0 ? 2 : 1); };
+  /* ingresos por segundo sin entrenador ni balón dorado: de ahí cuelgan los precios de entrenador y fisio (siempre ≈ 10 s de ingresos) */
+  const baseInc = () => porSeg(true) / (1 + C.ENT * S.ent);
   const precioFichar = () => C.PRICE0 * Math.pow(C.G, S.fl - 1) * Math.pow(C.PGROW, S.n);
   const fuerza = () => { let f = 0; for (let i = 0; i < huecos(); i++) { const q = S.p[i]; if (q) f += Math.pow(2, q.L) * (q.g ? 1.5 : 1); } return f; };
   const probGanar = () => { const f = fuerza(), r = rivalAct(S.d, S.w); return f * f / (f * f + r * r); };
   const MEJ = {
-    ent: { precio: () => C.ENT0 * Math.pow(C.ENG, S.ent), lvl: () => S.ent, max: 200, ok: () => true },
+    ent: { precio: () => Math.max(C.ENT0 * Math.pow(1.1, S.ent), baseInc() * C.ENTT * (1 + S.ent / 100)) * pasado(S.ent, entMax(S.d)), lvl: () => S.ent, max: 999, ok: () => true },
     oje: { precio: () => C.OJ0 * Math.pow(C.OJG, S.fl), lvl: () => S.fl, max: 40, ok: () => S.fl < ojeMax(S.d) },
-    fis: { precio: () => C.FIS0 * Math.pow(C.FIG, S.fis), lvl: () => S.fis, max: C.FISMAX, ok: () => true },
+    fis: { precio: () => Math.max(C.FIS0 * Math.pow(1.1, S.fis), baseInc() * C.FIST * (1 + S.fis / 100)) * pasado(S.fis, fisMax(S.d)), lvl: () => S.fis, max: 999, ok: () => true },
     cam: { precio: () => C.CAM0 * Math.pow(C.CAMG, S.cam), lvl: () => S.cam, max: 3, ok: () => S.d >= C.NIV * (1 + S.cam), req: () => C.NIV * (1 + S.cam) },
     asi: { precio: () => C.ASI0 * Math.pow(C.ASIG, S.asi), lvl: () => S.asi, max: 4, ok: () => S.d >= C.NIV + 3, req: () => C.NIV + 3 },
   };
@@ -347,14 +366,14 @@ export function crear(api, raiz, X) {
     if (R.partido) return null;
     if (!forzar && S.ptT > 0) { au.error(); return null; }
     if (!S.p.some((q, i) => q && i < huecos())) { toast(t("h1")); au.error(); return null; }
-    S.ptT = tPartido(S.d);
+    S.ptT = 0;
     const p = probGanar(), gana = forzar === "gana" ? true : forzar === "pierde" ? false : Math.random() < p;
     let a = gana ? 1 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 2), b = gana ? Math.floor(Math.random() * a) : a + 1 + Math.floor(Math.random() * 2);
     const goles = []; for (let i = 0; i < a; i++) goles.push(0); for (let i = 0; i < b; i++) goles.push(1);
     goles.sort(() => Math.random() - 0.5);
     const ps = porSeg(true);
     const derbi = liga(S.d) >= 3 && S.st.par % 4 === 3;
-    R.partido = { gana, a, b, goles, i: 0, t0: performance.now(), derbi, premio: Math.max(20, ps * (gana ? 20 : 5)) * (derbi ? 3 : 1) };
+    R.partido = { gana, a, b, goles, i: 0, tt: 0, derbi, premio: Math.max(20, ps * (gana ? 20 : 5)) * (derbi ? 3 : 1) };
     S.st.par++; if (gana) S.st.gan++;
     capaPartido(p);
     au.silbato();
@@ -365,7 +384,7 @@ export function crear(api, raiz, X) {
     S.mon += P.premio;
     let asc = false;
     if (P.gana) { S.w++; if (S.d < C.DIVS - 1 && S.w >= victorias(S.d)) asc = true; }
-    R.partido = null; guarda(); pintaHud();
+    R.partido = null; S.ptT = tPartido(); guarda(); pintaHud();
     if (asc) ascender(); else cerrarCapa();
   }
   function ascender() {
@@ -723,14 +742,161 @@ export function crear(api, raiz, X) {
     });
     el.hc.innerHTML = h + "</ul>";
   }
+  /* ───── minijuego del partido: remates al ritmo (10 s) ─────
+     El resultado (y los goles de cada equipo) se sortea ANTES, en jugarPartido, con la probabilidad de siempre: lo que toques no lo cambia.
+     Tu ritmo solo decide cuándo y cómo se celebran los goles que ya estaban decididos. Todo el dibujo es propio (sin escudos ni marcas). */
+  const MW = 320, MH = 230, MR = 17, PORT = { x0: 44, x1: 276, y0: 18, y1: 112 }, BOLA0 = { x: 160, y: 205 };
+  function miniCrea(P) {
+    const obj = []; let ult = null;
+    for (let i = 0; i < 12; i++) {
+      let x, y, k = 0;
+      do { x = PORT.x0 + 30 + Math.random() * (PORT.x1 - PORT.x0 - 60); y = PORT.y0 + 26 + Math.random() * (PORT.y1 - PORT.y0 - 46); k++; } while (ult && Math.hypot(x - ult.x, y - ult.y) < 72 && k < 30);
+      ult = { x, y }; obj.push({ t: 1.0 + i * 0.72, x, y, e: 0 });
+    }
+    const tot = P.goles.length, evt = [];
+    for (let i = 0; i < tot; i++) evt.push({ t: 1.9 + i * (6.2 / Math.max(1, tot)), quien: P.goles[i], h: false, esp: false, tom: false });
+    return { obj, evt, cmb: 0, max: 0, hits: 0, perf: 0, fal: 0, vuelos: [], ps: [], tx: [], ar: [], flash: 0, flashC: "#fff", rojo: 0, tem: 0, kx: 160, kdx: 160, kd: 0, pie: 0, cv: null, cx: null, cw: 0, tAnt: 0 };
+  }
+  function miniInicia(P) {
+    if (!P) return;
+    const cvm = el.capa.querySelector("[data-cn-mini]"); if (!cvm) return;
+    const m = P.m = miniCrea(P); m.cv = cvm; m.cx = cvm.getContext("2d");
+    cvm.addEventListener("pointerdown", (e) => { e.preventDefault(); miniToca(P, e); });
+    miniDibuja(P);
+  }
+  function miniCierra(P) { if (P && P.m) { P.m.cv = null; P.m.cx = null; } }
+  function miniTxt(m, x, y, s, col, esc, vida) { m.tx.push({ x, y, s, col, esc: esc || 1, t: 0, vida: vida || 0.9 }); }
+  function miniChispas(m, x, y, cols, n, v) {
+    if (reducido) n = Math.ceil(n / 3);
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = (0.4 + Math.random()) * (v || 120); m.ps.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, t: 0, vida: 0.5 + Math.random() * 0.5, col: cols[i % cols.length], tam: 2 + Math.random() * 3 }); }
+  }
+  function miniToca(P, e) {
+    const m = P.m; if (!m || !m.cv || P.fin || P.tt >= C.MINI) return;
+    const r = m.cv.getBoundingClientRect(), x = (e.clientX - r.left) * MW / r.width, y = (e.clientY - r.top) * MH / r.height;
+    let mejor = null, bd = 9;
+    for (const o of m.obj) { if (o.e) continue; const dt = Math.abs(P.tt - o.t); if (dt < 0.3 && dt < bd && Math.hypot(x - o.x, y - o.y) < MR * 2.5) { mejor = o; bd = dt; } }
+    m.pie = 1;
+    if (!mejor) { au.coger(); miniChispas(m, x, y, ["#fff"], 4, 50); return; }
+    const perf = bd < 0.11; mejor.e = 1; mejor.perf = perf;
+    m.cmb++; m.max = Math.max(m.max, m.cmb); m.hits++; if (perf) m.perf++;
+    au.remate(m.cmb - 1, perf); if (m.cmb % 5 === 0) { au.racha(m.cmb); miniTxt(m, MW / 2, 150, t("mRacha") + " ×" + m.cmb, "#ff5edb", 1.5, 1.1); m.flash = 0.35; m.flashC = "#ff5edb"; }
+    let ev = null; for (const q of m.evt) if (q.quien === 0 && q.esp && !q.h && !q.tom) { ev = q; break; }
+    if (ev) ev.tom = true;
+    m.vuelos.push({ x0: BOLA0.x, y0: BOLA0.y, x1: mejor.x, y1: mejor.y, t: 0, d: 0.17, gol: ev });
+    miniTxt(m, mejor.x, mejor.y - 26, perf ? t("mPerf") : t("mBien"), perf ? "#ffe27a" : "#7df3ff", perf ? 1.25 : 1, 0.7);
+    m.ar.push({ x: mejor.x, y: mejor.y, t: 0, col: perf ? "#ffe27a" : "#7df3ff" });
+  }
+  function miniGol(P, ev, rebote, x, y) {
+    const m = P.m; if (!m || ev.h) return; ev.h = true; P.i++;
+    const sp = el.capa.querySelector("[data-g" + ev.quien + "]");
+    if (sp) { sp.textContent = String(+sp.textContent + 1); sp.classList.remove("cn-pum"); void sp.offsetWidth; sp.classList.add("cn-pum"); }
+    if (ev.quien === 0) {
+      au.golazo(); m.flash = 0.9; m.flashC = "#ffe27a"; m.tem = reducido ? 0 : 0.5;
+      miniTxt(m, MW / 2, 150, rebote ? t("mRebote") : t("mGol"), "#ffe27a", rebote ? 1.3 : 2, 1.3);
+      const xx = x == null ? PORT.x0 + 60 + Math.random() * (PORT.x1 - PORT.x0 - 120) : x;
+      m.kdx = xx < 160 ? PORT.x1 - 50 : PORT.x0 + 50; m.kd = 1;
+      miniChispas(m, xx, y == null ? 70 : y, ["#ffe27a", "#fff", "#7dff8a", "#ff5edb", "#7df3ff"], 46, 190);
+    } else {
+      au.abucheo(); m.rojo = 0.8; m.tem = reducido ? 0 : 0.35;
+      miniTxt(m, MW / 2, 150, t("mRival"), "#ff6b8b", 1.25, 1.2);
+    }
+  }
+  function miniPaso(P, dt) {
+    const m = P.m; if (!m) return;
+    const tt = P.tt;
+    for (const o of m.obj) if (!o.e && tt > o.t + 0.3) { o.e = -1; if (m.cmb > 0 || tt < C.MINI) { au.falla(); miniTxt(m, o.x, o.y - 22, t("mFallo"), "#ff9aa8", 0.9, 0.55); } m.cmb = 0; m.fal++; }
+    for (const ev of m.evt) {
+      if (ev.h) continue;
+      if (ev.quien === 1 && tt >= ev.t) miniGol(P, ev, false);
+      else if (ev.quien === 0 && tt >= ev.t) { ev.esp = true; if (!ev.tom && tt >= ev.t + 1.3) miniGol(P, ev, true); }
+    }
+    for (let i = m.vuelos.length - 1; i >= 0; i--) {
+      const v = m.vuelos[i]; v.t += dt;
+      if (v.t >= v.d) { m.vuelos.splice(i, 1); miniChispas(m, v.x1, v.y1, ["#fff", "#7df3ff", "#ffe27a"], 12, 110); if (v.gol) miniGol(P, v.gol, false, v.x1, v.y1); }
+    }
+    if (tt >= C.MINI && !P.cierre) { P.cierre = true; for (const ev of m.evt) if (!ev.h) miniGol(P, ev, ev.quien === 0); au.pita(); }
+    m.flash = Math.max(0, m.flash - dt * 1.6); m.rojo = Math.max(0, m.rojo - dt * 1.4); m.tem = Math.max(0, m.tem - dt); m.pie = Math.max(0, m.pie - dt * 5); m.kd = Math.max(0, m.kd - dt * 0.7);
+    for (let i = m.ps.length - 1; i >= 0; i--) { const q = m.ps[i]; q.t += dt; if (q.t > q.vida) { m.ps.splice(i, 1); continue; } q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 360 * dt; }
+    for (let i = m.tx.length - 1; i >= 0; i--) { const q = m.tx[i]; q.t += dt; q.y -= 22 * dt; if (q.t > q.vida) m.tx.splice(i, 1); }
+    for (let i = m.ar.length - 1; i >= 0; i--) { m.ar[i].t += dt; if (m.ar[i].t > 0.4) m.ar.splice(i, 1); }
+    if (m.ps.length > 220) m.ps.splice(0, m.ps.length - 220);
+  }
+  function miniDibuja(P) {
+    const m = P.m; if (!m || !m.cv || !m.cx) return;
+    const cw = m.cv.clientWidth || 300, dpr = Math.min(window.devicePixelRatio || 1, 2.5), px = Math.round(cw * dpr);
+    if (m.cv.width !== px) { m.cv.width = px; m.cv.height = Math.round(px * MH / MW); }
+    const x = m.cx, k = m.cv.width / MW, tt = P.tt;
+    x.setTransform(k, 0, 0, k, 0, 0);
+    if (m.tem > 0) x.translate((Math.random() - 0.5) * m.tem * 9, (Math.random() - 0.5) * m.tem * 9);
+    /* césped con franjas y área */
+    const gr = x.createLinearGradient(0, 0, 0, MH); gr.addColorStop(0, "#157a3a"); gr.addColorStop(1, "#22b14c"); x.fillStyle = gr; x.fillRect(-10, -10, MW + 20, MH + 20);
+    x.fillStyle = "rgba(255,255,255,.05)"; for (let i = 0; i < 8; i++) if (i % 2) x.fillRect(-10, i * 30, MW + 20, 30);
+    x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 2; x.strokeRect(PORT.x0 - 14, 8, PORT.x1 - PORT.x0 + 28, 118);
+    x.beginPath(); x.arc(160, 218, 54, Math.PI * 1.15, Math.PI * 1.85); x.stroke();
+    /* portería: red, palos y larguero */
+    x.fillStyle = "rgba(10,20,40,.55)"; x.fillRect(PORT.x0, PORT.y0, PORT.x1 - PORT.x0, PORT.y1 - PORT.y0);
+    x.strokeStyle = "rgba(255,255,255,.2)"; x.lineWidth = 1; x.beginPath();
+    for (let i = PORT.x0; i <= PORT.x1; i += 14) { x.moveTo(i, PORT.y0); x.lineTo(i, PORT.y1); }
+    for (let j = PORT.y0; j <= PORT.y1; j += 14) { x.moveTo(PORT.x0, j); x.lineTo(PORT.x1, j); }
+    x.stroke();
+    /* portero (pegatina) */
+    const kb = 160 + Math.sin(tt * 1.7) * 38; m.kx += ((m.kd > 0 ? m.kdx : kb) - m.kx) * 0.12;
+    const kx = m.kx, ky = PORT.y1 - 20, ang = m.kd > 0 ? (m.kdx < 160 ? -0.9 : 0.9) * Math.min(1, m.kd * 1.6) : 0;
+    x.save(); x.translate(kx, ky); x.rotate(ang);
+    x.fillStyle = "#ff8a1f"; x.strokeStyle = TINTA; x.lineWidth = 2; x.beginPath(); x.roundRect(-9, -10, 18, 24, 5); x.fill(); x.stroke();
+    x.fillStyle = "#ffd9b0"; x.beginPath(); x.arc(0, -17, 8, 0, 6.283); x.fill(); x.stroke();
+    x.strokeStyle = "#ff8a1f"; x.lineWidth = 5; x.lineCap = "round"; x.beginPath(); x.moveTo(-9, -6); x.lineTo(-19, m.kd > 0 ? -16 : 2); x.moveTo(9, -6); x.lineTo(19, m.kd > 0 ? -16 : 2); x.stroke();
+    x.restore();
+    x.fillStyle = "#fff"; x.fillRect(PORT.x0 - 3, PORT.y0 - 3, 5, PORT.y1 - PORT.y0 + 3); x.fillRect(PORT.x1 - 2, PORT.y0 - 3, 5, PORT.y1 - PORT.y0 + 3); x.fillRect(PORT.x0 - 3, PORT.y0 - 4, PORT.x1 - PORT.x0 + 6, 5);
+    /* objetivos: el círculo exterior se cierra sobre el interior; hay que tocar cuando coinciden */
+    for (const o of m.obj) {
+      if (o.e) continue;
+      const falta = o.t - tt; if (falta > 1.05) continue;
+      const a = Math.min(1, (1.05 - falta) * 4), cerca = Math.abs(falta) < 0.11, r = MR * (1 + 1.7 * Math.max(0, falta));
+      x.globalAlpha = a;
+      x.fillStyle = cerca ? "rgba(255,226,122,.55)" : "rgba(125,243,255,.28)"; x.beginPath(); x.arc(o.x, o.y, MR, 0, 6.283); x.fill();
+      x.lineWidth = 3; x.strokeStyle = cerca ? "#ffe27a" : "#7df3ff"; x.beginPath(); x.arc(o.x, o.y, MR, 0, 6.283); x.stroke();
+      x.lineWidth = 4; x.strokeStyle = cerca ? "#fff" : "rgba(255,255,255,.9)"; x.beginPath(); x.arc(o.x, o.y, Math.max(MR * 0.95, r), 0, 6.283); x.stroke();
+      if (cerca) { x.shadowColor = "#ffe27a"; x.shadowBlur = 16; x.beginPath(); x.arc(o.x, o.y, MR + 3, 0, 6.283); x.stroke(); x.shadowBlur = 0; }
+      x.globalAlpha = 1;
+    }
+    for (const a of m.ar) { x.globalAlpha = 1 - a.t / 0.4; x.strokeStyle = a.col; x.lineWidth = 3; x.beginPath(); x.arc(a.x, a.y, MR + a.t * 90, 0, 6.283); x.stroke(); x.globalAlpha = 1; }
+    /* delantero y balón */
+    const pc = PALETA[S.d % PALETA.length], kick = m.pie > 0 ? m.pie : 0;
+    x.save(); x.translate(122, 196);
+    x.fillStyle = pc; x.strokeStyle = TINTA; x.lineWidth = 2; x.beginPath(); x.roundRect(-9, -12, 18, 24, 5); x.fill(); x.stroke();
+    x.fillStyle = "#ffd9b0"; x.beginPath(); x.arc(0, -19, 8, 0, 6.283); x.fill(); x.stroke();
+    x.strokeStyle = TINTA; x.lineWidth = 5; x.lineCap = "round"; x.beginPath(); x.moveTo(-4, 12); x.lineTo(-6, 26); x.moveTo(4, 12); x.lineTo(4 + kick * 20, 26 - kick * 6); x.stroke();
+    x.restore();
+    for (const v of m.vuelos) {
+      const u = v.t / v.d, bx = v.x0 + (v.x1 - v.x0) * u, by = v.y0 + (v.y1 - v.y0) * u - Math.sin(u * Math.PI) * 26, rr = 9 - 3.5 * u;
+      x.fillStyle = "rgba(255,255,255,.3)"; x.beginPath(); x.arc(bx - (v.x1 - v.x0) * 0.04, by - (v.y1 - v.y0) * 0.04, rr + 2, 0, 6.283); x.fill();
+      x.fillStyle = "#fff"; x.strokeStyle = TINTA; x.lineWidth = 2; x.beginPath(); x.arc(bx, by, rr, 0, 6.283); x.fill(); x.stroke();
+    }
+    if (!m.vuelos.length) { x.fillStyle = "#fff"; x.strokeStyle = TINTA; x.lineWidth = 2; x.beginPath(); x.arc(BOLA0.x - 10 + (kick ? 8 : 0), BOLA0.y, 9, 0, 6.283); x.fill(); x.stroke(); x.fillStyle = TINTA; x.beginPath(); x.arc(BOLA0.x - 10 + (kick ? 8 : 0), BOLA0.y, 3.2, 0, 6.283); x.fill(); }
+    /* partículas y textos */
+    for (const q of m.ps) { x.globalAlpha = Math.max(0, 1 - q.t / q.vida); x.fillStyle = q.col; x.fillRect(q.x - q.tam / 2, q.y - q.tam / 2, q.tam, q.tam); }
+    x.globalAlpha = 1; x.textAlign = "center"; x.lineJoin = "round";
+    for (const q of m.tx) { const a = Math.min(1, (q.vida - q.t) * 3), pop = 1 + Math.max(0, 0.35 - q.t) * 1.4; x.globalAlpha = Math.max(0, a); x.font = "900 " + Math.round(17 * q.esc * pop) + "px system-ui,sans-serif"; x.lineWidth = 4; x.strokeStyle = "rgba(20,10,60,.85)"; x.strokeText(q.s, q.x, q.y); x.fillStyle = q.col; x.fillText(q.s, q.x, q.y); }
+    x.globalAlpha = 1;
+    /* racha y reloj */
+    if (m.cmb >= 2) { x.textAlign = "left"; x.font = "900 " + (13 + Math.min(8, m.cmb)) + "px system-ui,sans-serif"; x.lineWidth = 3; x.strokeStyle = "rgba(20,10,60,.85)"; const sx = "×" + m.cmb; x.strokeText(sx, 8, 143); x.fillStyle = m.cmb >= 5 ? "#ff5edb" : "#ffe27a"; x.fillText(sx, 8, 143); }
+    const fr = Math.max(0, 1 - tt / C.MINI);
+    x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(0, MH - 7, MW, 7); x.fillStyle = fr > 0.3 ? "#7dff8a" : "#ff6b3b"; x.fillRect(0, MH - 7, MW * fr, 7);
+    x.textAlign = "right"; x.font = "900 13px system-ui,sans-serif"; x.fillStyle = "#fff"; x.fillText(Math.ceil(Math.max(0, C.MINI - tt)) + " s", MW - 8, 143);
+    if (tt < 2.3) { x.globalAlpha = Math.min(1, (2.3 - tt) * 2); x.textAlign = "center"; x.font = "800 13px system-ui,sans-serif"; x.lineWidth = 4; x.strokeStyle = "rgba(20,10,60,.9)"; x.strokeText(t("mini"), MW / 2, 172); x.fillStyle = "#fff"; x.fillText(t("mini"), MW / 2, 172); x.globalAlpha = 1; }
+    if (m.flash > 0) { x.globalAlpha = m.flash * 0.45; x.fillStyle = m.flashC; x.fillRect(-10, -10, MW + 20, MH + 20); x.globalAlpha = 1; }
+    if (m.rojo > 0) { x.globalAlpha = m.rojo * 0.4; x.fillStyle = "#ff1744"; x.fillRect(-10, -10, MW + 20, MH + 20); x.globalAlpha = 1; }
+  }
   function capaPartido(p) {
     const r = R.partido && R.partido.derbi ? DERBI : RIVALES[Math.min(S.d, RIVALES.length - 1)];
     el.capa.innerHTML = '<div class="cn-modal cn-modal--par"><div class="cn-marcador"><span class="cn-eq cn-eq--yo"><i style="--c:' + PALETA[S.d % PALETA.length] + '">' + (S.d + 1) + '</i>Cantera</span>' +
       '<b class="cn-goles"><span data-g0>0</span>–<span data-g1>0</span></b><span class="cn-eq"><i style="--c:#ff3b6b">R</i>' + r + '</span></div>' +
-      '<div class="cn-campito" aria-hidden="true"><span class="cn-campito__bola"></span></div>' +
+      '<canvas class="cn-mini" data-cn-mini aria-label="' + t("mini") + '"></canvas>' +
       '' + (R.partido && R.partido.derbi ? '<p class="cn-derbi">' + t("derbi") + '</p>' : '') + '<p class="cn-prob">' + t("prob") + ': <b>' + Math.round(p * 100) + ' %</b> · ' + t("fuerza") + ' ' + fmt(fuerza()) + ' vs ' + fmt(rivalAct(S.d, S.w)) + '</p>' +
       '<p class="cn-res" data-res></p><button type="button" class="cn-bt" data-cn="capa-x" hidden>' + t("seguir") + '</button></div>';
     el.capa.hidden = false;
+    miniInicia(R.partido);
   }
   function cerrarCapa() { el.capa.hidden = true; el.capa.innerHTML = ""; }
   function offlineInicio() {
@@ -791,18 +957,17 @@ export function crear(api, raiz, X) {
     if (S.d >= C.DIVS - 1 && !reducido && Math.random() < dt * 6) parts.push({ x: Math.random() * M.W, y: -6, vx: (Math.random() - 0.5) * 30, vy: 40, vida: 4, t: 0, col: Math.random() < 0.6 ? "#ffd23a" : "#fff3a0", tam: 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 8, tipo: "c" });
     /* asistente */
     if (S.asi) { R.asiT += dt; if (R.asiT >= C.ASI[S.asi]) { R.asiT = 0; asistente(); } }
-    /* partido en curso */
+    /* partido en curso: minijuego de remates de 10 s (el resultado ya está sorteado) */
     const P = R.partido;
     if (P) {
-      const tt = (ts - P.t0) / 1000, dur = 3.6, tg = P.goles.length;
-      while (P.i < tg && tt > 0.5 + (P.i + 1) * dur / (tg + 1)) {
-        const quien = P.goles[P.i++], s0 = el.capa.querySelector("[data-g" + quien + "]");
-        if (s0) { s0.textContent = String(+s0.textContent + 1); s0.classList.remove("cn-pum"); void s0.offsetWidth; s0.classList.add("cn-pum"); }
-        if (quien === 0) au.gol(); else au.abucheo();
-      }
-      if (tt > dur + 0.7 && !P.fin) {
-        P.fin = true; const res = el.capa.querySelector("[data-res]"), bt = el.capa.querySelector("[data-cn=capa-x]");
-        if (res) { res.innerHTML = (P.gana ? "<b class='cn-v'>" + t("gana") + "</b>" : "<b class='cn-d'>" + t("pierde") + "</b>") + "<span>" + t("premio") + ": <span class='cn-moneda cn-moneda--s'></span>" + fmt(P.premio) + "</span>" + (P.gana && S.d < C.DIVS - 1 ? "<span class='cn-subir'>🏆 " + Math.min(S.w + 1, victorias(S.d)) + "/" + victorias(S.d) + " " + t("vic") + "</span>" : ""); }
+      P.tt += dt;
+      miniPaso(P, dt);
+      if (P.tt >= C.MINI + 0.7 && !P.fin) {
+        P.fin = true; miniCierra(P); const res = el.capa.querySelector("[data-res]"), bt = el.capa.querySelector("[data-cn=capa-x]");
+        const n = P.m ? P.m.obj.length : 12, est = P.m ? Math.round(3 * P.m.hits / n) : 0;
+        if (res) { res.innerHTML = (P.gana ? "<b class='cn-v'>" + t("gana") + "</b>" : "<b class='cn-d'>" + t("pierde") + "</b>") + "<span>" + t("premio") + ": <span class='cn-moneda cn-moneda--s'></span>" + fmt(P.premio) + "</span>" +
+          (P.gana && S.d < C.DIVS - 1 ? "<span class='cn-subir'>🏆 " + Math.min(victorias(S.d), S.w + 1) + "/" + victorias(S.d) + " " + t("vic") + "</span>" : "") +
+          "<span class='cn-rit'>" + t("mRitmo") + " " + "★".repeat(est) + "☆".repeat(3 - est) + "</span>"; }
         if (bt) { bt.hidden = false; bt.focus(); }
         if (P.gana) { au.ovacion(1.2); confeti(M.W / 2, M.H * 0.3, 50, M.c); }
       }
@@ -898,7 +1063,7 @@ export function crear(api, raiz, X) {
     if (!R.abierto) return;
     R.raf = requestAnimationFrame(bucle);
     const dt = Math.min(0.1, R.last ? (ts - R.last) / 1000 : 0.016); R.last = ts;
-    paso(dt, ts); dibuja(ts);
+    paso(dt, ts); dibuja(ts); if (R.partido && R.partido.m) miniDibuja(R.partido);
     hudT += dt; hud(dt); if (hudT > 0.25) { hudT = 0; pintaHud(); refrescaHoja(); }
   }
   function guarda() { S.t = Date.now(); try { api.guardar(); } catch (e) { /* sin guardado */ } }
@@ -918,6 +1083,6 @@ export function crear(api, raiz, X) {
 
   return {
     S, R, C, cerrar, fichar, soltar, tocar, vender, venta, mejorar, jugarPartido, finPartido, regalo, reclamar, misiones, progreso, porSeg, precioFichar, fuerza, probGanar,
-    cap, victorias, rival, lanzaOro: () => { lanzaOro(); return R.oroB; }, cogeOro, paso: (dt) => paso(dt, performance.now()), medir, M, rect,
+    cap, victorias, rival, MEJ, entMax, fisMax, baseInc, lanzaOro: () => { lanzaOro(); return R.oroB; }, cogeOro, paso: (dt) => paso(dt, performance.now()), medir, M, rect,
   };
 }
