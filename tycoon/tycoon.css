@@ -175,3 +175,4 @@
 .cn-aviso small { font-size: .66rem; font-weight: 800; color: #5a5f8a; white-space: nowrap; }
 @keyframes cnAviso { 50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 0 5px rgba(255, 210, 58, .5), 0 10px 26px rgba(0, 0, 0, .5); } }
 @media (max-width: 400px) { .cn-aviso { max-width: calc(100% - 128px); padding: 5px 10px 5px 8px; gap: 6px; } .cn-aviso i { font-size: .76rem; } .cn-aviso small { font-size: .6rem; } }
+.cn-subir { margin-top: 2px; font-size: .78rem; font-weight: 900; color: #ffe066; }

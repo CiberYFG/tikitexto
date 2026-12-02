@@ -22,10 +22,16 @@ const C = {
   BANCO: 8, DIVS: 31, NIV: 6,     // 5 ligas × 6 niveles (d 0-29) y d 30 = campeón
 };
 const cap = (d) => 7 + d;                              // nivel máximo de jugador en la etapa d (7 … 37)
-const victorias = (d) => (d >= 29 ? 8 : 2 + Math.floor(d / 6)); // victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón (no se muestran)
-const rival = (d) => 9 * Math.pow(2, cap(d) - 1);      // fuerza del rival al acabar el nivel
-/* el rival sube de forma continua con las victorias del nivel (sin saltos al ascender): de 2^-0,5 a 2^+0,5 sobre `rival` */
-const rivalAct = (d, w) => rival(d) * Math.pow(2, Math.min(1, Math.max(0, w / victorias(Math.min(d, 29)))) - 0.5);
+const victorias = (d) => (d >= 29 ? 8 : 2 + Math.floor(d / 6)); // victorias para subir: 2 en Aficionado, 3 en Amateur … 6 en Primera y 8 para ser campeón (se ven como «n/m victorias» junto al nivel)
+/* arranque suave (2-dic-2026): hasta la división 18 el rival es más flojo (×0,08 al empezar, ×1 desde la 18) para que los primeros partidos se puedan ganar */
+const RIV0 = 0.1, RIVD = 18;
+const suave = (u) => Math.pow(RIV0, 1 - Math.min(1, u / RIVD));
+const rival = (d) => 9 * Math.pow(2, cap(d) - 1) * suave(d);      // fuerza del rival al acabar el nivel
+/* el rival sube de forma continua con las victorias del nivel (sin saltos al ascender): u = división + fracción de victorias */
+const rivalAct = (d, w) => { const u = d + Math.min(1, Math.max(0, w / victorias(Math.min(d, 29)))); return 9 * Math.pow(2, 5.5 + u) * suave(u); };
+/* más ritmo al principio: partidos y regalos más seguidos en las primeras ligas */
+const tPartido = (d) => (d < 6 ? 20 : d < 12 ? 28 : C.PARTIDO);
+const tRegalo = (d) => (d < 6 ? 90 : C.REGALO);
 const ojeMax = (d) => Math.min(cap(d) - 3, d + 2);
 
 /* Ligas: Aficionado, Amateur, Tercera, Segunda y Primera, con 6 niveles cada una (d 0-29); d = 30 es «Campeón de Primera». */
@@ -64,7 +70,7 @@ const T = {
   partido: ["Partido", "Match", "Partida", "Match", "Partita", "Spiel"],
   jugar: ["¡Jugar!", "Play!", "Jogar!", "Jouer !", "Gioca!", "Spielen!"],
   disp: ["¡Partido disponible!", "Match ready!", "Partida disponível!", "Match disponible !", "Partita disponibile!", "Spiel bereit!"],
-  disp2: ["Pulsa para jugar", "Tap to play", "Toque para jogar", "Touche pour jouer", "Tocca per giocare", "Tippen zum Spielen"],
+  disp2: ["Gana para subir de liga", "Win to move up", "Vença para subir", "Gagne pour monter", "Vinci per salire", "Gewinne und steige auf"],
   division: ["División", "Division", "Divisão", "Division", "Divisione", "Liga"],
   vic: ["victorias", "wins", "vitórias", "victoires", "vittorie", "Siege"],
   banquillo: ["Banquillo", "Bench", "Banco", "Banc", "Panchina", "Bank"],
@@ -145,8 +151,8 @@ export function crear(api, raiz, X) {
   /* ───── estado guardado ───── */
   const S = api.datos("cantera");
   const nuevo = !S.v;
-  if (nuevo) Object.assign(S, { v: 1, mon: 12, fl: 1, n: 0, ent: 0, fis: 0, cam: 0, asi: 0, d: 0, dm: 0, w: 0, mus: true, sid: 1,
-    p: new Array(12).fill(null), b: new Array(C.BANCO).fill(null), best: 1, regT: 0, ptT: 0, st: { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 }, mis: null, hint: 0, t: Date.now() });
+  if (nuevo) Object.assign(S, { v: 1, mon: 40, fl: 1, n: 0, ent: 0, fis: 0, cam: 0, asi: 0, d: 0, dm: 0, w: 0, mus: true, sid: 1,
+    p: new Array(12).fill(null), b: new Array(C.BANCO).fill(null), best: 1, regT: 0, ptT: 30, st: { fus: 0, fich: 0, tap: 0, par: 0, gan: 0, oro: 0, obj: 0 }, mis: null, hint: 0, t: Date.now() });
   if (nuevo) S.v = 2;
   /* partidas de la versión 1 (10 etapas): se pasa a 5 ligas × 6 niveles sin bajar el nivel máximo de jugador */
   if (S.v === 1) {
@@ -341,7 +347,7 @@ export function crear(api, raiz, X) {
     if (R.partido) return null;
     if (!forzar && S.ptT > 0) { au.error(); return null; }
     if (!S.p.some((q, i) => q && i < huecos())) { toast(t("h1")); au.error(); return null; }
-    S.ptT = C.PARTIDO;
+    S.ptT = tPartido(S.d);
     const p = probGanar(), gana = forzar === "gana" ? true : forzar === "pierde" ? false : Math.random() < p;
     let a = gana ? 1 + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 2), b = gana ? Math.floor(Math.random() * a) : a + 1 + Math.floor(Math.random() * 2);
     const goles = []; for (let i = 0; i < a; i++) goles.push(0); for (let i = 0; i < b; i++) goles.push(1);
@@ -414,7 +420,7 @@ export function crear(api, raiz, X) {
   function regalo() {
     if (S.regT > 0) { au.error(); return false; }
     if (!libreFichaje()) { toast(t("sinSitio")); au.error(); return false; }
-    S.regT = C.REGALO; fichar(true); toast(t("regaloOk"), "ok"); return true;
+    S.regT = tRegalo(S.d); fichar(true); toast(t("regaloOk"), "ok"); return true;
   }
   function lanzaOro() {
     const izq = Math.random() < 0.5, y0 = M.py + M.c * (0.4 + Math.random() * (M.rows - 0.8));
@@ -663,7 +669,7 @@ export function crear(api, raiz, X) {
     el.ps.textContent = "+" + fmt(porSeg()) + "/s";
     const lg = LIGAS[liga(S.d)], camp = S.d >= C.DIVS - 1;
     el.div.textContent = camp ? t("campeon") : lg.n[L];
-    el.lk.textContent = camp ? "★ ★ ★" : t("nivel", { n: nivelLiga(S.d) });
+    el.lk.textContent = camp ? "★ ★ ★" : t("nivel", { n: nivelLiga(S.d) }) + " · " + S.w + "/" + victorias(S.d) + " " + t("vic");
     el.esc.textContent = camp ? "🏆" : lg.ico; el.esc.style.setProperty("--c", lg.col);
     w.dataset.liga = camp ? "c" : String(liga(S.d));
     el.fl.textContent = t("nv") + " " + S.fl; el.precio.textContent = fmt(precioFichar());
@@ -796,7 +802,7 @@ export function crear(api, raiz, X) {
       }
       if (tt > dur + 0.7 && !P.fin) {
         P.fin = true; const res = el.capa.querySelector("[data-res]"), bt = el.capa.querySelector("[data-cn=capa-x]");
-        if (res) { res.innerHTML = (P.gana ? "<b class='cn-v'>" + t("gana") + "</b>" : "<b class='cn-d'>" + t("pierde") + "</b>") + "<span>" + t("premio") + ": <span class='cn-moneda cn-moneda--s'></span>" + fmt(P.premio) + "</span>"; }
+        if (res) { res.innerHTML = (P.gana ? "<b class='cn-v'>" + t("gana") + "</b>" : "<b class='cn-d'>" + t("pierde") + "</b>") + "<span>" + t("premio") + ": <span class='cn-moneda cn-moneda--s'></span>" + fmt(P.premio) + "</span>" + (P.gana && S.d < C.DIVS - 1 ? "<span class='cn-subir'>🏆 " + Math.min(S.w + 1, victorias(S.d)) + "/" + victorias(S.d) + " " + t("vic") + "</span>" : ""); }
         if (bt) { bt.hidden = false; bt.focus(); }
         if (P.gana) { au.ovacion(1.2); confeti(M.W / 2, M.H * 0.3, 50, M.c); }
       }
@@ -879,7 +885,7 @@ export function crear(api, raiz, X) {
     R.monVis += (S.mon - R.monVis) * Math.min(1, dt * 8); if (Math.abs(S.mon - R.monVis) < 0.5) R.monVis = S.mon;
     el.mon.textContent = fmt(R.monVis);
     if (R.hud > 0) { R.hud = Math.max(0, R.hud - dt * 5); el.mon.style.transform = "scale(" + (1 + R.hud * 0.12) + ")"; }
-    const pr = S.ptT / C.PARTIDO; el.ring.style.strokeDashoffset = String(100.5 * pr);
+    const pr = Math.min(1, S.ptT / tPartido(S.d)); el.ring.style.strokeDashoffset = String(100.5 * pr);
     el.partido.classList.toggle("cn-listo", S.ptT <= 0);
     el.aviso.hidden = !(S.ptT <= 0 && !R.partido && el.capa.hidden && el.hoja.hidden); el.pt.textContent = S.ptT > 0 ? Math.ceil(S.ptT) + " s" : t("jugar");
     el.regalo.classList.toggle("cn-listo", S.regT <= 0); el.reg.textContent = S.regT > 0 ? Math.floor(S.regT / 60) + ":" + String(Math.floor(S.regT % 60)).padStart(2, "0") : "!";
