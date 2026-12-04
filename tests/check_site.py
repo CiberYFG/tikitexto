@@ -428,10 +428,10 @@ with sync_playwright() as p:
         check("instalar app: aparece cuando el navegador lo permite", not pi2.evaluate("document.getElementById('instalarCaja').hidden"))
         pi2.evaluate("document.getElementById('instalarApp').click()")
         check("instalar app: lanza el aviso del navegador y se oculta", pi2.evaluate("window.__p === 1 && document.getElementById('instalarCaja').hidden") and not errs_i, "; ".join(errs_i)[:120])
-        og = api.get(BASE + "icons/og-image.png")
+        og = api.get(BASE + "icons/og-tikitexto.png")
         check("imagen para compartir existe", og.status == 200 and len(og.body()) > 5000, str(og.status))
         html_i = api.get(BASE).text()
-        check("portada usa la imagen grande para compartir", "icons/og-image.png" in html_i and "summary_large_image" in html_i)
+        check("portada usa la imagen grande para compartir", "icons/og-tikitexto.png" in html_i and "summary_large_image" in html_i)
         ci.close()
     except Exception as e:
         check("instalar app e imagen social", False, str(e)[:150])

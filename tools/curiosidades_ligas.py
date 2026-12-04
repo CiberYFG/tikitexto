@@ -560,7 +560,7 @@ if __name__ == "__main__":
             cont = C.con_huecos(L, cont)
             slug = ruta.rstrip("/").split("/")[-1]
             if os.path.exists(os.path.join(C.RAIZ, "img", "og", slug + ".png")):   # imagen para compartir propia (tools/og_estudios.py)
-                cont = cont.replace("https://tikitexto.com/icons/og-image.png", "https://tikitexto.com/img/og/" + slug + ".png")
+                cont = cont.replace("https://tikitexto.com/icons/og-tikitexto.png", "https://tikitexto.com/img/og/" + slug + ".png")
             d = os.path.join(C.RAIZ, L.prefix + ruta); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(cont)
             out.append(L.prefix + ruta)

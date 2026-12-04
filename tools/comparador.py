@@ -77,7 +77,7 @@ def pagina(lg, d):
 <meta property="og:description" content="{e(t['d'])}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{DOM}{ruta}">
-<meta property="og:image" content="https://tikitexto.com/icons/og-image.png">
+<meta property="og:image" content="https://tikitexto.com/icons/og-tikitexto.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

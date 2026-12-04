@@ -61,7 +61,7 @@ Tests: `BASE_URL=http://localhost:8000/ SKIP_RANKING=1 python tests/check_site.p
 - Pruebas: `tests/check_site.py` (3d idiomas, 3e páginas de búsqueda y enlaces directos). Se fijan en español salvo en esas secciones.
 
 ## Alcance internacional
-- `icons/og-image.png` (1200×630, propia, sin escudos ni fotos) es la imagen al compartir en redes; va en `og:image`/`twitter:image` (portada, `tools/seo.py`, `tools/curiosidades.py`) con `summary_large_image`.
+- `icons/og-tikitexto.png` (1200×630, propia, sin escudos ni fotos; sustituyó el 4-dic-2026 a og-image.png, que decía «juego diario»; si se cambia, usar un nombre de archivo nuevo para saltar cachés de redes y Google) es la imagen al compartir en redes; va en `og:image`/`twitter:image` (portada, `tools/seo.py`, `tools/curiosidades.py`) con `summary_large_image`.
 - Las páginas y descripciones en inglés dicen «football (soccer)» a propósito, para búsquedas de EE. UU. Mantener el texto natural.
 - Botón «Instalar la app» (`#instalarCaja`/`#instalarApp`): oculto hasta que el navegador lanza `beforeinstallprompt`; sin cookies ni datos. Sus textos están en `fuente.txt`.
 - **No hay vibración** en ningún sitio (se quitó a petición del titular); no volver a añadirla.

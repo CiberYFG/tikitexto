@@ -132,7 +132,7 @@ def pagina(lang, ruta, titulo, desc, h1, lead, modo_cta, bloques, faq, hreflang_
 <meta property="og:url" content="%(canon)s">
 <meta property="og:site_name" content="TIKITEXTO">
 <meta property="og:locale" content="%(loc)s">
-<meta property="og:image" content="https://tikitexto.com/icons/og-image.png">
+<meta property="og:image" content="https://tikitexto.com/icons/og-tikitexto.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
