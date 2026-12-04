@@ -3,7 +3,7 @@
    bar, tienda y aparcamiento. Las obras tardan (también sin conexión). Tocar las gradas anima al público y un dirigible dorado cruza de vez en cuando.
    Economía pura en estadio_eco.js (probada con un bot: ~80-110 min para completar todo lo de esta base). Todo se dibuja en <canvas> con código propio:
    sin escudos, fotos ni marcas. Textos en 6 idiomas dentro de este archivo. */
-import { E, ITEMS, ORDEN, CATS, CAT_N, lv, cap, atractivo, demanda, asistencia, prima, entrada, porFan, porPartido, porSeg, valorToque, precio, nivelDe, maxDe, disponible, cumple, enObra, avanza, compra, catDe } from "./estadio_eco.js";
+import { E, ITEMS, ORDEN, CATS, CAT_N, lv, cap, atractivo, demanda, asistencia, prima, entrada, porFan, porPartido, porSeg, valorToque, precio, nivelDe, maxDe, disponible, cumple, enObra, avanza, compra, catDe, PRECIOS, pol, TIPOS, partido, cubierto, NUEVO_MIN, estrellasGana, multEstrellas, ESTRELLA } from "./estadio_eco.js";
 
 const T = {
   cerrar: ["Cerrar", "Close", "Fechar", "Fermer", "Chiudi", "Schließen"],
@@ -86,7 +86,78 @@ const T = {
   lleno: ["LLENO", "FULL", "LOTADO", "COMPLET", "PIENO", "VOLL"],
   nv: ["N{n}", "L{n}", "N{n}", "N{n}", "L{n}", "S{n}"],
   verMas: ["Toca un solar vacío para construir", "Tap an empty plot to build", "Toque em um terreno vazio para construir", "Touche un terrain vide pour construire", "Tocca un terreno vuoto per costruire", "Tippe auf ein leeres Grundstück zum Bauen"],
+  club: ["Club", "Club", "Clube", "Club", "Club", "Verein"],
+  tuEq: ["Tu club", "Your club", "Seu clube", "Ton club", "Il tuo club", "Dein Verein"],
+  t_amis: ["Amistoso", "Friendly", "Amistoso", "Match amical", "Amichevole", "Freundschaftsspiel"],
+  t_liga: ["Liga", "League", "Liga", "Championnat", "Campionato", "Liga"],
+  t_derbi: ["Derbi", "Derby", "Clássico", "Derby", "Derby", "Derby"],
+  t_copa: ["Copa", "Cup", "Copa", "Coupe", "Coppa", "Pokal"],
+  prox: ["Próximo: {x}", "Next: {x}", "Próximo: {x}", "Prochain : {x}", "Prossima: {x}", "Nächstes: {x}"],
+  pp0: ["Muy bajos", "Very low", "Muito baixos", "Très bas", "Molto bassi", "Sehr niedrig"],
+  pp1: ["Bajos", "Low", "Baixos", "Bas", "Bassi", "Niedrig"],
+  pp2: ["Normales", "Normal", "Normais", "Normaux", "Normali", "Normal"],
+  pp3: ["Altos", "High", "Altos", "Élevés", "Alti", "Hoch"],
+  pp4: ["Muy altos", "Very high", "Muito altos", "Très élevés", "Molto alti", "Sehr hoch"],
+  entradaL: ["Precios", "Prices", "Preços", "Prix", "Prezzi", "Preise"],
+  ppE: ["Gasto por aficionado ×{p} · público ×{d}", "Spend per fan ×{p} · crowd ×{d}", "Gasto por torcedor ×{p} · público ×{d}", "Dépense par supporter ×{p} · public ×{d}", "Spesa per tifoso ×{p} · pubblico ×{d}", "Ausgaben pro Fan ×{p} · Publikum ×{d}"],
+  c_llena2: ["🔴 Lleno: {n} se quedan fuera · sube precios o amplía ›", "🔴 Full: {n} left outside · raise prices or expand ›", "🔴 Lotado: {n} ficam fora · suba os preços ou amplie ›", "🔴 Complet : {n} restent dehors · monte les prix ou agrandis ›", "🔴 Pieno: {n} restano fuori · alza i prezzi o amplia ›", "🔴 Voll: {n} bleiben draußen · Preise rauf oder ausbauen ›"],
+  c_vacia2: ["🟢 Sobran asientos · baja precios o sube el atractivo ›", "🟢 Empty seats · lower prices or raise the appeal ›", "🟢 Sobram assentos · baixe os preços ou aumente o atrativo ›", "🟢 Places libres · baisse les prix ou augmente l’attrait ›", "🟢 Posti liberi · abbassa i prezzi o aumenta l’attrattiva ›", "🟢 Freie Plätze · Preise runter oder mehr Attraktivität ›"],
+  c_lluvia: ["☔ Llueve: solo se llenan las gradas con techo (nivel 4) ›", "☔ Raining: only roofed stands fill up (level 4) ›", "☔ Chovendo: só lotam as arquibancadas cobertas (nível 4) ›", "☔ Il pleut : seules les tribunes couvertes se remplissent (niveau 4) ›", "☔ Piove: si riempiono solo le tribune coperte (livello 4) ›", "☔ Regen: Nur überdachte Tribünen füllen sich (Stufe 4) ›"],
+  final: ["Final", "Full time", "Fim de jogo", "Fin du match", "Finale", "Abpfiff"],
+  e_gana: ["+{n} por partido", "+{n} per match", "+{n} por jogo", "+{n} par match", "+{n} a partita", "+{n} pro Spiel"],
+  e_gr0: ["Ahora no se nota: sobran asientos (sube antes el atractivo)", "No effect yet: seats are empty (raise the appeal first)", "Ainda não faz efeito: sobram assentos (aumente antes o atrativo)", "Pas d’effet pour l’instant : places vides (augmente d’abord l’attrait)", "Per ora nessun effetto: posti liberi (aumenta prima l’attrattiva)", "Noch keine Wirkung: Plätze frei (erst Attraktivität steigern)"],
+  dinT: ["¿De dónde sale el dinero?", "Where does the money come from?", "De onde vem o dinheiro?", "D’où vient l’argent ?", "Da dove arrivano i soldi?", "Woher kommt das Geld?"],
+  dinTxt: ["En un partido de liga quieren venir {d} y caben {c}: entran {a}. Cada uno paga:", "For a league match {d} want to come and {c} fit: {a} get in. Each one pays:", "Num jogo da liga {d} querem vir e cabem {c}: entram {a}. Cada um paga:", "Pour un match de championnat, {d} veulent venir et {c} peuvent entrer : {a} entrent. Chacun paie :", "In una partita di campionato vogliono venire in {d} e ne entrano {c}: ne entrano {a}. Ognuno paga:", "Bei einem Ligaspiel wollen {d} kommen, {c} passen rein: {a} kommen. Jeder zahlt:"],
+  d_ent: ["Entradas", "Tickets", "Ingressos", "Billets", "Biglietti", "Tickets"],
+  totalP: ["Total por partido", "Total per match", "Total por jogo", "Total par match", "Totale a partita", "Gesamt pro Spiel"],
+  multis: ["Precios: {p} · Prima por lleno ×{r} · Estrellas ×{e}", "Prices: {p} · Sell-out bonus ×{r} · Stars ×{e}", "Preços: {p} · Bônus de lotação ×{r} · Estrelas ×{e}", "Prix : {p} · Bonus complet ×{r} · Étoiles ×{e}", "Prezzi: {p} · Bonus tutto esaurito ×{r} · Stelle ×{e}", "Preise: {p} · Ausverkauft-Bonus ×{r} · Sterne ×{e}"],
+  misT: ["Misiones", "Missions", "Missões", "Missions", "Missioni", "Missionen"],
+  m_toq: ["Anima {n} veces", "Cheer {n} times", "Anime {n} vezes", "Encourage {n} fois", "Incita {n} volte", "Feuere {n}-mal an"],
+  m_lle: ["Llena el estadio en {n} partidos", "Sell out {n} matches", "Lote o estádio em {n} jogos", "Remplis le stade lors de {n} matchs", "Riempi lo stadio in {n} partite", "Fülle das Stadion in {n} Spielen"],
+  m_obr: ["Termina {n} obras", "Finish {n} builds", "Conclua {n} obras", "Termine {n} chantiers", "Completa {n} lavori", "Schließe {n} Bauten ab"],
+  m_dir: ["Coge un dirigible dorado", "Catch a golden blimp", "Pegue um dirigível dourado", "Attrape un dirigeable doré", "Prendi un dirigibile dorato", "Fang einen goldenen Zeppelin"],
+  m_rec: ["Recauda {n} en un partido", "Earn {n} in one match", "Arrecade {n} em um jogo", "Encaisse {n} en un match", "Incassa {n} in una partita", "Nimm {n} in einem Spiel ein"],
+  m_der: ["Llena el estadio en un derbi o una copa", "Sell out a derby or a cup match", "Lote o estádio num clássico ou jogo de copa", "Remplis le stade pour un derby ou un match de coupe", "Riempi lo stadio in un derby o una partita di coppa", "Fülle das Stadion bei einem Derby oder Pokalspiel"],
+  m_alt: ["Juega {n} partidos con precios altos", "Play {n} matches with high prices", "Jogue {n} partidas com preços altos", "Joue {n} matchs avec des prix élevés", "Gioca {n} partite con prezzi alti", "Spiele {n} Partien mit hohen Preisen"],
+  misHecha: ["¡Misión cumplida!", "Mission complete!", "Missão cumprida!", "Mission accomplie !", "Missione compiuta!", "Mission erfüllt!"],
+  misCada: ["Cada 10 misiones cumplidas: 🎁 +1 tikitexto", "Every 10 missions completed: 🎁 +1 tikitexto", "A cada 10 missões cumpridas: 🎁 +1 tikitexto", "Toutes les 10 missions accomplies : 🎁 +1 tikitexto", "Ogni 10 missioni compiute: 🎁 +1 tikitexto", "Alle 10 erfüllten Missionen: 🎁 +1 tikitexto"],
+  nuevoT: ["Estadio nuevo", "New stadium", "Estádio novo", "Nouveau stade", "Stadio nuovo", "Neues Stadion"],
+  nuevoTxt: ["Empiezas de cero en un estadio nuevo, pero ganas estrellas: cada ⭐ da +25 % de ingresos para siempre.", "You start from scratch in a new stadium, but earn stars: each ⭐ gives +25% income forever.", "Você recomeça do zero num estádio novo, mas ganha estrelas: cada ⭐ dá +25 % de receita para sempre.", "Tu repars de zéro dans un nouveau stade, mais tu gagnes des étoiles : chaque ⭐ donne +25 % de revenus pour toujours.", "Riparti da zero in uno stadio nuovo, ma guadagni stelle: ogni ⭐ dà +25% di entrate per sempre.", "Du fängst in einem neuen Stadion bei null an, bekommst aber Sterne: Jeder ⭐ bringt für immer +25 % Einnahmen."],
+  nuevoReq: ["Necesitas {n} de aforo (ahora {a})", "You need a capacity of {n} (now {a})", "Você precisa de {n} de capacidade (agora {a})", "Il te faut une capacité de {n} (actuellement {a})", "Ti serve una capienza di {n} (ora {a})", "Du brauchst {n} Plätze (jetzt {a})"],
+  nuevoBt: ["Estrenar estadio (+{n} ⭐)", "Open new stadium (+{n} ⭐)", "Inaugurar estádio (+{n} ⭐)", "Inaugurer le stade (+{n} ⭐)", "Inaugura lo stadio (+{n} ⭐)", "Neues Stadion eröffnen (+{n} ⭐)"],
+  nuevoSeg: ["¿Seguro? Toca otra vez", "Sure? Tap again", "Certeza? Toque de novo", "Sûr ? Touche encore", "Sicuro? Tocca di nuovo", "Sicher? Nochmal tippen"],
+  nuevoOk: ["¡Estadio nuevo!", "New stadium!", "Estádio novo!", "Nouveau stade !", "Stadio nuovo!", "Neues Stadion!"],
+  estrN: ["⭐ Estrellas: {n} (+{p} % de ingresos)", "⭐ Stars: {n} (+{p}% income)", "⭐ Estrelas: {n} (+{p} % de receita)", "⭐ Étoiles : {n} (+{p} % de revenus)", "⭐ Stelle: {n} (+{p}% di entrate)", "⭐ Sterne: {n} (+{p} % Einnahmen)"],
+  llenN: ["Partidos con lleno", "Sell-outs", "Jogos lotados", "Matchs à guichets fermés", "Partite col tutto esaurito", "Ausverkaufte Spiele"],
+  misN: ["Misiones cumplidas", "Missions completed", "Missões cumpridas", "Missions accomplies", "Missioni compiute", "Erfüllte Missionen"],
+  ayuda: ["¿Cómo funciona?", "How does it work?", "Como funciona?", "Comment ça marche ?", "Come funziona?", "Wie funktioniert es?"],
+  sig: ["Siguiente", "Next", "Próximo", "Suivant", "Avanti", "Weiter"],
+  aJugar: ["¡A jugar!", "Let’s play!", "Vamos jogar!", "C’est parti !", "Si gioca!", "Los geht’s!"],
+  ay1t: ["Gradas = aforo", "Stands = capacity", "Arquibancadas = capacidade", "Tribunes = capacité", "Tribune = capienza", "Tribünen = Kapazität"],
+  ay1: ["Cada grada añade asientos. El aforo es cuánta gente CABE en tu estadio.", "Each stand adds seats. Capacity is how many people FIT in your stadium.", "Cada arquibancada acrescenta assentos. A capacidade é quanta gente CABE no estádio.", "Chaque tribune ajoute des places. La capacité, c’est combien de personnes TIENNENT dans ton stade.", "Ogni tribuna aggiunge posti. La capienza è quante persone ENTRANO nel tuo stadio.", "Jede Tribüne bringt Plätze. Die Kapazität ist, wie viele Leute in dein Stadion PASSEN."],
+  ay2t: ["Atractivo = demanda", "Appeal = demand", "Atrativo = demanda", "Attrait = demande", "Attrattiva = domanda", "Attraktivität = Nachfrage"],
+  ay2: ["Césped, focos, marcador, pantallas y marketing hacen que más gente QUIERA venir.", "Pitch, floodlights, scoreboard, screens and marketing make more people WANT to come.", "Gramado, refletores, placar, telões e marketing fazem mais gente QUERER vir.", "Pelouse, projecteurs, tableau, écrans et marketing donnent ENVIE de venir à plus de monde.", "Prato, riflettori, tabellone, maxischermi e marketing fanno VOLER venire più gente.", "Rasen, Flutlicht, Anzeigetafel, Leinwände und Marketing sorgen dafür, dass mehr Leute kommen WOLLEN."],
+  ay3t: ["Cada partido cobras", "You get paid every match", "Você recebe a cada jogo", "Chaque match te rapporte", "Ogni partita incassi", "Jedes Spiel bringt Geld"],
+  ay3: ["Entra el número más pequeño: los que caben o los que quieren venir. Cada uno paga entrada + bar + tienda + aparcamiento.", "The smaller number gets in: those who fit or those who want to come. Each pays ticket + bar + shop + parking.", "Entra o menor número: os que cabem ou os que querem vir. Cada um paga ingresso + bar + loja + estacionamento.", "Le plus petit nombre entre : ceux qui tiennent ou ceux qui veulent venir. Chacun paie billet + buvette + boutique + parking.", "Entra il numero più piccolo: chi ci sta o chi vuole venire. Ognuno paga biglietto + bar + negozio + parcheggio.", "Es kommt die kleinere Zahl rein: wer Platz hat oder wer kommen will. Jeder zahlt Ticket + Imbiss + Fanshop + Parkplatz."],
+  ay4t: ["Los precios los pones tú", "You set the prices", "Você define os preços", "C’est toi qui fixes les prix", "I prezzi li decidi tu", "Die Preise bestimmst du"],
+  ay4: ["🎟️ Con − y + pones los precios del estadio (entrada, bar, tienda y aparcamiento). Si se llena y se queda gente fuera, súbelos. Si sobran asientos, bájalos: vendrá más gente.", "🎟️ Use − and + to set the stadium prices (ticket, bar, shop and parking). If it fills up and people are left outside, raise them. If seats are empty, lower them: more people will come.", "🎟️ Com − e + você define os preços do estádio (ingresso, bar, loja e estacionamento). Se lotar e ficar gente de fora, suba. Se sobrarem assentos, baixe: virá mais gente.", "🎟️ Avec − et + tu fixes les prix du stade (billet, buvette, boutique et parking). S’il est plein et que des gens restent dehors, monte-les. S’il reste des places, baisse-les : plus de monde viendra.", "🎟️ Con − e + decidi i prezzi dello stadio (biglietto, bar, negozio e parcheggio). Se è pieno e resta gente fuori, alzali. Se ci sono posti liberi, abbassali: verrà più gente.", "🎟️ Mit − und + legst du die Stadionpreise fest (Ticket, Imbiss, Fanshop, Parkplatz). Ist es voll und bleiben Leute draußen, erhöhe sie. Sind Plätze frei, senke sie: Dann kommen mehr Leute."],
+  ay5t: ["Partidos especiales y lluvia", "Special matches and rain", "Jogos especiais e chuva", "Matchs spéciaux et pluie", "Partite speciali e pioggia", "Besondere Spiele und Regen"],
+  ay5: ["🔥 Los derbis y 🏆 las copas atraen a mucha más gente. ☔ Con lluvia solo se llenan las gradas con techo (nivel 4 o más).", "🔥 Derbies and 🏆 cup matches draw far bigger crowds. ☔ When it rains only roofed stands fill up (level 4 or more).", "🔥 Clássicos e 🏆 jogos de copa atraem muito mais gente. ☔ Com chuva só lotam as arquibancadas cobertas (nível 4 ou mais).", "🔥 Les derbys et 🏆 les matchs de coupe attirent bien plus de monde. ☔ Sous la pluie, seules les tribunes couvertes se remplissent (niveau 4 ou plus).", "🔥 I derby e 🏆 le partite di coppa attirano molta più gente. ☔ Con la pioggia si riempiono solo le tribune coperte (livello 4 o più).", "🔥 Derbys und 🏆 Pokalspiele locken viel mehr Leute an. ☔ Bei Regen füllen sich nur überdachte Tribünen (ab Stufe 4)."],
+  ay6t: ["Misiones y estadio nuevo", "Missions and a new stadium", "Missões e estádio novo", "Missions et nouveau stade", "Missioni e stadio nuovo", "Missionen und neues Stadion"],
+  ay6: ["🎯 En Club tienes misiones con premio. ⭐ Con 20.000 de aforo puedes estrenar estadio: empiezas de cero, pero cada estrella da +25 % de ingresos para siempre.", "🎯 Club has missions with rewards. ⭐ With 20,000 capacity you can open a new stadium: you start over, but each star gives +25% income forever.", "🎯 Em Clube há missões com prêmio. ⭐ Com 20.000 de capacidade você pode inaugurar um estádio novo: recomeça do zero, mas cada estrela dá +25 % de receita para sempre.", "🎯 Dans Club, tu as des missions avec récompense. ⭐ Avec 20 000 places, tu peux inaugurer un nouveau stade : tu repars de zéro, mais chaque étoile donne +25 % de revenus pour toujours.", "🎯 In Club ci sono missioni con premio. ⭐ Con 20.000 di capienza puoi inaugurare uno stadio nuovo: riparti da zero, ma ogni stella dà +25% di entrate per sempre.", "🎯 Unter Verein gibt es Missionen mit Belohnung. ⭐ Mit 20.000 Plätzen kannst du ein neues Stadion eröffnen: Du fängst neu an, aber jeder Stern bringt für immer +25 % Einnahmen."],
+  entendido: ["Entendido", "Got it", "Entendi", "Compris", "Capito", "Verstanden"],
+  tip_lleno: ["¡Lleno total! Se han quedado {n} personas fuera. Sube los precios 🎟️ o amplía las gradas.", "Sold out! {n} people were left outside. Raise prices 🎟️ or expand the stands.", "Lotado! {n} pessoas ficaram de fora. Suba os preços 🎟️ ou amplie as arquibancadas.", "Complet ! {n} personnes sont restées dehors. Monte les prix 🎟️ ou agrandis les tribunes.", "Tutto esaurito! {n} persone sono rimaste fuori. Alza i prezzi 🎟️ o amplia le tribune.", "Ausverkauft! {n} Leute blieben draußen. Erhöhe die Preise 🎟️ oder baue die Tribünen aus."],
+  tip_vacia: ["Hay muchos asientos vacíos: baja los precios 🎟️ o mejora el atractivo (césped, focos, marketing…).", "Lots of empty seats: lower prices 🎟️ or improve the appeal (pitch, floodlights, marketing…).", "Muitos assentos vazios: baixe os preços 🎟️ ou melhore o atrativo (gramado, refletores, marketing…).", "Beaucoup de places vides : baisse les prix 🎟️ ou améliore l’attrait (pelouse, projecteurs, marketing…).", "Molti posti vuoti: abbassa i prezzi 🎟️ o migliora l’attrattiva (prato, riflettori, marketing…).", "Viele leere Plätze: Senke die Preise 🎟️ oder steigere die Attraktivität (Rasen, Flutlicht, Marketing…)."],
+  tip_lluvia: ["☔ Llueve: hoy solo se llenan las gradas con techo. Las gradas tienen techo desde el nivel 4.", "☔ It’s raining: today only roofed stands fill up. Stands get a roof from level 4.", "☔ Está chovendo: hoje só lotam as arquibancadas cobertas. Elas ganham cobertura a partir do nível 4.", "☔ Il pleut : aujourd’hui, seules les tribunes couvertes se remplissent. Les tribunes ont un toit dès le niveau 4.", "☔ Piove: oggi si riempiono solo le tribune coperte. Le tribune hanno il tetto dal livello 4.", "☔ Es regnet: Heute füllen sich nur überdachte Tribünen. Ab Stufe 4 haben Tribünen ein Dach."],
+  tip_derbi: ["🔥 ¡Derbi! Hoy quiere venir mucha más gente de lo normal: buen día para subir los precios.", "🔥 Derby! Far more people want to come today: a good day to raise prices.", "🔥 Clássico! Hoje muito mais gente quer vir: bom dia para subir os preços.", "🔥 Derby ! Bien plus de monde veut venir aujourd’hui : bon jour pour monter les prix.", "🔥 Derby! Oggi vuole venire molta più gente del solito: buon giorno per alzare i prezzi.", "🔥 Derby! Heute wollen viel mehr Leute kommen: ein guter Tag, um die Preise zu erhöhen."],
+  tip_copa: ["🏆 ¡Partido de copa! La demanda se dispara: cuanto más aforo, más recaudas.", "🏆 Cup match! Demand soars: the more capacity, the more you earn.", "🏆 Jogo de copa! A demanda dispara: quanto mais capacidade, mais você arrecada.", "🏆 Match de coupe ! La demande explose : plus tu as de places, plus tu encaisses.", "🏆 Partita di coppa! La domanda vola: più capienza hai, più incassi.", "🏆 Pokalspiel! Die Nachfrage explodiert: Je mehr Plätze, desto mehr Einnahmen."],
+  tip_nuevo: ["⭐ ¡Ya puedes estrenar un estadio nuevo! Míralo en Club.", "⭐ You can now open a new stadium! Check it in Club.", "⭐ Já pode inaugurar um estádio novo! Veja em Clube.", "⭐ Tu peux maintenant inaugurer un nouveau stade ! Regarde dans Club.", "⭐ Ora puoi inaugurare uno stadio nuovo! Guarda in Club.", "⭐ Du kannst jetzt ein neues Stadion eröffnen! Schau unter Verein."],
+  tip_mis: ["🎯 ¡Misión cumplida! Cobra el premio en Club.", "🎯 Mission complete! Collect the reward in Club.", "🎯 Missão cumprida! Receba o prêmio em Clube.", "🎯 Mission accomplie ! Récupère la récompense dans Club.", "🎯 Missione compiuta! Ritira il premio in Club.", "🎯 Mission erfüllt! Hol dir die Belohnung unter Verein."],
 };
+/* rivales inventados (ningún club real) */
+const RIVALES = ["Atlético Ribera", "Deportivo Faro", "Unión Sierra", "Real Valle", "Sporting Puerto", "CD Molinos", "Racing Brisa", "Club Olivar", "Atlético Bahía", "Unión Campiña", "Deportivo Alcor", "CF Colinas"];
+const DERBI_R = "Racing Ciudad";
+const MIS_K = ["toq", "lle", "obr", "dir", "rec", "der", "alt"];
 const PAL = ["#e5484d", "#3b7bff", "#2fbf71", "#ffc83d"];                     // sur, norte, este, oeste
 const SUELO = ["sur", "norte", "este", "oeste"];
 const PIEL = ["#f5d0a9", "#e8b988", "#c98f5f", "#8d5a3a", "#f1c27d"];
@@ -118,13 +189,16 @@ export function crear(api, raiz, X) {
   const nuevo = !S.v;
   if (nuevo) Object.assign(S, { v: 1, hv: 2, mon: 40, n: {}, ob: {}, tq: 0, ul: 0, mp: 0, rec: 0, ct: 0, af: E.CAP0, hint: 0, mus: true, st: { toq: 0, dir: 0 }, t: Date.now() });
   S.n = S.n || {}; S.ob = S.ob || {}; S.st = S.st || { toq: 0, dir: 0 };
+  for (const k of ["lle", "obr", "der", "alt"]) S.st[k] = S.st[k] || 0;
+  S.pp = S.pp || 0; S.es = S.es || 0; S.mi = S.mi || 0; S.tips = S.tips || {}; S.mis = Array.isArray(S.mis) ? S.mis : [];
   if (S.hv !== 2) { S.hint = (S.hint >= 3 || S.mp > 3) ? 7 : 0; S.hv = 2; }   // guía nueva con flechas
   const ahoraS = () => Date.now() / 1000;
   avanza(S, ahoraS());                                         // obras que terminaron mientras no estabas
 
   /* ───── sesión ───── */
   const R = { cic: 0, fin: false, abierto: true, last: 0, raf: 0, sheet: null, monVis: S.mon, hud: 0, combo: 0, comboT: 0, tapT: 0, sh: 0, dir: null, dirT: 25 + Math.random() * 15, chk: 0, score: [0, 0], golT: 6, golPend: null, bob: { sur: 0, norte: 0, este: 0, oeste: 0 }, nPop: 0, tCoin: 0, cT: 0, acum: 0, flash: 0, tt: 0, cache: null, ckey: "", guiaK: "" };
-  const parts = [], textos = [], monedas = [], aros = [], gente = [], jug = [];
+  const parts = [], textos = [], monedas = [], aros = [], gente = [], jug = [], gotas = [];
+  R.ctx = { tipo: "liga", lluvia: false, rival: RIVALES[0] }; R.prox = null; R.pr = partido(S, R.ctx);
   for (let i = 0; i < 22; i++) { const eq = i < 11 ? 0 : 1, k = i % 11; jug.push({ x: 0, y: 0, vx: 0, vy: 1, sp: 0, ph: Math.random() * 6, eq, k, hx: 0, hy: 0, piel: PIEL[Math.floor(hash(i, 3, 1) * 5)], pelo: PELO[Math.floor(hash(i, 4, 2) * 6)], lean: 0 }); }
   const arb = { x: 0, y: 0, vx: 0, vy: 1, sp: 0, ph: 0, eq: 2, k: 0, piel: PIEL[1], pelo: PELO[3], lean: 0 };
   const bola = { x: 0, y: 0, z: 0, rot: 0 };
@@ -137,17 +211,18 @@ export function crear(api, raiz, X) {
     '<header class="cn-top">' +
       '<button type="button" class="cn-ic" data-es="salir" aria-label="' + t("cerrar") + '">✕</button>' +
       '<div class="cn-mon" aria-live="off"><span class="cn-moneda" aria-hidden="true"></span><b data-es-mon>0</b><small data-es-ps></small></div>' +
-      '<button type="button" class="cn-ic" data-es="musica" aria-label="' + t("musica") + '" aria-pressed="true">♫</button>' +
+      '<div class="es-ics"><button type="button" class="cn-ic" data-es="ayuda" aria-label="' + t("ayuda") + '">?</button><button type="button" class="cn-ic" data-es="musica" aria-label="' + t("musica") + '" aria-pressed="true">♫</button></div>' +
     '</header>' +
     '<div class="es-info"><div class="es-cat"><span class="es-cat__ico" aria-hidden="true">🏟️</span><div><b data-es-cat></b><small data-es-aforo></small></div></div>' +
       '<div class="es-dia"><small data-es-dia></small><span class="cn-prog"><i data-es-prog></i></span></div></div>' +
     '<div class="es-med"><div class="es-med__t"><span data-es-pub></span><em data-es-pct></em></div><div class="es-med__bar"><i data-es-bar></i><s data-es-dem></s></div></div>' +
-    '<button type="button" class="es-consejo" data-es="construir" data-es-con></button>' +
-    '<div class="cn-zona"><canvas class="cn-cv" aria-label="Estadio"></canvas><div class="cn-boost" data-es-combo hidden></div></div>' +
+    '<div class="es-fila"><button type="button" class="es-consejo" data-es="construir" data-es-con></button>' +
+      '<div class="es-pr" role="group" aria-label="' + t("entradaL") + '"><button type="button" data-es="pp-" aria-label="−">−</button><span><small>🎟️ ' + t("entradaL") + '</small><b data-es-ppn></b></span><button type="button" data-es="pp+" aria-label="+">+</button></div></div>' +
+    '<div class="cn-zona"><canvas class="cn-cv" aria-label="Estadio"></canvas><div class="cn-boost" data-es-combo hidden></div><div class="es-parte" data-es-parte hidden></div><div class="es-tip" data-es-tip hidden><p data-es-tipt></p><button type="button" data-es="tip-x">' + t("entendido") + '</button></div></div>' +
     '<footer class="cn-bot">' +
       '<button type="button" class="cn-lado es-lado" data-es="construir"><span aria-hidden="true">🏗️</span>' + t("construir") + '<i class="cn-punto" data-es-pc hidden></i></button>' +
       '<button type="button" class="cn-fichar" data-es="animar"><b>' + t("animar") + '</b><span data-es-val></span></button>' +
-      '<button type="button" class="cn-lado es-lado" data-es="hitos"><span aria-hidden="true">🏆</span>' + t("hitos") + '</button>' +
+      '<button type="button" class="cn-lado es-lado" data-es="club"><span aria-hidden="true">🏆</span>' + t("club") + '<i class="cn-punto" data-es-mc hidden></i></button>' +
     '</footer>' +
     '<div class="cn-hoja" data-es-hoja hidden><div class="cn-hoja__caja"><header><h2 data-es-ht></h2><button type="button" class="cn-ic" data-es="hoja-x" aria-label="' + t("cerrar") + '">✕</button></header><div data-es-hc></div></div></div>' +
     '<div class="cn-capa" data-es-capa hidden></div><div class="cn-toast" data-es-toast hidden></div>' +
@@ -159,7 +234,8 @@ export function crear(api, raiz, X) {
   const el = { mon: $("[data-es-mon]"), ps: $("[data-es-ps]"), cat: $("[data-es-cat]"), aforo: $("[data-es-aforo]"), dia: $("[data-es-dia]"), prog: $("[data-es-prog]"), con: $("[data-es-con]"),
     pub: $("[data-es-pub]"), pct: $("[data-es-pct]"), bar: $("[data-es-bar]"), dem: $("[data-es-dem]"), med: $(".es-med"),
     combo: $("[data-es-combo]"), val: $("[data-es-val]"), pc: $("[data-es-pc]"), hoja: $("[data-es-hoja]"), ht: $("[data-es-ht]"), hc: $("[data-es-hc]"),
-    capa: $("[data-es-capa]"), toast: $("[data-es-toast]"), mus: $("[data-es=musica]"), animar: $("[data-es=animar]"), construir: $(".es-lado[data-es=construir]"), flecha: $("[data-es-flecha]"), burb: $("[data-es-burb]") };
+    capa: $("[data-es-capa]"), toast: $("[data-es-toast]"), mus: $("[data-es=musica]"), animar: $("[data-es=animar]"), construir: $(".es-lado[data-es=construir]"), flecha: $("[data-es-flecha]"), burb: $("[data-es-burb]"),
+    ppn: $("[data-es-ppn]"), mc: $("[data-es-mc]"), parte: $("[data-es-parte]"), tip: $("[data-es-tip]"), tipt: $("[data-es-tipt]"), club: $(".es-lado[data-es=club]") };
 
   /* ───── medidas ───── */
   const M = { W: 0, H: 0, dpr: 1, sx0: 0, sy0: 0, sx1: 0, sy1: 0, px0: 0, py0: 0, px1: 0, py1: 0, pw: 0, ph: 0, tH: 0, tV: 0, mt: 0, esc: 1, sl: {}, plots: {} };
@@ -215,7 +291,7 @@ export function crear(api, raiz, X) {
   }
 
   /* ───── lógica ───── */
-  const despues = (id) => { const S2 = { n: Object.assign({}, S.n), tq: S.tq, ul: S.ul }; if (id === "tq") S2.tq++; else if (id === "ul") S2.ul++; else S2.n[id] = lv(S, id) + 1; return S2; };
+  const despues = (id) => { const S2 = { n: Object.assign({}, S.n), tq: S.tq, ul: S.ul, pp: S.pp, es: S.es }; if (id === "tq") S2.tq++; else if (id === "ul") S2.ul++; else S2.n[id] = lv(S, id) + 1; return S2; };
   function terminadas(lista) {
     if (!lista.length) return;
     lista.forEach((id) => {
@@ -223,7 +299,8 @@ export function crear(api, raiz, X) {
       banner(t("listo"), nombre(id) + " · " + t("nivel", { n: nv }), "#ffd23a");
       if (SUELO.indexOf(id) >= 0) { const p = puerta(id); confeti(p.gx, p.gy, 40, 90); } else confeti(M.W / 2, M.H * 0.35, 30, 120);
     });
-    R.cache = null; comprobarCat(); guarda();
+    S.st.obr += lista.length;
+    R.cache = null; comprobarCat(); R.pr = partido(S, R.ctx); guarda();
   }
   function comprobarCat() {
     S.af = cap(S);
@@ -234,10 +311,110 @@ export function crear(api, raiz, X) {
       banner(catN(k), t("catSube") + (k >= 3 ? " · " + t("tiki") : ""), "#ff8a3d");
     }
   }
+  /* ───── partidos: rival, tipo (amistoso, liga, derbi, copa) y clima ───── */
+  function sorteaPartido() {
+    if (S.hint < 7) return { tipo: "liga", lluvia: false, rival: RIVALES[S.mp % RIVALES.length] };   // durante la guía, partidos normales
+    let x = Math.random(), tipo = "liga";
+    for (const k of Object.keys(TIPOS)) { x -= TIPOS[k].w; if (x < 0) { tipo = k; break; } }
+    return { tipo, lluvia: Math.random() < 0.2, rival: tipo === "derbi" ? DERBI_R : RIVALES[Math.floor(Math.random() * RIVALES.length)] };
+  }
+  const tipoTxt = (c) => TIPOS[c.tipo].ico + " " + t("t_" + c.tipo) + (c.lluvia ? " ☔" : "");
   function empiezaPartido() {
     R.fin = false; R.score = [0, 0]; R.golT = 4 + Math.random() * 4; R.acum = 0; R.golPend = null;
+    R.ctx = R.prox || sorteaPartido(); R.prox = sorteaPartido(); R.pr = partido(S, R.ctx);
     au.silbato();
     saque(Math.random() < 0.5 ? 0 : 1);
+    if (R.ctx.tipo === "derbi" || R.ctx.tipo === "copa") { banner(tipoTxt(R.ctx), "vs " + R.ctx.rival, R.ctx.tipo === "copa" ? "#ffd23a" : "#ff4b4b"); if (R.ctx.tipo === "copa") confeti(M.W / 2, M.H * 0.3, 40, M.W * 0.6); tip("tip_" + R.ctx.tipo); }
+    if (R.ctx.lluvia && R.pr.cub < 1) tip("tip_lluvia");
+  }
+  function finPartido() {
+    R.fin = true; S.mp++; au.pita();
+    const P = R.pr;
+    if (P.lleno) { S.st.lle++; if (R.ctx.tipo === "derbi" || R.ctx.tipo === "copa") S.st.der++; }
+    if ((S.pp || 0) > 0) S.st.alt++;
+    S.mis.forEach((m) => { if (m.k === "rec") m.v = Math.max(m.v || 0, R.acum); });
+    parte();
+    if (R.acum > 0) { au.ovacion(0.8); guarda(); }
+    if (P.lleno && P.fuera >= 1 && !R.ctx.lluvia) tip("tip_lleno", { n: fmt(P.fuera) });
+    else if (S.mp > 6 && P.asis < P.cap * 0.55 && !R.ctx.lluvia) tip("tip_vacia");
+  }
+  /* parte del partido: marcador, público y de dónde ha salido el dinero */
+  let parteT = 0;
+  function parte() {
+    if (R.sheet || !el.capa.hidden) return;
+    const P = R.pr, k = P.total > 0 ? R.acum / P.total : 0, c = R.ctx;
+    const it = (ic, v) => '<span><i aria-hidden="true">' + ic + "</i>" + fmt(v * k) + "</span>";
+    el.parte.innerHTML = '<small class="es-parte__tipo" data-k="' + c.tipo + '">' + tipoTxt(c) + " · " + t("final") + "</small>" +
+      '<b class="es-parte__res">' + t("tuEq") + " <em>" + R.score[0] + " - " + R.score[1] + "</em> " + c.rival + "</b>" +
+      '<p class="es-parte__pub">👥 ' + fmt(P.asis) + " / " + fmt(P.cap) + (P.lleno ? ' <strong>' + t("lleno") + "</strong>" : "") + "</p>" +
+      '<p class="es-parte__des">' + it("🎟️", P.ent) + it("🍺", P.bar) + it("🧣", P.tienda) + it("🅿️", P.parking) + "</p>" +
+      '<p class="es-parte__tot"><span class="cn-moneda cn-moneda--s"></span>+' + fmt(R.acum) + "</p>";
+    el.parte.hidden = false; el.parte.classList.remove("es-parte--sal"); void el.parte.offsetWidth; el.parte.classList.add("es-parte--sal");
+    clearTimeout(parteT); parteT = setTimeout(() => { el.parte.hidden = true; }, 3800);
+  }
+  /* consejos que salen una sola vez, la primera vez que pasa algo */
+  let tipT = 0;
+  function tip(k, v) {
+    if (S.hint < 7 || S.tips[k] || !el.capa.hidden || R.sheet) return;
+    S.tips[k] = 1; el.tipt.textContent = t(k, v); el.tip.hidden = false; au.mejora();
+    clearTimeout(tipT); tipT = setTimeout(() => { el.tip.hidden = true; }, 8000);
+  }
+  /* ───── misiones ───── */
+  function misObj(k) {
+    const d = Math.min(12, S.mi || 0);
+    if (k === "toq") return 30 + 10 * d;
+    if (k === "lle") return 2 + Math.floor(d / 4);
+    if (k === "obr") return 1 + Math.floor(d / 5);
+    if (k === "alt") return 3;
+    if (k === "rec") return Math.max(50, Math.round(porPartido(S) * 1.5));
+    return 1;
+  }
+  const misCont = (k) => (k === "toq" ? S.st.toq : k === "dir" ? S.st.dir : S.st[k] || 0);
+  const misProg = (m) => (m.k === "rec" ? m.v || 0 : misCont(m.k) - m.b);
+  const misOk = (m) => misProg(m) >= m.o;
+  function nuevaMision() {
+    const act = S.mis.map((m) => m.k);
+    let pool = MIS_K.filter((k) => act.indexOf(k) < 0);
+    if (S.hint < 7) pool = pool.filter((k) => k === "toq" || k === "lle" || k === "obr" || k === "dir");
+    const k = pool[Math.floor(Math.random() * pool.length)] || "toq";
+    return { k, o: misObj(k), b: misCont(k), v: 0, r: Math.max(60, Math.round(porSeg(S) * (40 + 10 * Math.min(8, S.mi || 0)))) };
+  }
+  while (S.mis.length < 3) S.mis.push(nuevaMision());
+  const misTxt = (m) => t("m_" + m.k, { n: m.k === "rec" ? fmt(m.o) : m.o });
+  function reclamar(i) {
+    const m = S.mis[i]; if (!m || !misOk(m)) return false;
+    S.mon += m.r; S.rec += m.r; S.mi++;
+    au.record(); confeti(M.W / 2, M.H * 0.35, 50, M.W * 0.5); textoF(M.W / 2, M.H * 0.4, "+" + fmt(m.r), "#ffe066", 1.5);
+    let sub = "+" + fmt(m.r);
+    if (S.mi % 10 === 0) { try { api.tiki(); } catch (e) { /* sin tikitexto */ } sub += " · " + t("tiki"); }
+    banner(t("misHecha"), sub, "#38e07b");
+    S.mis[i] = nuevaMision(); R.hud = 1; guarda(); firmaAnt = ""; refrescaHoja(true); pintaHud();
+    return true;
+  }
+  function avisaMisiones() {
+    S.mis.forEach((m) => { if (!m.av && misOk(m)) { m.av = 1; toast("🎯 " + t("misHecha") + " · " + misTxt(m), "ok"); tip("tip_mis"); } });
+  }
+  /* ───── estadio nuevo (empezar de cero a cambio de estrellas) ───── */
+  let confNuevo = 0;
+  function nuevoEstadio(seguro) {
+    const n = estrellasGana(S); if (!n) return false;
+    if (!seguro && performance.now() - confNuevo > 4000) { confNuevo = performance.now(); firmaAnt = ""; refrescaHoja(true); return false; }
+    confNuevo = 0;
+    S.es += n; S.ne = (S.ne || 0) + 1; S.n = {}; S.ob = {}; S.tq = 0; S.ul = 0; S.pp = 0; S.mon = 40 + 300 * S.es; S.af = cap(S);
+    if (S.ne === 1) { try { api.tiki(); } catch (e) { /* sin tikitexto */ } }
+    S.mis = []; while (S.mis.length < 3) S.mis.push(nuevaMision());
+    R.cache = null; R.pr = partido(S, R.ctx); cierraHoja(); au.record();
+    confeti(M.W / 2, M.H * 0.3, 90, M.W * 0.7); banner(t("nuevoOk"), "+" + n + " ⭐" + (S.ne === 1 ? " · " + t("tiki") : ""), "#ffd23a");
+    pintaHud(); guarda(); return true;
+  }
+  /* ───── ayuda: 6 tarjetas que explican el juego ───── */
+  const AY = ["🏟️", "✨", "💰", "🎟️", "🔥", "⭐"];
+  function ayuda(i) {
+    i = i || 0; R.ay = i;
+    let pts = ""; for (let k = 0; k < AY.length; k++) pts += '<i class="' + (k === i ? "on" : "") + '"></i>';
+    el.capa.innerHTML = '<div class="cn-modal es-ay"><div class="es-ay__ico" aria-hidden="true">' + AY[i] + '</div><small class="es-ay__n">' + t("ayuda") + " · " + (i + 1) + "/" + AY.length + '</small><h2>' + t("ay" + (i + 1) + "t") + "</h2><p>" + t("ay" + (i + 1)) + '</p><div class="es-ay__pts" aria-hidden="true">' + pts + "</div>" +
+      '<button type="button" class="cn-bt" data-es="' + (i < AY.length - 1 ? "ay-sig" : "ay-fin") + '">' + (i < AY.length - 1 ? t("sig") + " ›" : t("aJugar")) + "</button></div>";
+    el.capa.hidden = false; el.flecha.hidden = true;
   }
   const PX = (nx) => M.px0 + 6 + nx * (M.pw - 12), PY = (ny) => M.py0 + 6 + ny * (M.ph - 12);
   function reposo(q) {
@@ -662,8 +839,20 @@ export function crear(api, raiz, X) {
     g.fillStyle = "#7a3b00"; g.fillRect(-8, 14, 16, 6); g.restore();
     g.save(); g.translate(d.x, d.y + Math.sin(d.t * 2 + d.ph) * 4); g.fillStyle = "#7a3b00"; g.font = "900 11px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TIKI", 0, 0); g.restore();
   }
+  /* lluvia: gotas en diagonal y el cielo algo más oscuro (los partidos con ☔) */
+  function lluvia(dt, k) {
+    if (!gotas.length) for (let i = 0; i < 140; i++) gotas.push({ x: Math.random() * M.W, y: Math.random() * M.H, l: 7 + Math.random() * 8, v: 420 + Math.random() * 220 });
+    g.fillStyle = "rgba(14,22,48," + (0.2 * k) + ")"; g.fillRect(-10, -10, M.W + 20, M.H + 20);
+    g.strokeStyle = "rgba(190,210,255," + (0.5 * k) + ")"; g.lineWidth = 1.1; g.beginPath();
+    const mov = reducido ? 0 : dt;
+    for (const d of gotas) {
+      d.y += d.v * mov; d.x -= d.v * 0.25 * mov; if (d.y > M.H + 10) { d.y = -10; d.x = Math.random() * (M.W + 60); } if (d.x < -20) d.x += M.W + 40;
+      g.moveTo(d.x, d.y); g.lineTo(d.x + d.l * 0.25, d.y - d.l);
+    }
+    g.stroke();
+  }
   function dibuja(ts, dt) {
-    const A = asistencia(S), CP = cap(S), enPartido = R.cic < E.PARTIDO;
+    const A = R.pr.asis, CP = cap(S), enPartido = R.cic < E.PARTIDO;
     const t0 = R.cic, ramp = enPartido ? Math.min(1, t0 / 5) : Math.max(0, 1 - (t0 - E.PARTIDO) / 3);
     const occ = Math.min(1, A / CP) * ramp, ob = Math.round(occ * 16) / 16;
     const clave = M.W + "x" + M.H + "|" + JSON.stringify(S.n) + "|" + Object.keys(S.ob).join() + "|" + ob;
@@ -698,6 +887,7 @@ export function crear(api, raiz, X) {
         g.fillStyle = "#aeb6d8"; g.fillRect(fx - 1.5, fy - 1.5, 3, 3); g.fillStyle = "#fff6c0"; g.beginPath(); g.arc(fx, fy, 4.8, 0, 6.283); g.fill(); g.fillStyle = "rgba(255,246,192,.28)"; g.beginPath(); g.arc(fx, fy, 9, 0, 6.283); g.fill();
       });
     }
+    if (R.ctx.lluvia && (enPartido || ramp > 0)) lluvia(dt, enPartido ? Math.min(1, R.cic / 1.5) : ramp);
     if (R.dir) dibujaDirigible(R.dir);
     for (const p of parts) {
       g.globalAlpha = Math.max(0, 1 - p.t / p.vida); g.fillStyle = p.col;
@@ -758,15 +948,21 @@ export function crear(api, raiz, X) {
   /* ───── interfaz ───── */
   function pintaHud() {
     el.ps.textContent = "+" + fmt(porSeg(S)) + "/s";
-    const k = catDe(S), A = Math.round(asistencia(S)), CP = cap(S), dem = demanda(S), lleno = dem >= CP;
-    el.cat.textContent = catN(k);
+    const P = R.pr, k = catDe(S), A = Math.round(P.asis), CP = cap(S), dem = P.dem, lleno = P.lleno;
+    el.cat.textContent = catN(k) + (S.es ? " " + "⭐".repeat(Math.min(5, S.es)) + (S.es > 5 ? "+" : "") : "");
     el.aforo.textContent = t("aforo") + " " + fmt(CP);
+    const enP = R.cic < E.PARTIDO, c = enP ? R.ctx : (R.prox || R.ctx);
+    const dTxt = enP ? tipoTxt(c) + " · vs " + c.rival : t("prox", { x: tipoTxt(c) }); if (el.dia.textContent !== dTxt) el.dia.textContent = dTxt;
     el.pub.textContent = "👥 " + t("asist") + " " + fmt(A);
     el.pct.textContent = lleno ? t("lleno") : Math.round(A / CP * 100) + " %";
     el.bar.style.width = Math.min(100, A / CP * 100) + "%"; el.dem.style.left = Math.min(100, dem / CP * 100) + "%";
     el.med.dataset.k = lleno ? "llena" : "vacia";
-    el.con.textContent = lleno ? t("c_llena") : t("c_vacia");
-    el.con.dataset.k = lleno ? "llena" : "vacia";
+    const llueve = P.lluvia && P.cub < 1;
+    el.con.textContent = llueve ? t("c_lluvia") : lleno ? t("c_llena2", { n: fmt(P.fuera) }) : t("c_vacia2");
+    el.con.dataset.k = llueve ? "lluvia" : lleno ? "llena" : "vacia";
+    const ip = 2 + (S.pp || 0); el.ppn.textContent = t("pp" + ip); el.ppn.parentNode.parentNode.dataset.k = ip;
+    w.querySelector("[data-es='pp-']").disabled = ip <= 0; w.querySelector("[data-es='pp+']").disabled = ip >= 4;
+    const mc = S.mis.filter(misOk).length; el.mc.hidden = !mc; el.mc.textContent = mc;
     el.val.textContent = "+" + fmt(valorToque(S) + 0.2);
     el.mus.setAttribute("aria-pressed", S.mus ? "true" : "false"); el.mus.classList.toggle("cn-ic--off", !S.mus);
     let pc = 0; for (const id of ORDEN.concat(["tq", "ul"])) if (disponible(S, id) && S.mon >= precio(S, id)) pc++;
@@ -776,9 +972,11 @@ export function crear(api, raiz, X) {
   /* guía de la primera vez: una flecha que señala el botón exacto */
   let pulsado = null, guiaScroll = -1;
   function quitaPulso() { if (pulsado) { pulsado.classList.remove("es-pulso"); pulsado = null; } }
+  /* al acabar la guía (o la primera vez tras esta versión), la ayuda se abre sola una vez */
+  function ayudaUnaVez() { if (S.ay || R.ayT || !el.capa.hidden || R.sheet) return; R.ayT = setTimeout(() => { R.ayT = 0; if (!S.ay && el.capa.hidden && R.abierto && !R.sheet) { S.ay = 1; ayuda(0); } }, 900); }
   function guia() {
     const abierta = R.sheet === "construir", hay = !el.capa.hidden;
-    if (S.hint >= 7) { if (!el.flecha.hidden) el.flecha.hidden = true; quitaPulso(); return; }
+    if (S.hint >= 7) { if (!el.flecha.hidden) el.flecha.hidden = true; quitaPulso(); ayudaUnaVez(); return; }
     if (S.hint === 0 && S.st.toq >= 3) S.hint = 1;
     if (S.hint === 1 && abierta) S.hint = 2;
     if (S.hint <= 2 && (lv(S, "sur") > 0 || S.ob.sur)) S.hint = 3;
@@ -786,7 +984,7 @@ export function crear(api, raiz, X) {
     if (S.hint === 4 && lv(S, "sur") > 0) S.hint = 5;
     if (S.hint === 5 && abierta) S.hint = 6;
     if (S.hint >= 4 && S.tq > 0) S.hint = 7;
-    if (S.hint >= 7) { el.flecha.hidden = true; quitaPulso(); return; }
+    if (S.hint >= 7) { el.flecha.hidden = true; quitaPulso(); ayudaUnaVez(); return; }
     const sel = {
       0: [el.animar, "h1"], 1: [el.construir, "h2"],
       2: [abierta ? $("[data-es-up=sur]") : el.construir, abierta ? "h3" : "h2"],
@@ -809,7 +1007,11 @@ export function crear(api, raiz, X) {
   }
   const REQ = (id) => Object.keys(ITEMS[id].req).filter((k) => lv(S, k) < ITEMS[id].req[k]).map((k) => t("reqn", { i: nombre(k), n: ITEMS[id].req[k] })).join(", ");
   function efecto(id) {
-    const S2 = despues(id);
+    const S2 = despues(id), g0 = porPartido(S), g1 = porPartido(S2), gana = g1 - g0;
+    const extra = gana > g0 * 0.01 && gana >= 0.5 ? ' · <strong class="es-gana">' + t("e_gana", { n: fmt(gana) }) + "</strong>" : SUELO.indexOf(id) >= 0 ? '<br><span class="es-gr0">' + t("e_gr0") + "</span>" : "";
+    return efecto0(id, S2) + extra;
+  }
+  function efecto0(id, S2) {
     if (SUELO.indexOf(id) >= 0) return t("e_aforo", { a: fmt(cap(S)), b: fmt(cap(S2)) });
     if (ITEMS[id] && ITEMS[id].fan) return t("e_fan", { a: num(ITEMS[id].fan[lv(S, id)]), b: num(ITEMS[id].fan[lv(S, id) + 1]) });
     if (ITEMS[id] && ITEMS[id].mult) return t("e_dem", { a: num(atractivo(S)), b: num(atractivo(S2)) });
@@ -818,12 +1020,12 @@ export function crear(api, raiz, X) {
   }
   function firmaHoja() {
     if (R.sheet === "construir") return ORDEN.concat(["tq", "ul"]).map((id) => nivelDe(S, id) + (disponible(S, id) ? "o" : "x") + (enObra(S, id) ? "w" : "") + (S.mon >= precio(S, id) ? "1" : "0")).join("|");
-    if (R.sheet === "hitos") return catDe(S) + ":" + S.mp;
+    if (R.sheet === "club") return [catDe(S), S.mp, S.es, S.pp, cap(S) >= NUEVO_MIN, confNuevo > 0, S.mis.map((m) => m.k + misProg(m) + "/" + m.o).join(","), ORDEN.map((id) => lv(S, id)).join(""), S.tq].join("|");
     return "";
   }
   let firmaAnt = "";
-  function refrescaHoja(fuerza) { if (!R.sheet) return; const f = firmaHoja(); if (fuerza || f !== firmaAnt) { firmaAnt = f; if (R.sheet === "construir") hojaConstruir(); else hojaHitos(); } }
-  function abreHoja(c, foco) { R.sheet = c; el.hoja.hidden = false; firmaAnt = firmaHoja(); if (c === "construir") hojaConstruir(); else hojaHitos(); if (foco) { const b = el.hc.querySelector('[data-es-up="' + foco + '"]'); if (b) try { b.scrollIntoView({ block: "center" }); } catch (e) { /* sin scroll */ } } guia(); }
+  function refrescaHoja(fuerza) { if (!R.sheet) return; const f = firmaHoja(); if (fuerza || f !== firmaAnt) { firmaAnt = f; if (R.sheet === "construir") hojaConstruir(); else hojaClub(); } }
+  function abreHoja(c, foco) { R.sheet = c; el.hoja.hidden = false; el.parte.hidden = true; el.tip.hidden = true; firmaAnt = firmaHoja(); if (c === "construir") hojaConstruir(); else hojaClub(); if (foco) { const b = el.hc.querySelector('[data-es-up="' + foco + '"]'); if (b) try { b.scrollIntoView({ block: "center" }); } catch (e) { /* sin scroll */ } } guia(); }
   function cierraHoja() { R.sheet = null; el.hoja.hidden = true; guia(); }
   const COL_ITEM = { sur: PAL[0], norte: PAL[1], este: PAL[2], oeste: PAL[3], bar: "#c9732a", tienda: "#6a4fe0", parking: "#4a5373", cesped: "#27a64d", focos: "#e0c030", marcador: "#e0483d", pantallas: "#19a7ff", marketing: "#ff4f9a", tq: "#ffb13a", ul: "#8f5bff" };
   function mejorCompra() {
@@ -860,16 +1062,39 @@ export function crear(api, raiz, X) {
     }
     el.hc.innerHTML = h;
   }
-  function hojaHitos() {
-    el.ht.textContent = t("hitosT");
-    const k = catDe(S);
-    let h = '<ul class="cn-lista">';
+  function hojaClub() {
+    el.ht.textContent = t("club");
+    const k = catDe(S), B = partido(S, { tipo: "liga" }), ip = 2 + (S.pp || 0);
+    const SEC = [["mis", t("misT")], ["din", t("dinT")], ["nuevo", t("nuevoT")], ["cat", t("hitosT")], ["est", t("estad")]];
+    let h = '<nav class="es-chips">' + SEC.map(([sk, sn]) => '<button type="button" data-es-ir="' + sk + '">' + sn.replace(/[¿?]/g, "") + "</button>").join("") + "</nav>";
+    /* misiones */
+    h += '<h3 class="es-grupo" data-es-g="mis">🎯 ' + t("misT") + '</h3><ul class="cn-lista">';
+    S.mis.forEach((m, i) => {
+      const pr = Math.min(m.o, misProg(m)), ok = misOk(m), pc = Math.round(pr / m.o * 100);
+      h += '<li class="cn-item es-it es-mis' + (ok ? " cn-item--ok" : "") + '" style="--c:#38e07b"><span class="es-it__ico" aria-hidden="true">' + (ok ? "✅" : "🎯") + '</span><span class="cn-item__txt"><b>' + misTxt(m) + "</b>" +
+        '<span class="es-obra es-mis__bar"><i style="width:' + pc + '%"></i></span><small class="cn-desc">' + (m.k === "rec" ? fmt(pr) + " / " + fmt(m.o) : pr + " / " + m.o) + "</small></span>" +
+        '<button type="button" class="cn-comprar" data-es-mis="' + i + '"' + (ok ? "" : " disabled") + '><span class="cn-moneda cn-moneda--s"></span>' + fmt(m.r) + "</button></li>";
+    });
+    h += '</ul><p class="es-nota">' + t("misCada") + " · " + t("misN") + ": " + fmt(S.mi) + "</p>";
+    /* de dónde sale el dinero */
+    const filas = [["🎟️", t("d_ent"), B.ent], ["🍺", nombre("bar"), B.bar], ["🧣", nombre("tienda"), B.tienda], ["🅿️", nombre("parking"), B.parking]], mx = Math.max(1, ...filas.map((f) => f[2]));
+    h += '<h3 class="es-grupo" data-es-g="din">💰 ' + t("dinT") + '</h3><div class="es-din"><p>' + t("dinTxt", { d: fmt(B.dem), c: fmt(B.cap), a: fmt(B.asis) }) + "</p>";
+    filas.forEach(([ic, nm, v]) => { h += '<div class="es-din__f"><span>' + ic + " " + nm + '</span><span class="es-din__b"><i style="width:' + Math.round(v / mx * 100) + '%"></i></span><b>' + fmt(v) + "</b></div>"; });
+    h += '<div class="es-din__f es-din__tot"><span>' + t("totalP") + "</span><span></span><b>" + fmt(B.total) + '</b></div><small class="es-nota">' + t("multis", { p: t("pp" + ip), r: num(B.prima), e: num(multEstrellas(S)) }) + "</small></div>";
+    /* estadio nuevo */
+    const nG = estrellasGana(S), seg = confNuevo > 0 && performance.now() - confNuevo < 4000;
+    h += '<h3 class="es-grupo" data-es-g="nuevo">⭐ ' + t("nuevoT") + '</h3><div class="es-nuevo' + (nG ? " es-nuevo--ok" : "") + '"><p>' + t("nuevoTxt") + "</p>" +
+      (S.es ? '<p class="es-nuevo__e">' + t("estrN", { n: S.es, p: Math.round(S.es * ESTRELLA * 100) }) + "</p>" : "") +
+      (nG ? '<button type="button" class="cn-bt' + (seg ? " es-bt--seg" : "") + '" data-es="nuevo">' + (seg ? t("nuevoSeg") : t("nuevoBt", { n: nG })) + "</button>"
+        : '<p class="cn-bloq">🔒 ' + t("nuevoReq", { n: fmt(NUEVO_MIN), a: fmt(cap(S)) }) + '</p><span class="es-obra"><i style="width:' + Math.min(100, Math.round(cap(S) / NUEVO_MIN * 100)) + '%"></i></span>') + "</div>";
+    /* categorías */
+    h += '<h3 class="es-grupo" data-es-g="cat">🏟️ ' + t("hitosT") + '</h3><ul class="cn-lista">';
     CATS.forEach((m, i) => {
       const ok = i <= k, act = i === k;
       h += '<li class="cn-item es-it' + (act ? " cn-item--ok" : "") + '" style="--c:#ff8a3d"><span class="es-it__ico" aria-hidden="true">' + (ok ? "✅" : "🔒") + '</span><span class="cn-item__txt"><b>' + catN(i) + (act ? ' <small>' + t("actual") + '</small>' : "") + '</b><small>' + t("aforoDe", { n: fmt(m) }) + (i >= 3 ? " · " + t("tiki") : "") + '</small></span></li>';
     });
-    h += '</ul><h3 class="es-grupo">' + t("estad") + '</h3><ul class="cn-lista">';
-    [["partN", "⚽", fmt(S.mp)], ["recN", "💰", fmt(S.rec)], ["toqN", "👆", fmt(S.st.toq)], ["dirN", "🎈", fmt(S.st.dir)]].forEach(([k2, ic, v]) => {
+    h += '</ul><h3 class="es-grupo" data-es-g="est">📊 ' + t("estad") + '</h3><ul class="cn-lista">';
+    [["partN", "⚽", fmt(S.mp)], ["llenN", "🎉", fmt(S.st.lle)], ["recN", "💰", fmt(S.rec)], ["misN", "🎯", fmt(S.mi)], ["toqN", "👆", fmt(S.st.toq)], ["dirN", "🎈", fmt(S.st.dir)]].forEach(([k2, ic, v]) => {
       h += '<li class="cn-item es-it" style="--c:#3b7bff"><span class="es-it__ico" aria-hidden="true">' + ic + '</span><span class="cn-item__txt"><b>' + t(k2) + '</b></span><b class="es-val">' + v + '</b></li>';
     });
     el.hc.innerHTML = h + "</ul>";
@@ -892,18 +1117,30 @@ export function crear(api, raiz, X) {
   w.addEventListener("click", (e) => {
     const ir = e.target.closest("[data-es-ir]");
     if (ir) { const h3 = el.hc.querySelector('[data-es-g="' + ir.dataset.esIr + '"]'); if (h3) try { h3.scrollIntoView({ block: "start", behavior: reducido ? "auto" : "smooth" }); } catch (err) { /* sin scroll */ } return; }
-    const b = e.target.closest("[data-es],[data-es-up]"); if (!b) { if (e.target === el.hoja) cierraHoja(); return; }
+    const b = e.target.closest("[data-es],[data-es-up],[data-es-mis]"); if (!b) { if (e.target === el.hoja) cierraHoja(); else if (e.target.closest("[data-es-parte]")) el.parte.hidden = true; return; }
     au.despierta();
     if (b.dataset.esUp) { comprar(b.dataset.esUp); return; }
+    if (b.dataset.esMis !== undefined) { reclamar(+b.dataset.esMis); return; }
     const a = b.dataset.es;
     if (a === "salir") cerrar();
     else if (a === "construir") abreHoja("construir");
-    else if (a === "hitos") abreHoja("hitos");
+    else if (a === "club") abreHoja("club");
+    else if (a === "pp-" || a === "pp+") precioEntrada(a === "pp+" ? 1 : -1);
+    else if (a === "ayuda") ayuda(0);
+    else if (a === "ay-sig") ayuda((R.ay || 0) + 1);
+    else if (a === "ay-fin") { cerrarCapa(); guia(); }
+    else if (a === "tip-x") el.tip.hidden = true;
+    else if (a === "nuevo") nuevoEstadio();
     else if (a === "hoja-x") cierraHoja();
     else if (a === "animar") animar();
     else if (a === "cobrar") { S.mon += R.offline || 0; S.rec += R.offline || 0; confeti(M.W / 2, M.H * 0.4, 40, 160); textoF(M.W / 2, M.H * 0.4, "+" + fmt(R.offline || 0), "#ffe066", 1.6); R.offline = 0; cerrarCapa(); au.mejora(); guarda(); }
     else if (a === "musica") { S.mus = !S.mus; au.musica(S.mus); pintaHud(); guarda(); }
   });
+  function precioEntrada(d) {
+    const n = Math.max(-2, Math.min(2, (S.pp || 0) + d)); if (n === S.pp) return;
+    S.pp = n; R.pr = partido(S, R.ctx); const P = pol(S);
+    toast("🎟️ " + t("pp" + (n + 2)) + " · " + t("ppE", { p: num(P.p), d: num(P.d) })); au.compra(); pintaHud(); guarda(); firmaAnt = ""; refrescaHoja(true);
+  }
   function punto(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   cv.addEventListener("pointerdown", (e) => {
     au.despierta(); const p = punto(e);
@@ -920,24 +1157,22 @@ export function crear(api, raiz, X) {
   /* ───── bucle ───── */
   let saveT = 0, coinT = 0, walkT = 0;
   function paso(dt) {
-    R.chk += dt; if (R.chk > 0.25) { R.chk = 0; terminadas(avanza(S, ahoraS())); comprobarCat(); }
+    R.chk += dt; if (R.chk > 0.25) { R.chk = 0; terminadas(avanza(S, ahoraS())); comprobarCat(); R.pr = partido(S, R.ctx); avisaMisiones(); if (estrellasGana(S)) tip("tip_nuevo"); }
     R.cic += dt;
     if (R.cic >= E.CICLO) { R.cic -= E.CICLO; empiezaPartido(); }
     const enPartido = R.cic < E.PARTIDO;
     if (!R.partidoIni) { R.partidoIni = true; empiezaPartido(); }
     if (enPartido) {
-      const v = porPartido(S) / E.PARTIDO * dt; S.mon += v; S.rec += v; R.acum += v;
+      const v = R.pr.total / E.PARTIDO * dt; S.mon += v; S.rec += v; R.acum += v;
       mueveJugadores(dt); juegaBola(dt);
       R.golT -= dt; if (R.golT <= 0) { R.golT = 5 + Math.random() * 5; if (R.score[0] + R.score[1] < 6 && R.golPend === null) R.golPend = Math.random() < 0.5 ? 0 : 1; }
       coinT += dt; if (coinT > 0.4) { coinT = 0; const id = SUELO[Math.floor(Math.random() * 4)], q = puerta(id); lanzaMoneda(q.gx, q.gy); }
-    } else if (!R.fin) {
-      R.fin = true; S.mp++; au.pita(); textoF(M.W / 2, M.H * 0.55, t("recau") + " +" + fmt(R.acum), "#ffe066", 1.2);
-      if (R.acum > 0) { au.ovacion(0.8); guarda(); }
-    } else mueveJugadores(dt * 0.4);
+    } else if (!R.fin) finPartido();
+    else mueveJugadores(dt * 0.4);
     /* gente que llega (primeros 6 s) o se va (primeros 3 s del descanso) */
     const entra = enPartido && R.cic < 6, sale = !enPartido && R.cic - E.PARTIDO < 3;
-    if ((entra || sale) && asistencia(S) > 0) {
-      walkT += dt * Math.min(40, 6 + asistencia(S) / 6);
+    if ((entra || sale) && R.pr.asis > 0) {
+      walkT += dt * Math.min(40, 6 + R.pr.asis / 6);
       while (walkT >= 1) {
         walkT -= 1; const id = SUELO[Math.floor(Math.random() * 4)], q = puerta(id), ang = (Math.random() - 0.5) * 1.2;
         const lejos = 30 + Math.random() * 26, ox = q.gx + (q.dx * Math.cos(ang) - q.dy * Math.sin(ang)) * lejos + (q.dy ? (Math.random() - 0.5) * 50 : 0), oy = q.gy + (q.dy * Math.cos(ang) + q.dx * Math.sin(ang)) * lejos + (q.dx ? (Math.random() - 0.5) * 50 : 0);
@@ -973,7 +1208,6 @@ export function crear(api, raiz, X) {
     if (R.hud > 0) { R.hud = Math.max(0, R.hud - dt * 5); el.mon.style.transform = "scale(" + (1 + R.hud * 0.12) + ")"; }
     const enP = R.cic < E.PARTIDO;
     el.prog.style.width = Math.round((enP ? R.cic / E.PARTIDO : (R.cic - E.PARTIDO) / (E.CICLO - E.PARTIDO)) * 100) + "%";
-    el.dia.textContent = enP ? t("dia") + " " + (S.mp + 1) : t("desc");
     el.combo.hidden = !(R.combo > 4); if (R.combo > 4) el.combo.textContent = "×" + num(1 + Math.min(2, R.combo / 12), 1) + " · " + R.combo;
   }
   let hudT = 0;
@@ -1003,5 +1237,6 @@ export function crear(api, raiz, X) {
     S, R, E, ITEMS, ORDEN, cerrar, animar, comprar, porSeg: () => porSeg(S), cap: () => cap(S), demanda: () => demanda(S), asistencia: () => asistencia(S), porPartido: () => porPartido(S),
     precio: (id) => precio(S, id), disponible: (id) => disponible(S, id), catDe: () => catDe(S), lanzaDirigible, cogeDirigible, terminadas: () => { terminadas(avanza(S, ahoraS())); comprobarCat(); },
     paso: (dt) => paso(dt), medir, M, abreHoja, cierraHoja, guarda, grua, guia, jug, bola, pl, mejorCompra,
+    partido: (ctx) => partido(S, ctx || R.ctx), precioEntrada, reclamar, misOk, misProg, nuevaMision, nuevoEstadio, ayuda, tip, empiezaPartido, finPartido, sorteaPartido,
   };
 }

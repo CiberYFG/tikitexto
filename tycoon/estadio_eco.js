@@ -39,9 +39,38 @@ export const asistencia = (S) => Math.min(cap(S), demanda(S));
 export const prima = (S) => Math.max(1, Math.min(E.PRIMA, Math.sqrt(demanda(S) / cap(S))));
 export const entrada = (S) => E.ENT0 * Math.pow(1.07, S.tq || 0);
 export const porFan = (S) => { let p = entrada(S); for (const id of ["bar", "tienda", "parking"]) p += ITEMS[id].fan[lv(S, id)]; return p * prima(S); };
-export const porPartido = (S) => asistencia(S) * porFan(S);
+export const porPartido = (S) => partido(S).total;          // partido de liga normal y sin lluvia (la media que se usa en todo)
 export const porSeg = (S) => porPartido(S) / E.CICLO;                 // media, contando el descanso
 export const valorToque = (S) => porSeg(S) * (E.TOQUE + 0.1 * (S.ul || 0));
+
+/* ───── decisiones y variedad (4-dic-2026) ─────
+   Precios del estadio (−2…+2: entrada, bar, tienda y aparcamiento): más caros = más dinero por aficionado pero quiere venir menos gente. */
+export const PRECIOS = [{ p: 0.6, d: 1.8 }, { p: 0.8, d: 1.32 }, { p: 1, d: 1 }, { p: 1.3, d: 0.7 }, { p: 1.65, d: 0.5 }];   // p·d: 1,08 · 1,06 · 1 · 0,91 · 0,83 → con asientos libres bajar compensa; con lleno, subir
+export const pol = (S) => PRECIOS[2 + Math.max(-2, Math.min(2, S.pp || 0))];
+/* tipos de partido: cuánta gente quiere venir respecto a uno de liga, y lo a menudo que tocan */
+export const TIPOS = { amis: { d: 0.75, w: 0.16, ico: "🤝" }, liga: { d: 1, w: 0.58, ico: "⚽" }, derbi: { d: 1.6, w: 0.18, ico: "🔥" }, copa: { d: 2.3, w: 0.08, ico: "🏆" } };
+export const LLUVIA = 0.55;       // con lluvia, del público sin techo solo viene el 55 %
+export const TECHO = 4;           // las gradas tienen techo desde el nivel 4
+export const cubierto = (S) => { const c = cap(S); let s = 0; for (const id of ["sur", "norte", "este", "oeste"]) if (lv(S, id) >= TECHO) s += E.SEAT[lv(S, id)]; return c ? s / c : 0; };
+/* estrellas de los estadios anteriores: +25 % de ingresos cada una, para siempre */
+export const ESTRELLA = 0.25;
+export const multEstrellas = (S) => 1 + ESTRELLA * (S.es || 0);
+/* desglose completo de un partido: ctx = { tipo, lluvia } */
+export function partido(S, ctx) {
+  ctx = ctx || {};
+  const P = pol(S), tp = TIPOS[ctx.tipo] || TIPOS.liga, c = cap(S), dem = demanda(S) * P.d * tp.d;
+  let asis = Math.min(c, dem);
+  const llueve = !!ctx.lluvia, cu = cubierto(S);
+  if (llueve) asis *= cu + (1 - cu) * LLUVIA;
+  const pr = Math.max(1, Math.min(E.PRIMA, Math.sqrt(dem / c))), k = asis * pr * multEstrellas(S) * P.p;   // los precios valen para entrada, bar, tienda y aparcamiento
+  const r = { asis, cap: c, dem, lleno: asis >= c * 0.98, fuera: Math.max(0, dem - c), prima: pr, cub: cu, lluvia: llueve, tipo: ctx.tipo || "liga",
+    ent: entrada(S) * k, bar: ITEMS.bar.fan[lv(S, "bar")] * k, tienda: ITEMS.tienda.fan[lv(S, "tienda")] * k, parking: ITEMS.parking.fan[lv(S, "parking")] * k };
+  r.total = r.ent + r.bar + r.tienda + r.parking;
+  return r;
+}
+/* estadio nuevo: con 20.000 de aforo se puede empezar de cero a cambio de estrellas (2, o 3 con 50.000) */
+export const NUEVO_MIN = 20000;
+export const estrellasGana = (S) => (cap(S) >= 50000 ? 3 : cap(S) >= NUEVO_MIN ? 2 : 0);
 
 /* niveles «recomendados» de taquilla y peñas según lo construido: pasados esos, cada nivel sale un 10 % más caro */
 export const construido = (S) => ORDEN.reduce((a, id) => a + lv(S, id), 0);
