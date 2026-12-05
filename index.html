@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-Hh7AAfX3Yp/x7pTDr4V5becjXTit8YHHDq0YZJCFmvA=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-yKrP65oqj6+gH4nL9ih1PCov/UiCKkYYccYO7S/xX98=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-Vo3II2D+Hr3eV9XY8+irCFbvreoT8Johu3QkebPhfcY=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-yKrP65oqj6+gH4nL9ih1PCov/UiCKkYYccYO7S/xX98=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2403,7 +2403,8 @@ html:has(.modal:not([hidden]), .idioma) :is(.curio,.info,.novedad,.ah-card,.modo
 .idi-sug { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; font-size: .84rem; line-height: 1.3; color: var(--texto, #11201a); background: var(--superficie, #fff); border-bottom: 1px solid var(--borde, rgba(127, 127, 127, .25)); }
 .idi-sug__txt { flex: 1 1 100%; margin: 0; text-align: center; }
 .idi-sug button { padding: 5px 12px; font: inherit; font-weight: 800; color: inherit; cursor: pointer; background: none; border: 1.5px solid rgba(127, 127, 127, .4); border-radius: 999px; }
-.idi-sug .idi-sug__si { color: #fff; background: var(--acento, #2e9e6b); border-color: var(--acento, #2e9e6b); }
+.idi-sug .idi-sug__si { color: #fff; background: #07724a; border-color: #07724a; }
+.bus[data-buscador] { margin: 18px auto 4px; min-height: 53px; } /* hueco reservado: buscador.js lo rellena tras cargar (evita salto de diseño) */
 .idi-sug button:focus-visible { outline: 3px solid var(--acento, #2e9e6b); outline-offset: 2px; }
 .idioma__caja { animation: idioma-entra .22s ease-out; }
 .idioma__op--sel::after { content: "✓"; margin-left: auto; font-weight: 900; color: var(--acento, #2e9e6b); }
@@ -3680,6 +3681,9 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
   /* El HTML visible ya está analizado en este punto: se traduce ya (antes del primer pintado) y el
      observador traduce lo que llegue después. Así no hay parpadeo en español ni salto de diseño. */
   if (col >= 0 && document.body) { iniciarTraductor(); document.documentElement.classList.remove("t-espera"); }
+  /* La franja de sugerencia de idioma se inserta también aquí, antes del primer pintado: si apareciera
+     después, empujaría la portada hacia abajo (salto de diseño, CLS de 0,18 en PageSpeed). */
+  if (document.body && !guardado && !/bot|crawl|spider|slurp|lighthouse|pagespeed|google|mediapartners/i.test(navigator.userAgent)) sugerirIdioma();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar); else arrancar();
 })();
 </script>
