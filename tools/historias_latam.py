@@ -51,7 +51,7 @@ COLECCION_LATAM = dict(slug="historias-futbol-latinoamericano", emoji="🌎", c=
   "Lyon, 13 de junio de 1998: Corea del Sur 1-3 México, el día de la cuauhtemiña."),
  ("Palermo y los tres penales (1999)",
   ["El 4 de julio de 1999, en Luque (Paraguay), Argentina y Colombia jugaban la segunda jornada de la Copa América. Martín Palermo, que había marcado dos goles en el debut, tuvo tres penales en el mismo partido: el primero lo estrelló en el larguero, el segundo lo mandó por encima y el tercero se lo detuvo el portero Miguel Calero.",
-   "Colombia ganó 3-0 y la noche de Palermo entró en el libro Guinness de los récords. Diez años después, el mismo Palermo marcó, con 36 años, el gol que acercó a Argentina al Mundial de 2010 en un partido bajo la lluvia contra Perú, y jugó ese Mundial, donde también marcó."],
+   "Colombia ganó 3-0 y la noche de Palermo entró en el libro Guinness de los récords. Diez años después, el mismo Palermo marcó, con 35 años, el gol que acercó a Argentina al Mundial de 2010 en un partido bajo la lluvia contra Perú, y en ese Mundial, ya con 36, también marcó."],
   "Luque, 4 de julio de 1999: Argentina 0-3 Colombia y tres penales fallados por Palermo."),
  ("Chilavert, el portero del hat-trick (1999)",
   ["El paraguayo José Luis Chilavert, portero de Vélez Sarsfield, lanzaba los penales y las faltas de su equipo. El 28 de noviembre de 1999, en un partido del campeonato argentino contra Ferro Carril Oeste, el árbitro pitó tres penales a favor de Vélez, y Chilavert marcó los tres.",
