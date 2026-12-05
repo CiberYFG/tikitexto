@@ -333,3 +333,6 @@ dict(slug="futbol-femenino-historias", emoji="👟", c=("#059669", "#34d399"),
  ],
  fuentes=[("FIFA.com · Copa Mundial Femenina de la FIFA", "https://www.fifa.com/en/tournaments/womens/womensworldcup"), FUENTES_UEFA, ("RSSSF · Mundial femenino no oficial de 1971", "https://rsssf.org/tablesm/mundo-women71.html"), ("National Football Museum · Dick, Kerr Ladies", "https://nationalfootballmuseum.com/stories/12-games-1920/")]),
 ]
+# Colección añadida el 5-dic-2026 (fútbol latinoamericano)
+from historias_latam import COLECCION_LATAM
+COLECCIONES.append(COLECCION_LATAM)

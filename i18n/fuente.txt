@@ -1525,7 +1525,7 @@ Para crear una cuenta debes tener 14 años o más. Sin cuenta puedes jugar como 
 Sobre TIKITEXTO ||| About TIKITEXTO ||| Sobre o TIKITEXTO ||| À propos de TIKITEXTO ||| Chi siamo ||| Über TIKITEXTO
 Ver ranking ||| View ranking ||| Ver ranking ||| Voir le classement ||| Vedi classifica ||| Rangliste ansehen
 Curiosidades por equipos y jugadores ||| Curiosities by club and player ||| Curiosidades por clubes e jogadores ||| Curiosités par club et joueur ||| Curiosità per squadra e giocatore ||| Wissenswertes nach Verein und Spieler
-Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Mundial y más: 16 temas. ||| Real Madrid, Barça, Messi, Cristiano, the Premier League, La Liga, the World Cup and more: 16 topics. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Copa do Mundo e mais: 16 temas. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Coupe du monde et plus : 16 thèmes. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Mondiale e altro: 16 temi. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, WM und mehr: 16 Themen.
+Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Mundial y más: 22 temas. ||| Real Madrid, Barça, Messi, Cristiano, the Premier League, La Liga, the World Cup and more: 22 topics. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Copa do Mundo e mais: 22 temas. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Coupe du monde et plus : 22 thèmes. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, Mondiale e altro: 22 temi. ||| Real Madrid, Barça, Messi, Cristiano, Premier League, LaLiga, WM und mehr: 22 Themen.
 ⏳ MODO DE TIEMPO LIMITADO ||| ⏳ LIMITED-TIME MODE ||| ⏳ MODO POR TEMPO LIMITADO ||| ⏳ MODE À DURÉE LIMITÉE ||| ⏳ MODALITÀ A TEMPO LIMITATO ||| ⏳ ZEITLIMITIERTER MODUS
 Termina en ||| Ends in ||| Termina em ||| Se termine dans ||| Termina tra ||| Endet in
 Linterna de Navidad ||| Christmas flashlight ||| Lanterna de Natal ||| Lampe torche de Noël ||| Torcia di Natale ||| Weihnachts-Taschenlampe
@@ -1807,6 +1807,14 @@ Equipos de la Serie A ||| Serie A clubs ||| Clubes da Serie A ||| Clubs de Serie
 Equipos de la Bundesliga ||| Bundesliga clubs ||| Clubes da Bundesliga ||| Clubs de Bundesliga ||| Squadre della Bundesliga ||| Bundesliga-Vereine
 Grandes de Europa ||| Europe's big clubs ||| Grandes da Europa ||| Grands d'Europe ||| Grandi d'Europa ||| Europas Topklubs
 Equipos de Sudamérica ||| South American clubs ||| Clubes da América do Sul ||| Clubs d'Amérique du Sud ||| Squadre sudamericane ||| Südamerikanische Vereine
+Equipos de Argentina ||| Argentine clubs ||| Clubes da Argentina ||| Clubs d'Argentine ||| Squadre argentine ||| Argentinische Vereine
+Equipos de México ||| Mexican clubs ||| Clubes do México ||| Clubs du Mexique ||| Squadre messicane ||| Mexikanische Vereine
+Estadios de Latinoamérica ||| Latin American stadiums ||| Estádios da América Latina ||| Stades d'Amérique latine ||| Stadi dell'America Latina ||| Stadien Lateinamerikas
+Leyendas de México ||| Mexico legends ||| Lendas do México ||| Légendes du Mexique ||| Leggende del Messico ||| Mexiko-Legenden
+Leyendas de Uruguay ||| Uruguay legends ||| Lendas do Uruguai ||| Légendes d'Uruguay ||| Leggende dell'Uruguay ||| Uruguay-Legenden
+Leyendas de Colombia ||| Colombia legends ||| Lendas da Colômbia ||| Légendes de Colombie ||| Leggende della Colombia ||| Kolumbien-Legenden
+Leyendas de Chile ||| Chile legends ||| Lendas do Chile ||| Légendes du Chili ||| Leggende del Cile ||| Chile-Legenden
+Leyendas de Perú ||| Peru legends ||| Lendas do Peru ||| Légendes du Pérou ||| Leggende del Perù ||| Peru-Legenden
 Estadios famosos de España ||| Famous stadiums in Spain ||| Estádios famosos da Espanha ||| Stades célèbres d'Espagne ||| Stadi famosi della Spagna ||| Berühmte Stadien in Spanien
 Estadios famosos de Europa ||| Famous stadiums in Europe ||| Estádios famosos da Europa ||| Stades célèbres d'Europe ||| Stadi famosi d'Europa ||| Berühmte Stadien in Europa
 Estadios míticos del mundo ||| Legendary stadiums worldwide ||| Estádios míticos do mundo ||| Stades mythiques du monde ||| Stadi mitici del mondo ||| Legendäre Stadien weltweit

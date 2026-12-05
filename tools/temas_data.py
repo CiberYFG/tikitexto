@@ -253,3 +253,6 @@ for _t in TEMAS: _t["hechos"] = list(_t["hechos"]) + _EXTRA.get(_t["es"], [])
 # Temas añadidos el 23-nov-2026 (Bayern, Juventus, AC Milan, selección de Brasil)
 from temas_nuevos import TEMAS_NUEVOS, FAQ_NUEVOS
 TEMAS.extend(TEMAS_NUEVOS)
+# Temas añadidos el 5-dic-2026 (selecciones de Latinoamérica: Argentina, México, Uruguay, Chile, Perú y Colombia)
+from temas_latam import TEMAS_LATAM, FAQ_LATAM
+TEMAS.extend(TEMAS_LATAM)

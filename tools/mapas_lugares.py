@@ -77,6 +77,21 @@ ESTADIOS = [
     ("soccercity", "Soccer City (FNB)", "", "Johannesburg", "", "ZA", -26.2347, 27.9826, 2),
     ("cairointl", "Estadio Internacional de El Cairo", "Al Ahly", "Cairo", "", "EG", 30.0716, 31.3166, 3),
     ("yokohama", "Estadio Internacional de Yokohama", "", "Yokohama", "", "JP", 35.5100, 139.6064, 3),
+    # Latinoamérica (5-dic-2026)
+    ("akron", "Estadio Akron", "Chivas de Guadalajara", "Guadalajara", "", "MX", 20.6817, -103.4627, 2),
+    ("bbva", "Estadio BBVA", "Rayados de Monterrey", "Monterrey", "", "MX", 25.6690, -100.2445, 2),
+    ("olimpicocu", "Estadio Olímpico Universitario", "Pumas UNAM", "Mexico City", "", "MX", 19.3319, -99.1921, 3),
+    ("nacionallima", "Estadio Nacional de Lima", "", "Lima", "", "PE", -12.0670, -77.0337, 2),
+    ("monumentalu", "Estadio Monumental «U»", "Universitario", "Lima", "", "PE", -12.0557, -76.9358, 3),
+    ("matute", "Estadio Alejandro Villanueva (Matute)", "Alianza Lima", "Lima", "", "PE", -12.0686, -77.0237, 3),
+    ("metropolitanobaq", "Estadio Metropolitano", "Selección de Colombia", "Barranquilla", "", "CO", 10.9269, -74.8000, 2),
+    ("atanasio", "Estadio Atanasio Girardot", "Atlético Nacional", "Medellin", "", "CO", 6.2566, -75.5903, 2),
+    ("defensores", "Defensores del Chaco", "", "Asuncion", "", "PY", -25.2923, -57.6136, 3),
+    ("parquecentral", "Gran Parque Central", "Nacional", "Montevideo", "", "UY", -34.8853, -56.1592, 3),
+    ("cilindro", "El Cilindro", "Racing Club", None, "Avellaneda", "AR", -34.6676, -58.3684, 2),
+    ("kempes", "Estadio Mario Alberto Kempes", "", "Cordoba", "", "AR", -31.3687, -64.2459, 3),
+    ("arroyito", "Gigante de Arroyito", "Rosario Central", "Rosario", "", "AR", -32.9135, -60.6743, 3),
+    ("monumentalcc", "Estadio Monumental David Arellano", "Colo-Colo", "Santiago", "", "CL", -33.5065, -70.6061, 3),
 ]
 
 # ---------------------------------------------------------------- ciudades natales
@@ -133,6 +148,21 @@ NATALES = [
     ("suarez", "Luis Suárez", "Salto", "", "UY", -31.3833, -57.9667, 3),
     ("son", "Son Heung-min", "Chuncheon", "", "KR", 37.8813, 127.7298, 3),
     ("hugosanchez", "Hugo Sánchez", "Mexico City", "", "MX", 19.4326, -99.1332, 2),
+    # Latinoamérica (5-dic-2026)
+    ("kempesnac", "Mario Kempes", None, "Bell Ville", "AR", -32.6259, -62.6887, 3),
+    ("batistuta", "Gabriel Batistuta", None, "Reconquista", "AR", -29.1500, -59.6500, 3),
+    ("aguero", "Sergio Agüero", None, "Quilmes", "AR", -34.7206, -58.2546, 2),
+    ("dimaria", "Ángel Di María", "Rosario", "", "AR", -32.9468, -60.6393, 2),
+    ("chicharito", "Javier «Chicharito» Hernández", "Guadalajara", "", "MX", 20.6597, -103.3496, 2),
+    ("rafamarquez", "Rafael Márquez", None, "Zamora", "MX", 19.9855, -102.2839, 3),
+    ("cubillas", "Teófilo Cubillas", "Lima", "", "PE", -12.0464, -77.0428, 2),
+    ("alexis", "Alexis Sánchez", None, "Tocopilla", "CL", -22.0920, -70.1979, 3),
+    ("zamorano", "Iván Zamorano", "Santiago", "", "CL", -33.4489, -70.6693, 2),
+    ("forlan", "Diego Forlán", "Montevideo", "", "UY", -34.9011, -56.1645, 2),
+    ("james", "James Rodríguez", "Cucuta", "", "CO", 7.8939, -72.5078, 2),
+    ("luisdiaz", "Luis Díaz", None, "Barrancas", "CO", 10.9570, -72.7948, 3),
+    ("asprilla", "Faustino Asprilla", None, "Tuluá", "CO", 4.0847, -76.1954, 3),
+    ("chilavert", "José Luis Chilavert", None, "Luque", "PY", -25.2667, -57.4872, 3),
 ]
 
 # ---------------------------------------------------------------- clubes
@@ -178,6 +208,23 @@ CLUBES = [
     ("america", "Club América", "Mexico City", "", "MX", 19.4326, -99.1332, 2),
     ("alahly", "Al Ahly", "Cairo", "", "EG", 30.0444, 31.2357, 3),
     ("alnassr", "Al-Nassr", "Riyadh", "", "SA", 24.7136, 46.6753, 2),
+    # Latinoamérica (5-dic-2026)
+    ("river", "River Plate", "Buenos Aires", "", "AR", -34.6037, -58.3816, 1),
+    ("independiente", "Independiente", None, "Avellaneda", "AR", -34.6625, -58.3653, 2),
+    ("estudiantes", "Estudiantes de La Plata", "La Plata", "", "AR", -34.9205, -57.9536, 2),
+    ("nacionaluy", "Nacional", "Montevideo", "", "UY", -34.9011, -56.1645, 2),
+    ("olimpia", "Olimpia", "Asuncion", "", "PY", -25.2637, -57.5759, 2),
+    ("chivas", "Chivas de Guadalajara", "Guadalajara", "", "MX", 20.6597, -103.3496, 1),
+    ("cruzazul", "Cruz Azul", "Mexico City", "", "MX", 19.4326, -99.1332, 2),
+    ("tigres", "Tigres UANL", "Monterrey", "", "MX", 25.6866, -100.3161, 2),
+    ("universitario", "Universitario de Deportes", "Lima", "", "PE", -12.0464, -77.0428, 2),
+    ("alianzalima", "Alianza Lima", "Lima", "", "PE", -12.0464, -77.0428, 2),
+    ("atlnacional", "Atlético Nacional", "Medellin", "", "CO", 6.2442, -75.5812, 2),
+    ("millonarios", "Millonarios", "Bogota", "", "CO", 4.7110, -74.0721, 2),
+    ("americacali", "América de Cali", "Cali", "", "CO", 3.4516, -76.5320, 3),
+    ("ldu", "LDU Quito", "Quito", "", "EC", -0.1807, -78.4678, 3),
+    ("barcelonasc", "Barcelona SC", "Guayaquil", "", "EC", -2.1710, -79.9224, 3),
+    ("bolivar", "Bolívar", "La Paz", "", "BO", -16.4897, -68.1193, 3),
 ]
 
 # ---------------------------------------------------------------- sedes de finales

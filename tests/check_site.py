@@ -611,7 +611,7 @@ with sync_playwright() as p:
             for pre, sl in (("", tm["es"]), ("en/", tm["en"])):
                 r = api.get(BASE + pre + "curiosidades/" + sl + "/"); tt = r.text() if r.status == 200 else ""
                 if r.status != 200 or tt.count('class="entrada"') < 7 or 'class="jugar"' not in tt: malas_t.append(pre + sl)
-        check("temas: 16 páginas es/en con ≥7 curiosidades", not malas_t and len(_td.TEMAS) == 16, ", ".join(malas_t)[:150])
+        check("temas: 22 páginas es/en con ≥7 curiosidades", not malas_t and len(_td.TEMAS) == 22, ", ".join(malas_t)[:150])
         check("temas: índice enlazado desde curiosidades", "curiosidades-por-temas" in api.get(BASE + "curiosidades/").text())
         pv = api.get(BASE + "privacidad.html").text()
         check("privacidad: menores coherente (14 años para crear cuenta)", "14 años o más" in pv and "no está dirigido a menores de 14" not in pv.lower())
@@ -1315,7 +1315,7 @@ with sync_playwright() as p:
           B.forEach(q=>{ const m=j.montar(q, Math.random); tipos[q.tipo]=1; if(m.ops.length!==4||m.iok<0||m.ops[m.iok]!==q.ok) mal++;
             const k=m.ops.map(o=>o.t+':'+(Array.isArray(o.v)?o.v.join('|'):o.v)); if(new Set(k).size!==4) mal++; const e=j.enunciado(m); if(/[{}]/.test(e)||!e) mal++; m.ops.forEach(o=>{const s=j.rotulo(o); if(!s||s==='undefined') mal++;}); });
           const tr = Object.values(j.Q).every(a=>a.length===6) && Object.values(j.UI).every(a=>Array.isArray(a)?a.length===6||a.length===5:true);
-          const pt=j.partida('todo'), ds=pt.map(q=>q.d).join(''); const cats={}; ['ch','mu','oro','rec'].forEach(c=>{ const x=j.partida(c); cats[c]=x.length===10&&x.every(q=>q.cat===c); });
+          const pt=j.partida('todo'), ds=pt.map(q=>q.d).join(''); const cats={}; ['ch','mu','oro','am','rec'].forEach(c=>{ const x=j.partida(c); cats[c]=x.length===10&&x.every(q=>q.cat===c); });
           return {n:B.length, mal, nt:Object.keys(tipos).length, tr, ds, cats, ids:new Set(pt.map(q=>q.id)).size}; })()""")
         check("trivia: más de 500 preguntas, todas con 4 opciones distintas y una sola correcta", r["n"] >= 500 and r["mal"] == 0 and r["nt"] >= 15, str(r))
         check("trivia: plantillas en 6 idiomas y rondas de 10 (4 fáciles, 4 medias, 2 difíciles) por categoría", r["tr"] and r["ds"] == "0000111122" and r["ids"] == 10 and all(r["cats"].values()), str(r))

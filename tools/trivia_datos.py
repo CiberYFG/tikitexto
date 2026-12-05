@@ -7,9 +7,10 @@ import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import hist_data as H
 import curiosidades as C
+import latam_palmares as LP
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FECHA = "21-nov-2026"
+FECHA = "5-dic-2026"
 
 # Balón de Oro masculino (France Football). 2020 no se entregó. 2025: Dembélé; 2026: Kane.
 ORO = [(1956, "Stanley Matthews"), (1957, "Alfredo Di Stéfano"), (1958, "Raymond Kopa"), (1959, "Alfredo Di Stéfano"), (1960, "Luis Suárez"),
@@ -69,6 +70,12 @@ N = {
 PAIS_SEP = re.compile(r"\s+y\s+|,\s*")
 
 
+NLAT = {"Paraguay": ["Paraguay", "Paraguay", "Paraguai", "Paraguay", "Paraguay", "Paraguay"], "Bolivia": ["Bolivia", "Bolivia", "Bolívia", "Bolivie", "Bolivia", "Bolivien"],
+        "Perú": ["Perú", "Peru", "Peru", "Pérou", "Perù", "Peru"], "Colombia": ["Colombia", "Colombia", "Colômbia", "Colombie", "Colombia", "Kolumbien"],
+        "Ecuador": ["Ecuador", "Ecuador", "Equador", "Équateur", "Ecuador", "Ecuador"], "Venezuela": ["Venezuela", "Venezuela", "Venezuela", "Venezuela", "Venezuela", "Venezuela"],
+        "Honduras": ["Honduras"] * 6, "Estados Unidos": ["Estados Unidos", "United States", "Estados Unidos", "États-Unis", "Stati Uniti", "USA"],
+        "São Paulo": ["São Paulo"] * 6, "Grêmio": ["Grêmio"] * 6}
+
 def fail(msg):
     print("ERROR trivia_datos:", msg)
     sys.exit(1)
@@ -112,13 +119,21 @@ def main():
     años = [a for a, _ in ORO]
     if len(ORO) != 70 or len(set(n for _, n in ORO)) != 48 or 2020 in años:
         fail("Balón de Oro: %d premios, %d ganadores" % (len(ORO), len(set(n for _, n in ORO))))
-    datos = {"fecha": FECHA, "N": N, "campeones": campeones, "finales": finales, "mundiales": mund, "oro": [list(x) for x in ORO]}
+    # Copa América (sin las dos ediciones de 1959, para que el año identifique la edición) y Libertadores (RSSSF/CONMEBOL, tools/latam_palmares.py)
+    ca = [[int(y), sd, c, a] for y, sd, c, a, b in LP.COPA_AMERICA if y not in (1959, 1959.5)]
+    ca_n = {k: v for k, v in LP.cuenta(c for _, _, c, _, _ in LP.COPA_AMERICA)}
+    lib = [[y, c, s_] for y, c, s_, _ in LP.LIBERTADORES]
+    lib_pais = {c: LP.PAIS_CLUB[c] for _, c, s_, _ in LP.LIBERTADORES} | {s_: LP.PAIS_CLUB[s_] for _, c, s_, _ in LP.LIBERTADORES}
+    for x in [y for r in ca for y in r[1:] if y] + list(lib_pais):
+        if x not in N: N[x] = NLAT.get(x, [x] * 6)
+    datos = {"fecha": FECHA, "N": N, "campeones": campeones, "finales": finales, "mundiales": mund, "oro": [list(x) for x in ORO],
+             "ca": ca, "caN": ca_n, "lib": lib, "libP": {k: v for k, v in lib_pais.items()}}
     js = ("/* TRIVIA TIKITEXTO · hechos (generado por tools/trivia_datos.py; no editar a mano).\n"
-          "   Fuentes: UEFA.com (Copa de Europa y Champions League), FIFA.com (Mundiales) y France Football (Balón de Oro). Revisado el %s. */\n"
+          "   Fuentes: UEFA.com (Copa de Europa y Champions League), FIFA.com (Mundiales), France Football (Balón de Oro) y CONMEBOL/RSSSF (Copa América y Libertadores). Revisado el %s. */\n"
           "export const T = %s;\n") % (FECHA, json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
     with open(os.path.join(RAIZ, "trivia_datos.js"), "w", encoding="utf-8") as f:
         f.write(js)
-    print("trivia_datos.js:", len(js), "bytes;", len(campeones), "campeones,", len(finales), "finales,", len(mund), "mundiales,", len(ORO), "Balones de Oro")
+    print("trivia_datos.js:", len(js), "bytes;", len(campeones), "campeones,", len(finales), "finales,", len(mund), "mundiales,", len(ORO), "Balones de Oro,", len(ca), "Copas América,", len(lib), "Libertadores")
 
 
 if __name__ == "__main__":

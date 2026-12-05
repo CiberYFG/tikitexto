@@ -636,8 +636,8 @@
 },
 "curiosidades/curiosidades-por-temas/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-12-04",
-"h": "883d06e228ce8e8a"
+"mod": "2026-12-05",
+"h": "dcca26365a08383d"
 },
 "curiosidades/curiosidades-premier-league/index.html": {
 "pub": "2026-11-02",
@@ -649,10 +649,40 @@
 "mod": "2026-12-04",
 "h": "8c8cef6e027ab51a"
 },
+"curiosidades/curiosidades-seleccion-argentina/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "13f7cc70b5b59045"
+},
 "curiosidades/curiosidades-seleccion-brasil/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-12-04",
-"h": "f5f16148934564b0"
+"mod": "2026-12-05",
+"h": "83c97f7a2a69bd11"
+},
+"curiosidades/curiosidades-seleccion-chile/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "9c6642b492f28095"
+},
+"curiosidades/curiosidades-seleccion-colombia/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "7f93e8a3286d28be"
+},
+"curiosidades/curiosidades-seleccion-mexico/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "29c6af1a916d1234"
+},
+"curiosidades/curiosidades-seleccion-peru/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "b7670d8b031d77a6"
+},
+"curiosidades/curiosidades-seleccion-uruguay/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "0c0ee53955c655fe"
 },
 "curiosidades/datos/index.html": {
 "pub": "2026-11-01",
@@ -674,6 +704,11 @@
 "mod": "2026-11-29",
 "h": "ad23688866c2c65f"
 },
+"curiosidades/estadisticas-copa-america-campeones-1916-2024/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "d6c3732fec4877a3"
+},
 "curiosidades/estadisticas-copa-de-europa-champions-1956-2026/index.html": {
 "pub": "2026-11-24",
 "mod": "2026-12-04",
@@ -683,6 +718,11 @@
 "pub": "2026-11-29",
 "mod": "2026-11-29",
 "h": "1e0c26e9f391645e"
+},
+"curiosidades/estadisticas-copa-libertadores-campeones-1960-2026/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "bc7951789a03a06c"
 },
 "curiosidades/estadisticas-eurocopa-1960-2024/index.html": {
 "pub": "2026-11-24",
@@ -721,8 +761,8 @@
 },
 "curiosidades/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-12-04",
-"h": "33f0cb8801231ee1"
+"mod": "2026-12-05",
+"h": "2a350758108ccd4c"
 },
 "curiosidades/ligas/index.html": {
 "pub": "2026-10-31",
@@ -794,6 +834,11 @@
 "mod": "2026-12-04",
 "h": "7f63ad9d41572fcf"
 },
+"en/curiosidades/argentina-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "9491829cef71716d"
+},
 "en/curiosidades/ballon-dor-facts/index.html": {
 "pub": "2026-11-02",
 "mod": "2026-12-04",
@@ -811,8 +856,8 @@
 },
 "en/curiosidades/brazil-national-team-facts/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-12-04",
-"h": "55584275733e788a"
+"mod": "2026-12-05",
+"h": "8304a286391a2aed"
 },
 "en/curiosidades/bundesliga-champions-statistics-1964-2026/index.html": {
 "pub": "2026-11-29",
@@ -849,10 +894,30 @@
 "mod": "2026-12-04",
 "h": "ba7508bb32d76659"
 },
+"en/curiosidades/chile-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "17ff309b80fc3466"
+},
+"en/curiosidades/colombia-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "d9e580026bb15b5e"
+},
+"en/curiosidades/copa-america-winners-statistics-1916-2024/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "7b209b5fc05a9d76"
+},
 "en/curiosidades/copa-del-rey-winners-statistics-1903-2026/index.html": {
 "pub": "2026-11-29",
 "mod": "2026-11-29",
 "h": "2f640dd31a9aea23"
+},
+"en/curiosidades/copa-libertadores-winners-statistics-1960-2026/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "195f81d1b731fc15"
 },
 "en/curiosidades/cristiano-ronaldo-facts/index.html": {
 "pub": "2026-11-02",
@@ -901,13 +966,13 @@
 },
 "en/curiosidades/football-trivia-by-topic/index.html": {
 "pub": "2026-11-02",
-"mod": "2026-12-04",
-"h": "2589dcefa651cf57"
+"mod": "2026-12-05",
+"h": "7000cae74c744a01"
 },
 "en/curiosidades/index.html": {
 "pub": "2026-10-31",
-"mod": "2026-12-04",
-"h": "2fa4cb43d1c36925"
+"mod": "2026-12-05",
+"h": "19c37f8d8c8a4fa3"
 },
 "en/curiosidades/international-top-scorers/index.html": {
 "pub": "2026-11-01",
@@ -954,6 +1019,11 @@
 "mod": "2026-12-04",
 "h": "0c89dad0bb8ccac6"
 },
+"en/curiosidades/mexico-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "ffa3b45ee6be7596"
+},
 "en/curiosidades/most-competitive-league-big-five-comparison/index.html": {
 "pub": "2026-11-29",
 "mod": "2026-11-29",
@@ -963,6 +1033,11 @@
 "pub": "2026-11-01",
 "mod": "2026-12-04",
 "h": "b10ca9dc82f028fa"
+},
+"en/curiosidades/peru-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "b063e21478d27fbb"
 },
 "en/curiosidades/pichichi-trophy-history/index.html": {
 "pub": "2026-11-01",
@@ -988,6 +1063,11 @@
 "pub": "2026-10-31",
 "mod": "2026-12-04",
 "h": "03f496ee7843a724"
+},
+"en/curiosidades/uruguay-national-team-facts/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "85b24f02e7d01841"
 },
 "en/curiosidades/world-cup-facts/index.html": {
 "pub": "2026-11-02",
@@ -1156,8 +1236,8 @@
 },
 "en/games/football-trivia-quiz-game/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-12-04",
-"h": "b58ab9ac1a8ab1af"
+"mod": "2026-12-05",
+"h": "e798eac33ca600fa"
 },
 "en/games/football-which-one-belongs-quiz/index.html": {
 "pub": "2026-11-16",
@@ -1249,10 +1329,15 @@
 "mod": "2026-12-04",
 "h": "416d017692d28282"
 },
+"historias/historias-futbol-latinoamericano/index.html": {
+"pub": "2026-12-05",
+"mod": "2026-12-05",
+"h": "56abb4b482521ee1"
+},
 "historias/index.html": {
 "pub": "2026-11-05",
-"mod": "2026-12-04",
-"h": "66ab1964c4a3bf2a"
+"mod": "2026-12-05",
+"h": "724cc130cf5172b9"
 },
 "historias/leyendas-historias-del-futbol/index.html": {
 "pub": "2026-11-05",
@@ -1286,8 +1371,8 @@
 },
 "index.html": {
 "pub": "2026-10-30",
-"mod": "2026-12-04",
-"h": "878a30a7dddabe8c"
+"mod": "2026-12-05",
+"h": "fa79ac093290cb13"
 },
 "it/curiosidades/campeones/index.html": {
 "pub": "2026-10-31",
@@ -1416,8 +1501,8 @@
 },
 "juegos/trivia-futbol-preguntas/index.html": {
 "pub": "2026-11-23",
-"mod": "2026-12-04",
-"h": "572931938f03b665"
+"mod": "2026-12-05",
+"h": "62352e60aeb233db"
 },
 "juegos/zoom-out-juego-de-ciudades-futbol/index.html": {
 "pub": "2026-11-27",

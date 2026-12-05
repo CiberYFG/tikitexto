@@ -19,7 +19,7 @@ const unicos = (a) => Array.from(new Set(a));
 
 const UI = {
   kicker: ["Juego de preguntas", "Quiz game", "Jogo de perguntas", "Jeu de questions", "Gioco a quiz", "Quizspiel"],
-  sub: ["10 preguntas de fútbol de dificultad creciente: Champions, Mundiales, Balón de Oro y récords.", "10 football questions of rising difficulty: Champions League, World Cups, Ballon d'Or and records.", "10 perguntas de futebol com dificuldade crescente: Champions, Copas do Mundo, Bola de Ouro e recordes.", "10 questions de football de difficulté croissante : Ligue des champions, Coupes du monde, Ballon d'Or et records.", "10 domande di calcio a difficoltà crescente: Champions, Mondiali, Pallone d'Oro e record.", "10 Fußballfragen mit steigender Schwierigkeit: Champions League, Weltmeisterschaften, Ballon d'Or und Rekorde."],
+  sub: ["10 preguntas de fútbol de dificultad creciente: Champions, Mundiales, Copa América, Libertadores, Balón de Oro y récords.", "10 football questions of rising difficulty: Champions League, World Cups, Copa América, Libertadores, Ballon d'Or and records.", "10 perguntas de futebol com dificuldade crescente: Champions, Copas do Mundo, Copa América, Libertadores, Bola de Ouro e recordes.", "10 questions de football de difficulté croissante : Ligue des champions, Coupes du monde, Copa América, Libertadores, Ballon d'Or et records.", "10 domande di calcio a difficoltà crescente: Champions, Mondiali, Copa América, Libertadores, Pallone d'Oro e record.", "10 Fußballfragen mit steigender Schwierigkeit: Champions League, Weltmeisterschaften, Copa América, Libertadores, Ballon d'Or und Rekorde."],
   p1: ["Lee la pregunta y elige entre 4 respuestas antes de que se acabe el tiempo.", "Read the question and pick one of 4 answers before time runs out.", "Leia a pergunta e escolha entre 4 respostas antes que o tempo acabe.", "Lis la question et choisis parmi 4 réponses avant la fin du temps.", "Leggi la domanda e scegli tra 4 risposte prima che finisca il tempo.", "Lies die Frage und wähle eine von 4 Antworten, bevor die Zeit abläuft."],
   p2: ["Más puntos cuanto más rápido aciertes y más racha lleves. Tienes un comodín 50:50.", "The faster you answer and the longer your streak, the more points. You get one 50:50 lifeline.", "Quanto mais rápido você acertar e maior a sequência, mais pontos. Você tem um coringa 50:50.", "Plus tu réponds vite et plus ta série est longue, plus tu gagnes de points. Tu as un joker 50:50.", "Più rispondi in fretta e più è lunga la serie, più punti fai. Hai un jolly 50:50.", "Je schneller du antwortest und je länger deine Serie, desto mehr Punkte. Du hast einen 50:50-Joker."],
   p3: ["Reto de hoy: con 7 o más aciertos, ⚡ +1 tikitexto. En modo libre, con 10 de 10.", "Today's challenge: 7 or more correct earns ⚡ +1 tikitext. In free play, 10 out of 10.", "Desafio de hoje: com 7 ou mais acertos, ⚡ +1 tikitexto. No modo livre, com 10 de 10.", "Défi du jour : à partir de 7 bonnes réponses, ⚡ +1 tikitexto. En mode libre, avec 10 sur 10.", "Sfida di oggi: con 7 o più risposte giuste, ⚡ +1 tikitexto. In modalità libera, con 10 su 10.", "Heutige Challenge: ab 7 richtigen Antworten ⚡ +1 Tikitext. Im freien Spiel bei 10 von 10."],
@@ -46,6 +46,7 @@ const UI = {
     todo: ["Todo", "All", "Tudo", "Tout", "Tutto", "Alles"], ch: ["Champions", "Champions", "Champions", "Champions", "Champions", "Champions"],
     mu: ["Mundiales", "World Cups", "Copas do Mundo", "Coupes du monde", "Mondiali", "Weltmeisterschaften"], oro: ["Balón de Oro", "Ballon d'Or", "Bola de Ouro", "Ballon d'Or", "Pallone d'Oro", "Ballon d'Or"],
     rec: ["Récords", "Records", "Recordes", "Records", "Record", "Rekorde"],
+    am: ["Sudamérica", "South America", "América do Sul", "Amérique du Sud", "Sudamerica", "Südamerika"],
   },
   pen: ["en penaltis", "on penalties", "nos pênaltis", "aux tirs au but", "ai rigori", "im Elfmeterschießen"], pro: ["prórroga", "after extra time", "após prorrogação", "après prolongation", "dopo i supplementari", "nach Verlängerung"],
   y: [" y ", " and ", " e ", " et ", " e ", " und "],
@@ -70,6 +71,15 @@ const Q = {
   oro_gan: ["¿Quién ganó el Balón de Oro en {y}?", "Who won the Ballon d'Or in {y}?", "Quem ganhou a Bola de Ouro em {y}?", "Qui a remporté le Ballon d'Or en {y} ?", "Chi vinse il Pallone d'Oro nel {y}?", "Wer gewann {y} den Ballon d'Or?"],
   oro_n: ["¿Cuántos Balones de Oro ha ganado {n}?", "How many Ballons d'Or has {n} won?", "Quantas Bolas de Ouro {n} ganhou?", "Combien de Ballons d'Or {n} a-t-il remportés ?", "Quanti Palloni d'Oro ha vinto {n}?", "Wie viele Ballons d'Or hat {n} gewonnen?"],
   oro_sin: ["¿En qué año no se entregó el Balón de Oro?", "In which year was the Ballon d'Or not awarded?", "Em que ano a Bola de Ouro não foi entregue?", "En quelle année le Ballon d'Or n'a-t-il pas été décerné ?", "In quale anno non fu assegnato il Pallone d'Oro?", "In welchem Jahr wurde der Ballon d'Or nicht vergeben?"],
+  ca_camp: ["¿Quién ganó la Copa América de {y}?", "Who won the {y} Copa América?", "Quem ganhou a Copa América de {y}?", "Qui a gagné la Copa América {y} ?", "Chi ha vinto la Copa América {y}?", "Wer gewann die Copa América {y}?"],
+  ca_sub: ["Copa América {y}: ganó {c}. ¿Quién fue segundo?", "{y} Copa América: {c} won. Who finished second?", "Copa América {y}: {c} venceu. Quem ficou em segundo?", "Copa América {y} : {c} a gagné. Qui a fini deuxième ?", "Copa América {y}: ha vinto {c}. Chi è arrivato secondo?", "Copa América {y}: {c} gewann. Wer wurde Zweiter?"],
+  ca_n: ["¿Cuántas Copas América ha ganado {c}?", "How many Copa América titles have {c} won?", "Quantas Copas América {c} ganhou?", "Combien de Copa América {c} a-t-il gagnées ?", "Quante Copa América ha vinto {c}?", "Wie oft hat {c} die Copa América gewonnen?"],
+  ca_mas: ["¿Qué selección ha ganado más Copas América?", "Which nation has won the most Copa América titles?", "Qual seleção ganhou mais Copas América?", "Quelle sélection a gagné le plus de Copa América ?", "Quale nazionale ha vinto più Copa América?", "Welche Nationalmannschaft hat die Copa América am häufigsten gewonnen?"],
+  lib_camp: ["¿Qué club ganó la Copa Libertadores de {y}?", "Which club won the {y} Copa Libertadores?", "Qual clube ganhou a Copa Libertadores de {y}?", "Quel club a gagné la Copa Libertadores {y} ?", "Quale club ha vinto la Copa Libertadores {y}?", "Welcher Verein gewann die Copa Libertadores {y}?"],
+  lib_sub: ["Final de la Libertadores {y}: ganó {c}. ¿A quién derrotó?", "{y} Libertadores final: {c} won. Who did they beat?", "Final da Libertadores {y}: o {c} venceu. Quem derrotou?", "Finale de la Libertadores {y} : {c} a gagné. Qui a-t-il battu ?", "Finale della Libertadores {y}: ha vinto {c}. Chi ha battuto?", "Libertadores-Finale {y}: {c} gewann. Gegen wen?"],
+  lib_n: ["¿Cuántas Copas Libertadores ha ganado {c}?", "How many Copa Libertadores titles have {c} won?", "Quantas Libertadores o {c} ganhou?", "Combien de Copa Libertadores {c} a-t-il gagnées ?", "Quante Copa Libertadores ha vinto {c}?", "Wie oft hat {c} die Copa Libertadores gewonnen?"],
+  lib_mas: ["¿Qué club ha ganado más Copas Libertadores?", "Which club has won the most Copa Libertadores titles?", "Qual clube ganhou mais Copas Libertadores?", "Quel club a gagné le plus de Copa Libertadores ?", "Quale club ha vinto più Copa Libertadores?", "Welcher Verein hat die Copa Libertadores am häufigsten gewonnen?"],
+  lib_pais: ["¿De qué país es {c}, campeón de la Libertadores en {y}?", "Which country are {c}, {y} Libertadores winners, from?", "De que país é o {c}, campeão da Libertadores em {y}?", "De quel pays est {c}, vainqueur de la Libertadores en {y} ?", "Di quale paese è {c}, campione della Libertadores nel {y}?", "Aus welchem Land kommt {c}, Libertadores-Sieger {y}?"],
   rec: ["{n}: ¿cuántos?", "{n}: how many?", "{n}: quantos?", "{n} : combien ?", "{n}: quanti?", "{n}: wie viele?"],
 };
 const SCORES = ["1-0", "2-0", "2-1", "3-0", "3-1", "4-1", "4-0", "5-0", "3-2"];
@@ -132,6 +142,30 @@ export function banco(D) {
   });
   ganadores.filter((k) => nOro[k] >= 2).forEach((k) => P({ id: "oro_n:" + k, cat: "oro", tipo: "oro_n", d: /Messi|Cristiano/.test(k) ? 0 : 1, n: k, ok: { t: "num", v: nOro[k] }, pool: numPool(nOro[k]) }));
   P({ id: "oro_sin", cat: "oro", tipo: "oro_sin", d: 1, ok: txt("2020"), pool: ["2016", "2017", "2018", "2019", "2021", "2022"].map(txt) });
+  /* Sudamérica: Copa América y Libertadores */
+  if (T.ca && T.lib) {
+    const caSel = unicos(T.ca.reduce((a, x) => a.concat([x[2], x[3]]), [])), caCamp = Object.keys(T.caN);
+    T.ca.forEach((x) => {
+      const y = x[0], c = x[2], s2 = x[3];
+      P({ id: "ca_camp:" + y, cat: "am", tipo: "ca_camp", d: y >= 2000 ? 0 : y >= 1975 ? 1 : 2, y: y, ok: pais(c), pool: caSel.filter((k) => k !== c).map(pais) });
+      P({ id: "ca_sub:" + y, cat: "am", tipo: "ca_sub", d: y >= 1990 ? 1 : 2, y: y, c: c, ok: pais(s2), pool: caSel.filter((k) => k !== s2 && k !== c).map(pais) });
+    });
+    caCamp.forEach((k) => P({ id: "ca_n:" + k, cat: "am", tipo: "ca_n", d: T.caN[k] >= 9 ? 1 : 2, c: k, ok: { t: "num", v: T.caN[k] }, pool: numPool(T.caN[k]) }));
+    P({ id: "ca_mas", cat: "am", tipo: "ca_mas", d: 0, ok: pais("Argentina"), pool: ["Uruguay", "Brasil", "Paraguay", "Chile", "Perú", "Colombia"].map(pais) });
+    const nL = {}, anosL = {}; T.lib.forEach((x) => { nL[x[1]] = (nL[x[1]] || 0) + 1; (anosL[x[1]] = anosL[x[1]] || []).push(x[0]); });
+    const campL = Object.keys(nL), finL = unicos(T.lib.reduce((a, x) => a.concat([x[1], x[2]]), [])), paisesL = unicos(Object.values(T.libP));
+    const PNOM = { AR: "Argentina", BR: "Brasil", UY: "Uruguay", PY: "Paraguay", CO: "Colombia", CL: "Chile", EC: "Ecuador", PE: "Perú", MX: "México" };
+    T.lib.forEach((x) => {
+      const y = x[0], c = x[1], s2 = x[2];
+      let pool = campL.filter((k) => k !== c && anosL[k].some((a) => Math.abs(a - y) <= 20));
+      if (pool.length < 4) pool = campL.filter((k) => k !== c);
+      P({ id: "lib_camp:" + y, cat: "am", tipo: "lib_camp", d: y >= 2015 ? 0 : y >= 1990 ? 1 : 2, y: y, ok: club(c), pool: pool.map(club) });
+      P({ id: "lib_sub:" + y, cat: "am", tipo: "lib_sub", d: y >= 2010 ? 1 : 2, y: y, c: c, ok: club(s2), pool: finL.filter((k) => k !== s2 && k !== c).map(club) });
+      if (y % 3 === 0) P({ id: "lib_pais:" + y, cat: "am", tipo: "lib_pais", d: 1, y: y, c: c, ok: pais(PNOM[T.libP[c]]), pool: paisesL.filter((k) => k !== T.libP[c]).map((k) => pais(PNOM[k])) });
+    });
+    campL.filter((k) => nL[k] >= 2).forEach((k) => P({ id: "lib_n:" + k, cat: "am", tipo: "lib_n", d: nL[k] >= 4 ? 1 : 2, c: k, ok: { t: "num", v: nL[k] }, pool: numPool(nL[k]) }));
+    P({ id: "lib_mas", cat: "am", tipo: "lib_mas", d: 0, ok: club("Independiente"), pool: ["Boca Juniors", "Peñarol", "River Plate", "Estudiantes", "Flamengo", "Palmeiras", "Santos"].map(club) });
+  }
   /* récords del Comparador */
   if (D) ["jugadores", "equipos", "selecciones", "entrenadores"].forEach((cat) => {
     const bl = D[cat]; if (!bl) return;
@@ -247,6 +281,8 @@ export function abrir(api, raiz) {
     if (q.cat === "ch") { const f = T.finales.filter((z) => z[0] === q.y)[0]; return f ? q.y + " · " + nm(f[1]) + " " + trRes(f[3]) + " " + nm(f[2]) + " · " + nm(f[4]) : q.y + " · " + nm(T.campeones.filter((z) => z[0] === q.y)[0][1]); }
     if (q.cat === "mu") { const m = T.mundiales.filter((z) => z[0] === q.y)[0]; return m ? q.y + " · " + nm(m[2]) + " – " + nm(m[3]) + " · " + unir(m[1].map(nm)) + (m[5] ? " · " + m[5][0] + " (" + m[5][1] + ")" : "") : ""; }
     if (q.cat === "oro") return q.y + " · " + q.ok.v;
+    if (q.cat === "am" && /^ca_/.test(q.tipo)) { const x = T.ca.filter((z) => z[0] === q.y)[0]; return x ? q.y + " · " + nm(x[2]) + " – " + nm(x[3]) + (x[1] ? " · " + nm(x[1]) : "") : ""; }
+    if (q.cat === "am") { const x = T.lib.filter((z) => z[0] === q.y)[0]; return x ? q.y + " · " + nm(x[1]) + " – " + nm(x[2]) : ""; }
     return "";
   }
 
@@ -259,7 +295,7 @@ export function abrir(api, raiz) {
     const d = datos(), hecho = d.dia === hoy();
     $("[data-dia-t]").textContent = (hecho ? "✔ " : "📅 ") + (hecho ? tr("diaHecho") : tr("dia"));
     $("[data-dia-s]").textContent = hecho ? d.diaAc + "/" + NPREG + " · " + d.diaPts + " " + tr("puntos") : tr("diaSub");
-    const cats = ["todo", "ch", "mu", "oro"].concat(CP ? ["rec"] : []);
+    const cats = ["todo", "ch", "mu", "oro", "am"].concat(CP ? ["rec"] : []);
     $("[data-chips]").innerHTML = cats.map((c) => '<button type="button" class="tv-chip' + (S.cat === c ? " on" : "") + '" data-tv="cat" data-c="' + c + '">' + UI.cat[c][L] + "</button>").join("") + '<button type="button" class="tv-chip tv-chip--go" data-tv="libre">▶ ' + tr("libre") + "</button>";
     $("[data-stats]").textContent = (d.mejor ? "🏆 " + d.mejor + " · " : "") + (d.racha > 1 ? "🔥 " + d.racha + " " + tr("racha") + " · " : "") + (d.part ? d.part + " ⚽ · " : "") + tr("fuente") + " " + T.fecha;
   }

@@ -64,6 +64,7 @@ FAQ_TEMAS = {
   ("¿Quién es el máximo goleador de la Premier League?", "Who is the Premier League's all-time top scorer?", "Alan Shearer, con 260 goles.", "Alan Shearer, with 260 goals.")],
 }
 FAQ_TEMAS.update(T.FAQ_NUEVOS)
+FAQ_TEMAS.update(T.FAQ_LATAM)
 
 CLUBES_EU = {"curiosidades-real-madrid": "Real Madrid", "curiosidades-barcelona": "Barcelona", "curiosidades-manchester-united": "Manchester United",
              "curiosidades-liverpool": "Liverpool", "curiosidades-bayern-munich": "Bayern de Múnich", "curiosidades-juventus": "Juventus", "curiosidades-ac-milan": "Milan"}
@@ -155,6 +156,44 @@ def bloque_calculado(L, t):
         h += "<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in cab) + f"</tr></thead><tbody>{fil}</tbody></table>\n"
     return h
 
+SEL_LATAM = {"curiosidades-seleccion-argentina": ("Argentina", "AR"), "curiosidades-seleccion-mexico": ("México", "MX"), "curiosidades-seleccion-uruguay": ("Uruguay", "UY"),
+             "curiosidades-seleccion-chile": ("Chile", "CL"), "curiosidades-seleccion-peru": ("Perú", "PE"), "curiosidades-seleccion-colombia": ("Colombia", "CO"),
+             "curiosidades-seleccion-brasil": ("Brasil", "BR")}
+def bloque_latam(L, t):
+    """historial calculado en la Copa América y títulos de los clubes del país en la Libertadores (tools/latam_palmares.py)"""
+    if t["es"] not in SEL_LATAM: return ""
+    import latam_palmares as P
+    es = L.lang == "es"; sel, pk = SEL_LATAM[t["es"]]; nom = sel if es else P.SEL_EN.get(sel, sel)
+    ya = lambda y: "1959 (Ecuador)" if y == 1959.5 else ("1959 (Argentina)" if y == 1959 else str(int(y)))
+    pos = {0: [], 1: [], 2: []}
+    for y, sd, c, a, b in P.COPA_AMERICA:
+        for k, x in enumerate((c, a, b)):
+            if x == sel: pos[k].append(y)
+    casa = [y for y, sd, c, a, b in P.COPA_AMERICA if sd == sel]
+    h = f"<h2>{e(('%s en la Copa América, en cifras' % nom) if es else ('%s in the Copa América, in numbers' % nom))}</h2>\n"
+    lab = (("Campeón", "Subcampeón", "Tercero") if es else ("Winner", "Runner-up", "Third"))
+    if es:
+        p = f"{nom} suma {len(pos[0])} {_pl(len(pos[0]), 'título', 'títulos')}, {len(pos[1])} {_pl(len(pos[1]), 'subcampeonato', 'subcampeonatos')} y {len(pos[2])} {_pl(len(pos[2]), 'tercer puesto', 'terceros puestos')} en la Copa América. "
+        if casa: p += f"Ha sido sede {len(casa)} {_pl(len(casa), 'vez', 'veces')} y ganó en casa {sum(1 for y in casa if y in pos[0])}. "
+    else:
+        p = f"{nom} have {len(pos[0])} {_pl(len(pos[0]), 'title', 'titles')}, {len(pos[1])} runner-up {_pl(len(pos[1]), 'finish', 'finishes')} and {len(pos[2])} third {_pl(len(pos[2]), 'place', 'places')} in the Copa América. "
+        if casa: p += f"They have hosted it {len(casa)} {_pl(len(casa), 'time', 'times')} and won at home {sum(1 for y in casa if y in pos[0])}. "
+    h += f"<p>{e(p)}</p>\n<table><thead><tr><th>{'Puesto' if es else 'Finish'}</th><th>{'Veces' if es else 'Times'}</th><th>{'Años' if es else 'Years'}</th></tr></thead><tbody>"
+    h += "".join(f"<tr><td>{lab[k]}</td><td>{len(pos[k])}</td><td>{e(', '.join(ya(y) for y in pos[k]) or '—')}</td></tr>" for k in range(3)) + "</tbody></table>\n"
+    gan = P.cuenta(c for y, c, s, _ in P.LIBERTADORES if P.PAIS_CLUB[c] == pk)
+    sub = P.cuenta(s for y, c, s, _ in P.LIBERTADORES if P.PAIS_CLUB[s] == pk)
+    h += f"<h2>{e(('Los clubes de %s en la Copa Libertadores' % nom) if es else ('Clubs from %s in the Copa Libertadores' % nom))}</h2>\n"
+    if gan:
+        txt = (f"Los clubes de {nom} han ganado {sum(n for _, n in gan)} Libertadores: " + ", ".join(f"{c} ({n})" for c, n in gan) + "." if es else
+               f"Clubs from {nom} have won {sum(n for _, n in gan)} Libertadores titles: " + ", ".join(f"{c} ({n})" for c, n in gan) + ".")
+    else:
+        txt = (f"Ningún club de {nom} ha ganado la Libertadores, pero han llegado a la final: " + ", ".join(f"{c} ({', '.join(str(y) for y, cc, s, _ in P.LIBERTADORES if s == c)})" for c, n in sub) + "." if es else
+               f"No club from {nom} has won the Libertadores, but some have reached the final: " + ", ".join(f"{c} ({', '.join(str(y) for y, cc, s, _ in P.LIBERTADORES if s == c)})" for c, n in sub) + ".")
+    h += f"<p>{e(txt)} {e('Cálculo propio a partir de los palmarés completos de RSSSF y la CONMEBOL.' if es else 'Our own calculation from the complete RSSSF and CONMEBOL records.')} "
+    import curiosidades_latam as X
+    h += f'<a href="{L.url("curiosidades/" + X.CA[L.lang] + "/")}">{e("Estudio de la Copa América" if es else "Copa América study")}</a> · <a href="{L.url("curiosidades/" + X.LIB[L.lang] + "/")}">{e("Estudio de la Libertadores" if es else "Libertadores study")}</a></p>\n'
+    return h
+
 def pagina(L, t):
     es = L.lang == "es"; k = 0 if es else 1
     ruta = "curiosidades/" + t[L.lang] + "/"
@@ -167,6 +206,7 @@ def pagina(L, t):
         h += entrada(L, ICONOS[t["ic"]], str(i + 1), e(x[k]), [e(x[2 + k])], None, f"h{i}")
     h += bloque_calculado(L, t)
     h += bloque_liga(L, t)
+    h += bloque_latam(L, t)
     h += C.faq(L, FAQ_TEMAS.get(t["es"], []))
     ext, internos = [], []
     for n, u in t["src"]:

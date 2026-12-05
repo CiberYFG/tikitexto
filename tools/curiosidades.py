@@ -744,6 +744,20 @@ def ligas_panel(L):
     h += f'<a class="tarjeta tc" href="{L.url("curiosidades/" + c[L.lang] + "/")}"{_col("#0f172a")}>{LIGA}<b>{e(c["t"][i].split("?")[0] + "?")}</b><span>{e("Comparativa de las cinco con seis medidas" if es else "The five compared with six measures")}</span></a>\n'
     return h + '</div>\n'
 
+def latam_panel(L):
+    """estudios de la Copa América y la Libertadores + selecciones de Latinoamérica + historias (tools/curiosidades_latam.py)"""
+    import curiosidades_latam as X
+    es = L.lang == "es"; i = 0 if es else 1
+    h = '<div class="tarjetas">\n'
+    for p, txt in X.resumen(L):
+        h += f'<a class="tarjeta tc" href="{L.url("curiosidades/" + p[L.lang] + "/")}"{_col(p["col"])}>{COPA}<b>{e(p["t"][i].split(":")[0])}</b><span>{e(txt)}</span></a>\n'
+    h += '</div>\n'
+    sel = X.TEMAS_ENL + [("curiosidades-seleccion-brasil", "brazil-national-team-facts", "Selección de Brasil", "Brazil")]
+    h += f'<div class="chips"{_col("#0ea5e9")}>' + "".join(f'<a href="{L.url("curiosidades/" + (a if es else b) + "/")}">{e(c if es else d)}</a>' for a, b, c, d in sel) + '</div>\n'
+    if es:
+        h += '<p><a href="/historias/historias-futbol-latinoamericano/">Historias del fútbol latinoamericano: Palermo, Chilavert, Higuita, el 5-0 del Monumental… →</a></p>\n'
+    return h
+
 def pagina_indice(L):
     u = L.ui; ruta = "curiosidades/"
     es = L.lang == "es"
@@ -773,6 +787,9 @@ def pagina_indice(L):
     h += tema("#ffc83d", "🧪", "Laboratorio de datos · estudios propios" if es else "Data lab · our own studies", "Cifras que calculamos nosotros con gráficos y tablas interactivas que puedes filtrar, ordenar y descargar." if es else "Figures we compute ourselves, with charts and interactive tables you can filter, sort and download.", "4 " + ("estudios" if es else "studies"), lab_panel(L), clase="lab")
     # 0b) las grandes ligas en datos (estudios propios calculados con los palmarés completos)
     h += tema("#e11d48", "🏆", "Las grandes ligas en datos" if es else "The big leagues in numbers", "Todos los campeones de LaLiga, Premier, Serie A, Bundesliga y Ligue 1, con rachas, sequías y décadas, y cuál es la liga más competida." if es else "Every champion of LaLiga, the Premier League, Serie A, the Bundesliga and Ligue 1, with streaks, droughts and decades, and which league is the most competitive.", "7 " + ("estudios" if es else "studies"), ligas_panel(L))
+    # 0c) fútbol de Latinoamérica (Copa América, Libertadores y selecciones)
+    if L.lang in ("es", "en"):
+        h += tema("#0ea5e9", "🌎", "Fútbol de Latinoamérica" if es else "Latin American football", "Todas las Copas América y Libertadores en datos, y curiosidades de Argentina, México, Uruguay, Chile, Perú, Colombia y Brasil." if es else "Every Copa América and Libertadores in numbers, plus facts about Argentina, Mexico, Uruguay, Chile, Peru, Colombia and Brazil.", ("2 estudios · 7 selecciones" if es else "2 studies · 7 nations"), latam_panel(L))
     # 1) artículos (solo español): categorías dentro del tema
     if es:
         from articulos_meta import CATS as _CATS, todos as _todos
