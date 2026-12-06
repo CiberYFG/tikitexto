@@ -2420,12 +2420,12 @@ with sync_playwright() as p:
         pav = cav.new_page(); errs_av = []
         pav.on("pageerror", lambda e: errs_av.append(str(e)))
         pav.add_init_script("localStorage.setItem('tikitexto:idioma','es');sessionStorage.setItem('tikitexto:intro','1');")
-        paginas_av = [("curiosidades/", "Curiosidades"), ("articulos/", "Artículos"), ("curiosidades/datos/", "Récords"), ("clases/", "Clases"), ("juegos/", "Guías"), ("sobre-tikitexto.html", "Sobre"), ("aviso-legal.html", None), ("adivina-el-jugador/", None), ("404.html", None)]
+        paginas_av = [("curiosidades/", "Curiosidades"), ("historias/", "😂 Historias"), ("articulos/", "Artículos"), ("curiosidades/datos/", "Récords"), ("clases/", "Clases"), ("juegos/", "Guías"), ("sobre-tikitexto.html", "Sobre"), ("aviso-legal.html", None), ("adivina-el-jugador/", None), ("404.html", None)]
         for ruta, activo in paginas_av:
             pav.goto(BASE + ruta, wait_until="domcontentloaded", timeout=60000); pav.wait_for_timeout(250)
             d = pav.evaluate("""(()=>{const n=document.querySelector('nav.menu'); const a=n&&n.querySelector('a[aria-current=page]');
               return {n:!!n, links:n?n.querySelectorAll('a').length:0, act:a?a.textContent.trim():null, aria:n?n.getAttribute('aria-label'):'', salto:!!document.querySelector('a.saltar[href="#contenido"]'), main:!!document.querySelector('main#contenido'), ancho:document.documentElement.scrollWidth<=window.innerWidth+1};})()""")
-            check("menú (%s): barra de navegación con 8 enlaces, saltar al contenido y sin desbordar" % ruta, d["n"] and d["links"] == 8 and d["salto"] and d["main"] and d["ancho"] and d["aria"] == "Navegación principal", str(d))
+            check("menú (%s): barra de navegación con 9 enlaces, saltar al contenido y sin desbordar" % ruta, d["n"] and d["links"] == 9 and d["salto"] and d["main"] and d["ancho"] and d["aria"] == "Navegación principal", str(d))
             check("menú (%s): sección activa = %s" % (ruta, activo), d["act"] == activo, str(d["act"]))
             pav.keyboard.press("Tab"); pav.wait_for_timeout(350)
             top = pav.evaluate("(()=>{const e=document.activeElement; return e && e.classList.contains('saltar') ? e.getBoundingClientRect().top : null})()")
@@ -2859,6 +2859,28 @@ try:
     check("ligas: concordancia de artículos en español (la Juventus, la Sampdoria)", "la Sampdoria" in _ser and "de la Juventus" in _ser and "el Juventus" not in _ser and "del Juventus" not in _ser)
 except Exception as _ex:
     check("ligas: prueba estática", False, str(_ex)[:200])
+
+print("3bi) Historias graciosas e insólitas: colecciones nuevas y accesos destacados (6-dic-2026)")
+try:
+    import importlib.util as _iu2, re as _rh
+    _sp = _iu2.spec_from_file_location("historias_graciosas", _os.path.join(_raiz, "tools", "historias_graciosas.py")); _HG = _iu2.module_from_spec(_sp); _sp.loader.exec_module(_HG)
+    check("historias graciosas: 2 colecciones nuevas con ≥10 historias, títulos únicos y sin repetir colecciones antiguas",
+          len(_HG.NUEVAS) == 2 and all(len(c["items"]) >= 10 for c in _HG.NUEVAS) and len({t for c in _HG.NUEVAS for t, _, _ in c["items"]}) == sum(len(c["items"]) for c in _HG.NUEVAS))
+    _hx = open(_os.path.join(_raiz, "historias/index.html"), encoding="utf-8").read()
+    _orden = _rh.findall(r'href="/historias/([a-z0-9-]+)/"', _hx)
+    check("historias: el índice destaca primero las graciosas e insólitas", _hx.count('class="risa-c') == 2 and _orden[:2] == ["historias-graciosas-del-futbol", "historias-insolitas-del-futbol"], str(_orden[:3]))
+    _ix2 = open(_os.path.join(_raiz, "index.html"), encoding="utf-8").read()
+    check("portada: franja de historias graciosas (solo es) y chip en el cuadro Saber",
+          _rh.search(r'class="vp risa-ini" data-solo-es href="historias/historias-graciosas-del-futbol/"', _ix2) is not None and 'class="chip-risa" href="historias/"' in _ix2)
+    _cu = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").read()
+    _tm = _rh.findall(r'<(?:details|a) class="tema( [a-z]+)?"', _cu)
+    check("curiosidades: franja de historias y la pestaña de historias es la segunda (clase risa)", 'class="risa-ban"' in _cu and len(_tm) > 2 and _tm[0] == " lab" and _tm[1] == " risa", str(_tm[:3]))
+    _ar = open(_os.path.join(_raiz, "articulos/index.html"), encoding="utf-8").read()
+    check("artículos: franja que lleva a las historias graciosas", 'class="risa-ban"' in _ar)
+    _sm2 = open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read()
+    check("historias graciosas: en el sitemap", all(f"historias/{c['slug']}/</loc>" in _sm2 for c in _HG.NUEVAS))
+except Exception as _ex:
+    check("historias graciosas: prueba estática", False, str(_ex)[:200])
 
 print(f"\n{len(ok)} correctas, {len(fallos)} con fallo")
 if fallos:

@@ -336,3 +336,7 @@ dict(slug="futbol-femenino-historias", emoji="👟", c=("#059669", "#34d399"),
 # Colección añadida el 5-dic-2026 (fútbol latinoamericano)
 from historias_latam import COLECCION_LATAM
 COLECCIONES.append(COLECCION_LATAM)
+
+# Historias graciosas e insólitas (6-dic-2026): van las primeras en el índice y en las tarjetas «Más historias»
+from historias_graciosas import NUEVAS as _NUEVAS
+COLECCIONES[0:0] = _NUEVAS

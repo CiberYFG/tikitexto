@@ -145,7 +145,7 @@ def hub(L):
     h = cabecera(L, HUB_T + " | TIKITEXTO", HUB_D, ruta, HUB_T, LIBRO)
     h = solo_es(h).replace(L.ui["checked"], FECHA)
     h = C.inyecta_css(h, C.CSS_TC)
-    h += f'<div class="caja">{e(HUB_D)}</div>\n'
+    h += f'<div class="caja">{e(HUB_D)}</div>\n' + C.risa_banner()
     h += '<div class="bus" data-buscador></div><script src="/buscador.js" defer></script>\n'
     h += '<h2 class="tema-h">Elige un tema</h2>\n' + C.cats_articulos("art")
     return ruta, h + pie(L, "", False)

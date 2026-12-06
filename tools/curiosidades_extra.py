@@ -13,8 +13,8 @@ import peques_data as P
 FECHA_H = "Historias de TIKITEXTO · 5 de noviembre de 2026"
 FECHA_P = "Rincón de los peques · TIKITEXTO"
 HUB_H = "historias"
-HUB_H_T = "Historias y anécdotas del fútbol"
-HUB_H_D = "Historias cortas y curiosas del fútbol: Mundiales increíbles, quién inventó cada cosa, sorpresas, récords raros, mitos y anécdotas de leyendas."
+HUB_H_T = "Historias graciosas y anécdotas del fútbol"
+HUB_H_D = "Historias cortas, reales y divertidas del fútbol: anécdotas graciosas, partidos insólitos, Mundiales increíbles, quién inventó cada cosa, sorpresas, récords raros, mitos y leyendas."
 HUB_P = "peques"
 HUB_P_T = "Fútbol para peques: chistes, adivinanzas, trabalenguas y sopas de letras"
 HUB_P_D = "Un rincón de fútbol para niños: chistes, adivinanzas, trabalenguas, verdadero o falso y sopas de letras con palabras del fútbol. Sin registro y gratis."
@@ -37,6 +37,20 @@ CSS_X = """
 .ganas { font-weight: 800; font-size: 1.1rem; }
 .reini { font: inherit; font-weight: 800; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--linea); background: var(--caja); color: var(--texto); cursor: pointer; }
 .trab p { margin: 0; }
+.risa-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+.risa-c { --c: #c0267a; position: relative; display: block; padding: 18px 18px 14px; border-radius: 20px; text-decoration: none; color: var(--texto); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--c) 16%, var(--caja)), var(--caja) 75%); box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 22%, transparent); }
+.risa-c:hover, .risa-c:focus-visible { box-shadow: 0 0 0 2px var(--c), 0 14px 34px color-mix(in srgb, var(--c) 30%, transparent); outline: none; }
+.risa-c .re { font-size: 2.4rem; line-height: 1; display: inline-block; animation: risaBote 2.4s ease-in-out infinite; }
+.risa-c h3 { margin: 8px 0 4px; font-size: 1.22rem; line-height: 1.25; border: 0; padding: 0; }
+.risa-c > p { margin: 0 0 8px; color: var(--suave); font-size: .92rem; line-height: 1.45; }
+.risa-c ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.risa-c li { font-size: .9rem; line-height: 1.35; padding-left: 18px; position: relative; }
+.risa-c li::before { content: "▸"; position: absolute; left: 2px; color: var(--c); }
+.risa-c .ir { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--c); }
+.risa-c.insolitas { --c: #0f766e; }
+:root[data-tema="oscuro"] .risa-c { --c: #f472b6; } :root[data-tema="oscuro"] .risa-c.insolitas { --c: #2dd4bf; }
+@keyframes risaBote { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-12deg) translateY(-3px); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .risa-c .re { animation: none; } }
 """
 
 SOPA_JS = """<script>(function(){document.querySelectorAll('.sopa-box').forEach(function(box){
@@ -71,6 +85,7 @@ def pagina_coleccion(L, c):
     ruta = f"{HUB_H}/{c['slug']}/"
     h = base(L, c["titulo"], c["desc"], ruta, c["c"], c.get("fecha", FECHA_H))
     h += f'<div class="caja">{c["emoji"]} {e(c["intro"])}</div>\n'
+    if c["slug"] != "historias-graciosas-del-futbol": h += C.risa_banner()
     h += '<p class="indice">' + "".join(f'<a href="#h{i}">{e(t)}</a>' for i, (t, _, _) in enumerate(c["items"])) + '</p>\n'
     for i, (t, ps, dato) in enumerate(c["items"]):
         h += entrada(L, emo(c["emoji"]), str(i + 1), e(t), [e(x) for x in ps], e(dato), f"h{i}")
@@ -83,9 +98,17 @@ def pagina_coleccion(L, c):
 
 def hub_historias(L):
     ruta = HUB_H + "/"
-    h = base(L, HUB_H_T, HUB_H_D, ruta, COLOR_H, FECHA_H)
+    h = base(L, HUB_H_T, HUB_H_D, ruta, COLOR_H, "Historias de TIKITEXTO · actualizado el 6 de diciembre de 2026")
     import hubs_texto as _HT
-    h += f'<div class="caja">{e(HUB_H_D)}</div>\n' + _HT.parrafos("historias", "es") + '<div class="tarjetas">\n'
+    h += f'<div class="caja">{e(HUB_H_D)}</div>\n'
+    # Para reírse: las dos colecciones de historias graciosas e insólitas, destacadas y con sus primeros títulos
+    h += '<div class="gr" style="--c:#c0267a"><h2>😂 Para reírse un rato</h2></div>\n<div class="risa-hub">\n'
+    for c in H.COLECCIONES[:2]:
+        cl = " insolitas" if "insolitas" in c["slug"] else ""
+        lis = "".join(f'<li>{e(t)}</li>' for t, _, _ in c["items"][:6])
+        h += (f'<a class="risa-c{cl}" href="/{HUB_H}/{c["slug"]}/"><span class="re" aria-hidden="true">{c["emoji"]}</span>'
+              f'<h3>{e(c["titulo"])}</h3><p>{e(c["desc"])}</p><ul>{lis}</ul><span class="ir">Leer las {len(c["items"])} historias →</span></a>\n')
+    h += '</div>\n' + _HT.parrafos("historias", "es") + '<div class="gr" style="--c:#7c3aed"><h2>📖 Todas las colecciones</h2></div>\n<div class="tarjetas">\n'
     for c in H.COLECCIONES:
         h += tarjeta(f"/{HUB_H}/{c['slug']}/", c["emoji"], c["c"][0], c["titulo"], c["desc"][:105].rsplit(" ", 1)[0] + "…")
     h += '</div>\n'

@@ -7,7 +7,7 @@ ARIA = {"es": "Navegación principal", "en": "Main navigation", "pt": "Navegaç�
 SALTAR = {"es": "Saltar al contenido", "en": "Skip to content", "pt": "Saltar para o conteúdo", "fr": "Aller au contenu", "it": "Vai al contenuto", "de": "Zum Inhalt springen"}
 
 # (clave, etiqueta, ruta relativa a la raíz; "" = portada)
-_ES = [("home", "Inicio", ""), ("cur", "Curiosidades", "curiosidades/"), ("art", "Artículos", "articulos/"), ("rec", "Récords", "curiosidades/datos/"),
+_ES = [("home", "Inicio", ""), ("cur", "Curiosidades", "curiosidades/"), ("his", "😂 Historias", "historias/"), ("art", "Artículos", "articulos/"), ("rec", "Récords", "curiosidades/datos/"),
        ("cmp", "Comparador", "comparador/"), ("cla", "Clases", "clases/"), ("gui", "Guías", "juegos/"), ("sobre", "Sobre", "sobre-tikitexto.html")]
 _EN = [("home", "Home", ""), ("cur", "Trivia", "en/curiosidades/"), ("rec", "Records", "en/curiosidades/datos/"), ("cmp", "Comparator", "en/football-comparator/"),
        ("cla", "Classes", "en/classes/"), ("gui", "Guides", "en/games/")]
@@ -26,6 +26,7 @@ def clave_de_ruta(ruta, defecto="cur"):
     r = ruta.lstrip("/")
     for pre in ("en/", "pt/", "fr/", "it/", "de/"):
         if r.startswith(pre): r = r[len(pre):]
+    if r.startswith("historias") or r.startswith("peques"): return "his"
     if r.startswith("articulos"): return "art"
     if r.startswith("curiosidades/datos"): return "rec"
     if r.startswith("comparador") or r.startswith("football-comparator"): return "cmp"
@@ -60,6 +61,8 @@ CSS = """
 .menu a:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 .menu-pag { max-width: 760px; margin: 6px auto 0; padding: 0 6px 4px; }
+.menu a[href$="historias/"] { color: #a3165f; background: linear-gradient(100deg, #fff1b8, #ffd6ea); border-color: #f3a3c9; }
+:root[data-tema="oscuro"] .menu a[href$="historias/"] { color: #ffd23f; background: linear-gradient(100deg, rgba(255,210,63,.16), rgba(255,111,181,.2)); border-color: rgba(255,111,181,.5); }
 """
 
 # Variante para las páginas de tools/seo.py (variables --t, --ts, --s, --a)

@@ -1914,6 +1914,22 @@ html.vs-abierto { overflow: hidden; }
 .portal__chips a.chip-cmp, .portal__chips a.chip-cmp:hover { color: #fff; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; border-color: #19e6ff; background: linear-gradient(105deg,#0a1a4a,#6a2cff,#ff2fd6,#19e6ff,#0a1a4a); background-size: 260% 100%; animation: chipOro 4s linear infinite; box-shadow: 0 0 14px rgba(25,230,255,.8); }
 @media (prefers-reduced-motion: reduce) { .portal__chips a.chip-cmp { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .portal__chips a.chip-oro { animation: none; } }
+/* Historias graciosas: franja de la portada y chip del cuadro Saber (6-dic-2026) */
+.risa-ini { display: flex; align-items: center; gap: 14px; max-width: 980px; margin: 4px auto 16px; padding: 14px 18px; border-radius: 22px; text-decoration: none; color: #2a1200; text-align: left;
+  background: linear-gradient(100deg, #ffd23f, #ff9f6e 45%, #ff7ab6); background-size: 200% 100%; animation: risaFondo 8s ease-in-out infinite alternate;
+  box-shadow: 0 12px 30px rgba(224, 64, 143, .3), inset 0 0 0 2px rgba(255,255,255,.45); transition: transform .18s, box-shadow .18s; }
+.risa-ini:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(224, 64, 143, .42), inset 0 0 0 2px #fff; }
+.risa-ini:focus-visible { outline: 4px solid var(--texto); outline-offset: 3px; }
+.risa-ini__e { flex: none; font-size: 2.6rem; line-height: 1; display: inline-block; animation: risaBote 2.4s ease-in-out infinite; }
+.risa-ini__t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.risa-ini__t b { font-size: 1.2rem; font-weight: 900; line-height: 1.2; }
+.risa-ini__t span { font-size: .9rem; line-height: 1.35; color: #3d1d05; }
+.risa-ini__ir { margin-left: auto; flex: none; font-weight: 900; padding: 9px 16px; border-radius: 999px; background: #2a1200; color: #ffd23f; white-space: nowrap; }
+@media (max-width: 560px) { .risa-ini { gap: 10px; padding: 12px 14px; border-radius: 18px; } .risa-ini__t span { display: none; } .risa-ini__e { font-size: 2rem; } .risa-ini__t b { font-size: 1.02rem; } .risa-ini__ir { padding: 8px 12px; font-size: .86rem; } }
+.portal__chips a.chip-risa, .portal__chips a.chip-risa:hover { color: #4a0f2c; font-weight: 900; border-color: #fff; background: linear-gradient(100deg, #ffd23f, #ffb3d6); box-shadow: 0 0 14px rgba(255, 122, 182, .7); }
+@keyframes risaBote { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-12deg) translateY(-3px); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(0); } }
+@keyframes risaFondo { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .risa-ini, .risa-ini__e { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .portal__card--juegos, .portal__card--saber::before { animation: none; } }
 /* ===== Tarjeta Juegos: noche de estadio con neón RGB ===== */
 .portal__card--videos { background: radial-gradient(120% 100% at 85% 0%, #ff3d6e 0%, #9a1f63 32%, #34114f 66%, #0c0720 100%); box-shadow: 0 18px 40px rgba(255, 45, 100, .35), inset 0 0 0 1px rgba(255,255,255,.2); }
@@ -2478,6 +2494,11 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
     <p class="vp inicio__etiqueta">Datos y curiosidades del fútbol</p>
     <h1 class="vp inicio__titulo">Historia, datos y curiosidades<br><span>del fútbol</span></h1>
     <div class="vp bus" data-buscador></div>
+    <a class="vp risa-ini" data-solo-es href="historias/historias-graciosas-del-futbol/">
+      <span class="risa-ini__e" aria-hidden="true">😂</span>
+      <span class="risa-ini__t"><b>Historias graciosas del fútbol</b><span>Un jeque que anuló un gol, un portero olvidado en la niebla, un partido de 203 minutos… Historias reales para reírse.</span></span>
+      <span class="risa-ini__ir">Leer historias</span>
+    </a>
     <div class="vp portal" id="portal">
       <button type="button" class="portal__card portal__card--juegos" id="portalJuegos">
         <span class="jg-fondo" aria-hidden="true">
@@ -2507,6 +2528,7 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
         <h2 class="portal__titulo" id="saberTitulo"><a class="portal__enlace" data-curio="" href="curiosidades/">Saber</a></h2>
         <p class="portal__texto">Historia, datos y curiosidades del fútbol</p>
         <ul class="portal__chips">
+        <li data-solo-es><a class="chip-risa" href="historias/">😂 Historias graciosas</a></li>
         <li data-solo-es><a class="chip-oro" href="articulos/balon-de-oro/">🏆 Balón de Oro</a></li>
         <li data-solo-es><a  href="articulos/">Artículos</a></li>
         <li data-solo-es-en><a data-curio="datos/" href="curiosidades/datos/">Récords y rankings</a></li>

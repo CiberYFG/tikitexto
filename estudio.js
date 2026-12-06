@@ -46,7 +46,7 @@
       var col = t.style.getPropertyValue("--c") || "";
       var link = t.tagName === "A" ? t.getAttribute("href") : null;
       var id = "est-p" + i;
-      var b = el("button", "est-tab" + (t.classList.contains("lab") ? " lab" : "") + (t.classList.contains("oro") ? " oro" : ""));
+      var b = el("button", "est-tab" + (t.classList.contains("lab") ? " lab" : "") + (t.classList.contains("oro") ? " oro" : "") + (t.classList.contains("risa") ? " risa" : ""));
       b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", id); b.id = "est-t" + i;
       if (col) b.style.setProperty("--c", col);
       var te = el("span", "te", emo); te.setAttribute("aria-hidden", "true");

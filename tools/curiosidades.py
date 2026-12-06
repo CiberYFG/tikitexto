@@ -651,6 +651,12 @@ def pagina_trofeos(L):
 def _col(c):
     return f' style="--c:{c}"'
 
+def risa_banner():
+    """Franja llamativa que lleva a las historias graciosas (estilos en /estudio.css, clase .risa-ban). Solo español."""
+    return ('<a class="risa-ban" href="/historias/historias-graciosas-del-futbol/"><span class="rb-e" aria-hidden="true">😂</span>'
+            '<span class="rb-t"><b>Historias graciosas del fútbol</b><span>Un jeque que anuló un gol, un portero olvidado en la niebla, un partido de 203 minutos… Historias reales para reírse.</span></span>'
+            '<span class="rb-ir">Leer →</span></a>\n')
+
 def tema(col, emoji, titulo, desc, n, cuerpo, name="cur", abierto=False, clase=""):
     """Tema desplegable: hay que pulsarlo para ver su contenido (name = acordeón exclusivo)."""
     nn = f'<span class="t-n">{e(n)}</span>' if n else '<span class="t-n" style="padding:0"></span>'
@@ -781,10 +787,20 @@ def pagina_indice(L):
     def grupo(col, titulo, desc, enlace=None, texto_enlace=""):
         a = f'<a class="todo" href="{enlace}">{e(texto_enlace)} →</a>' if enlace else ""
         return f'<div class="gr"{_col(col)}><h2>{e(titulo)}</h2>{a}</div>\n<p class="gr-d">{e(desc)}</p>\n'
+    if es:
+        h += risa_banner()
     h += '<div class="bus" data-buscador></div><script src="/buscador.js" defer></script>\n'
     h += f'<h2 class="tema-h">{"Elige un tema" if es else "Pick a topic"}</h2>\n'
     # 0) laboratorio de datos (panel estrella, primero)
     h += tema("#ffc83d", "🧪", "Laboratorio de datos · estudios propios" if es else "Data lab · our own studies", "Cifras que calculamos nosotros con gráficos y tablas interactivas que puedes filtrar, ordenar y descargar." if es else "Figures we compute ourselves, with charts and interactive tables you can filter, sort and download.", "4 " + ("estudios" if es else "studies"), lab_panel(L), clase="lab")
+    # 0a) historias graciosas e insólitas (solo español): segunda pestaña, destacada (clase «risa»)
+    if es:
+        import historias_data as _HD
+        cu = '<div class="tarjetas">\n'
+        for c in _HD.COLECCIONES:
+            cu += f'<a class="tarjeta tc" href="/historias/{c["slug"]}/"{_col(c["c"][0])}><span class="emo" aria-hidden="true">{c["emoji"]}</span><b>{e(c["titulo"])}</b><span class="min">{len(c["items"])} historias</span></a>\n'
+        cu += '</div>\n<p><a href="/historias/">Ver todas las historias →</a></p>\n'
+        h += tema("#c0267a", "😂", "Historias graciosas y anécdotas", "Historias reales para reírse: un jeque que anuló un gol, un partido de 203 minutos, un balón de playa que marcó en la Premier… y Mundiales, mitos y leyendas.", f"{sum(len(c['items']) for c in _HD.COLECCIONES)} historias", cu, clase="risa")
     # 0b) las grandes ligas en datos (estudios propios calculados con los palmarés completos)
     h += tema("#e11d48", "🏆", "Las grandes ligas en datos" if es else "The big leagues in numbers", "Todos los campeones de LaLiga, Premier, Serie A, Bundesliga y Ligue 1, con rachas, sequías y décadas, y cuál es la liga más competida." if es else "Every champion of LaLiga, the Premier League, Serie A, the Bundesliga and Ligue 1, with streaks, droughts and decades, and which league is the most competitive.", "7 " + ("estudios" if es else "studies"), ligas_panel(L))
     # 0c) fútbol de Latinoamérica (Copa América, Libertadores y selecciones)
@@ -814,12 +830,6 @@ def pagina_indice(L):
     h += tema("#ea580c", "⚡", "Curiosidades por equipos y jugadores" if es else "Trivia by club and player", "Real Madrid, Barça, Messi, Cristiano, Premier League y más." if es else "Real Madrid, Barça, Messi, Cristiano, the Premier League and more.", f"{len(_T.TEMAS)} " + ("temas" if es else "topics"), cu)
     # 4b) historias y peques (solo español)
     if es:
-        import historias_data as _HD, peques_data as _PD
-        cu = '<div class="tarjetas">\n'
-        for c in _HD.COLECCIONES:
-            cu += f'<a class="tarjeta tc" href="/historias/{c["slug"]}/"{_col(c["c"][0])}><span class="emo" aria-hidden="true">{c["emoji"]}</span><b>{e(c["titulo"])}</b><span class="min">{len(c["items"])} historias</span></a>\n'
-        cu += '</div>\n<p><a href="/historias/">Ver todas las historias →</a></p>\n'
-        h += tema("#7c3aed", "📖", "Historias y anécdotas", "Relatos cortos y variados: Mundiales increíbles, quién inventó cada cosa, sorpresas, récords raros, mitos y leyendas.", f"{sum(len(c['items']) for c in _HD.COLECCIONES)} historias", cu)
         h += tema_enlace("#16a34a", "🧒", "Rincón de los peques", "Chistes, adivinanzas, trabalenguas, verdadero o falso y sopas de letras de fútbol para niños.", "", "/peques/")
     # 5) clásicas
     cu = '<div class="tarjetas">\n'

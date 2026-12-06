@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sopa de letras de fútbol para jugar online", "description": "Tres sopas de letras de fútbol para jugar en el móvil o el ordenador, con palabras del campo, del equipo y del Mundial.", "inLanguage": "es", "mainEntityOfPage": "https://tikitexto.com/peques/sopa-de-letras-futbol/", "image": "https://tikitexto.com/icons/og-tikitexto.png", "author": {"@type": "Organization", "name": "TIKITEXTO", "url": "https://tikitexto.com/"}, "publisher": {"@type": "Organization", "name": "TIKITEXTO", "url": "https://tikitexto.com/"}, "datePublished": "2026-11-05", "dateModified": "2026-12-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sopa de letras de fútbol para jugar online", "description": "Tres sopas de letras de fútbol para jugar en el móvil o el ordenador, con palabras del campo, del equipo y del Mundial.", "inLanguage": "es", "mainEntityOfPage": "https://tikitexto.com/peques/sopa-de-letras-futbol/", "image": "https://tikitexto.com/icons/og-tikitexto.png", "author": {"@type": "Organization", "name": "TIKITEXTO", "url": "https://tikitexto.com/"}, "publisher": {"@type": "Organization", "name": "TIKITEXTO", "url": "https://tikitexto.com/"}, "datePublished": "2026-11-05", "dateModified": "2026-12-06"}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
@@ -114,6 +114,8 @@ html.huecos body { padding-bottom: 64px; }
 .menu a:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 .menu-pag { max-width: 760px; margin: 6px auto 0; padding: 0 6px 4px; }
+.menu a[href$="historias/"] { color: #a3165f; background: linear-gradient(100deg, #fff1b8, #ffd6ea); border-color: #f3a3c9; }
+:root[data-tema="oscuro"] .menu a[href$="historias/"] { color: #ffd23f; background: linear-gradient(100deg, rgba(255,210,63,.16), rgba(255,111,181,.2)); border-color: rgba(255,111,181,.5); }
 .idiomas { font-size: .85rem; color: var(--suave); margin: 0 0 8px; } .idiomas a { display: inline-block; padding: 5px 4px; }
 .articulo p { font-size: 1.06rem; line-height: 1.78; margin: 0 0 17px; max-width: 72ch; } .articulo h2 { margin-top: 34px; } .articulo .fuentes { font-size: .92rem; color: var(--suave); }
 .gr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 38px 0 6px; padding: 12px 18px; border-radius: 18px; background: color-mix(in srgb, var(--c) 14%, var(--caja)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-left: 9px solid var(--c); }
@@ -184,13 +186,27 @@ html.huecos body { padding-bottom: 64px; }
 .ganas { font-weight: 800; font-size: 1.1rem; }
 .reini { font: inherit; font-weight: 800; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--linea); background: var(--caja); color: var(--texto); cursor: pointer; }
 .trab p { margin: 0; }
+.risa-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+.risa-c { --c: #c0267a; position: relative; display: block; padding: 18px 18px 14px; border-radius: 20px; text-decoration: none; color: var(--texto); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--c) 16%, var(--caja)), var(--caja) 75%); box-shadow: 0 10px 28px color-mix(in srgb, var(--c) 22%, transparent); }
+.risa-c:hover, .risa-c:focus-visible { box-shadow: 0 0 0 2px var(--c), 0 14px 34px color-mix(in srgb, var(--c) 30%, transparent); outline: none; }
+.risa-c .re { font-size: 2.4rem; line-height: 1; display: inline-block; animation: risaBote 2.4s ease-in-out infinite; }
+.risa-c h3 { margin: 8px 0 4px; font-size: 1.22rem; line-height: 1.25; border: 0; padding: 0; }
+.risa-c > p { margin: 0 0 8px; color: var(--suave); font-size: .92rem; line-height: 1.45; }
+.risa-c ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.risa-c li { font-size: .9rem; line-height: 1.35; padding-left: 18px; position: relative; }
+.risa-c li::before { content: "▸"; position: absolute; left: 2px; color: var(--c); }
+.risa-c .ir { display: inline-block; margin-top: 10px; font-weight: 800; color: var(--c); }
+.risa-c.insolitas { --c: #0f766e; }
+:root[data-tema="oscuro"] .risa-c { --c: #f472b6; } :root[data-tema="oscuro"] .risa-c.insolitas { --c: #2dd4bf; }
+@keyframes risaBote { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-12deg) translateY(-3px); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .risa-c .re { animation: none; } }
 </style>
 <link rel="stylesheet" href="/estudio.css">
 </head>
 <body>
 <script>(function(){try{var q=new URLSearchParams(location.search).get('huecos');if(q==='1')localStorage.setItem('tikitexto:huecos','1');if(q==='0')localStorage.removeItem('tikitexto:huecos');if(localStorage.getItem('tikitexto:huecos')==='1')document.documentElement.classList.add('huecos');}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cerrar-hueco]');if(b)b.parentNode.style.display='none';var t=e.target.closest&&e.target.closest('[data-tema-btn]');if(t){var n=document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro';document.documentElement.dataset.tema=n;try{localStorage.setItem('tikitexto:tema',n);}catch(x){}}});})();</script>
 <a class="saltar" href="#contenido">Saltar al contenido</a><header class="barra"><div><a class="marca" href="/" aria-label="‹ Volver al juego">TIKI<i>TEXTO</i></a><span class="miga"></span><button type="button" class="tema" data-tema-btn aria-label="🌓" title="🌓">🌓</button><a class="cta" href="/">⚽ Jugar</a></div></header>
-<nav class="menu menu-pag" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/curiosidades/" aria-current="page">Curiosidades</a><a href="/articulos/">Artículos</a><a href="/curiosidades/datos/">Récords</a><a href="/comparador/">Comparador</a><a href="/clases/">Clases</a><a href="/juegos/">Guías</a><a href="/sobre-tikitexto.html">Sobre</a></nav>
+<nav class="menu menu-pag" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/curiosidades/">Curiosidades</a><a href="/historias/" aria-current="page">😂 Historias</a><a href="/articulos/">Artículos</a><a href="/curiosidades/datos/">Récords</a><a href="/comparador/">Comparador</a><a href="/clases/">Clases</a><a href="/juegos/">Guías</a><a href="/sobre-tikitexto.html">Sobre</a></nav>
 <aside class="hueco hueco--lat hueco--izq" aria-label="Publicidad" data-hueco="lat izq">Publicidad</aside>
 <aside class="hueco hueco--lat hueco--der" aria-label="Publicidad" data-hueco="lat der">Publicidad</aside>
 <main id="contenido">
