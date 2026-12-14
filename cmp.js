@@ -27,6 +27,32 @@
   }
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function poner(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  /* ---- Anuncios: NUNCA para tráfico propio o automático (evita impresiones y clics falsos) ----
+   * Se bloquean: cualquier dominio que no sea tikitexto.com (localhost, pruebas), los navegadores automatizados
+   * (navigator.webdriver, Chrome sin pantalla, nuestra comprobación TikitextoCheck, Playwright, Puppeteer, Lighthouse,
+   * robots), el navegador de la app de Claude, el modo admin y los dispositivos del titular: abrir una vez
+   * https://tikitexto.com/?sin-anuncios=1 lo guarda en ese navegador («?sin-anuncios=0» lo quita).
+   * Todo código de anuncios que se añada (Adsterra, AdSense…) tiene que preguntar antes a window.TIKI_ANUNCIOS_OK()
+   * y no cargar nada si devuelve false. window.TIKI_ANUNCIOS_MOTIVO dice por qué ("" = se pueden mostrar). */
+  var AUTO = /HeadlessChrome|TikitextoCheck|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|PTST|Electron|Claude\/|bot\/|bot;|\bbot\b|crawler|spider|slurp/i;
+  var anunciosMotivo = (function () {
+    try {
+      var q = new URLSearchParams(location.search).get("sin-anuncios");
+      if (q === "1") poner("tikitexto:sin-anuncios", "1");
+      else if (q === "0") localStorage.removeItem("tikitexto:sin-anuncios");
+    } catch (e) { /* sin almacenamiento */ }
+    var h = location.hostname;
+    if (h !== "tikitexto.com" && h !== "www.tikitexto.com") return "dominio";
+    if (navigator.webdriver) return "automatizado";
+    if (AUTO.test(navigator.userAgent || "")) return "agente";
+    if (leer("tikitexto:sin-anuncios") === "1") return "titular";
+    if (leer("tikitexto:z9")) return "admin";
+    return "";
+  })();
+  window.TIKI_ANUNCIOS_OK = function () { return !anunciosMotivo; };
+  window.TIKI_ANUNCIOS_MOTIVO = anunciosMotivo;
+  if (anunciosMotivo) document.documentElement.classList.add("sin-anuncios");
+
   function medicion() { // true = medición sin cookies permitida (elección anterior incluida)
     var v = leer(K);
     if (v === "si" || v === "no") return v === "si";

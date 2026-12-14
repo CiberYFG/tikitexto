@@ -2882,6 +2882,19 @@ try:
 except Exception as _ex:
     check("historias graciosas: prueba estática", False, str(_ex)[:200])
 
+print("3bj) Anuncios: nunca para tráfico propio o automático (14-dic-2026)")
+try:
+    import re as _rj, glob as _gj
+    _cmp = open(_os.path.join(_raiz, "cmp.js"), encoding="utf-8").read()
+    check("cmp.js: define TIKI_ANUNCIOS_OK y bloquea dominio, webdriver, agentes automáticos, titular y admin",
+          all(x in _cmp for x in ("window.TIKI_ANUNCIOS_OK", "navigator.webdriver", "TikitextoCheck", "HeadlessChrome", '"tikitexto:sin-anuncios"', '"tikitexto:z9"', 'h !== "tikitexto.com"')))
+    # ningún HTML carga una red de anuncios por su cuenta: todo anuncio tiene que pasar por cmp.js (TIKI_ANUNCIOS_OK)
+    _redes = _rj.compile(r'<script[^>]+src="[^"]*(adsterra|monetag|highperformanceformat|effectivegatecpm|profitableratecpm|pagead2\.googlesyndication|adsbygoogle)', _rj.I)
+    _malos = [p for p in _gj.glob(_os.path.join(_raiz, "**", "*.html"), recursive=True) if _redes.search(open(p, encoding="utf-8", errors="ignore").read())]
+    check("ningún HTML carga scripts de anuncios directamente (deben pasar por TIKI_ANUNCIOS_OK)", not _malos, str(_malos[:3]))
+except Exception as _ex:
+    check("anuncios: prueba estática", False, str(_ex)[:200])
+
 print(f"\n{len(ok)} correctas, {len(fallos)} con fallo")
 if fallos:
     print("FALLOS:\n - " + "\n - ".join(fallos))
