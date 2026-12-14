@@ -730,12 +730,12 @@ with sync_playwright() as p:
         check("historias/peques: sin errores de JavaScript", not errs_t, "; ".join(errs_t)[:150])
         pa.close()
         api2 = br.new_context().request
-        sin = []
-        for ru in ("aviso-legal.html", "privacidad.html", "cookies.html", "sobre-tikitexto.html"):
+        # desde el 15-dic-2026 hay publicidad de Adsterra con consentimiento: privacidad y cookies deben explicarla
+        falta = []
+        for ru in ("privacidad.html", "cookies.html"):
             t = api2.get(BASE + ru).text()
-            t = _re.sub(r'<meta name="google-adsense-account"[^>]*>', "", t)
-            if _re.search(r"anunci|publicidad|publicitari|adsense", t, _re.I): sin.append(ru)
-        check("legales: sin menciones a anuncios ni publicidad", not sin, ", ".join(sin))
+            if not ("Adsterra" in t and "consentimiento" in t and "peques" in t): falta.append(ru)
+        check("legales: privacidad y cookies explican la publicidad de Adsterra (con consentimiento, nunca en peques)", not falta, ", ".join(falta))
     except Exception as e:
         check("historias/peques", False, str(e)[:150])
 
@@ -2889,9 +2889,19 @@ try:
     check("cmp.js: define TIKI_ANUNCIOS_OK y bloquea dominio, webdriver, agentes automáticos, titular y admin",
           all(x in _cmp for x in ("window.TIKI_ANUNCIOS_OK", "navigator.webdriver", "TikitextoCheck", "HeadlessChrome", '"tikitexto:sin-anuncios"', '"tikitexto:z9"', 'h !== "tikitexto.com"')))
     # ningún HTML carga una red de anuncios por su cuenta: todo anuncio tiene que pasar por cmp.js (TIKI_ANUNCIOS_OK)
-    _redes = _rj.compile(r'<script[^>]+src="[^"]*(adsterra|monetag|highperformanceformat|effectivegatecpm|profitableratecpm|pagead2\.googlesyndication|adsbygoogle)', _rj.I)
-    _malos = [p for p in _gj.glob(_os.path.join(_raiz, "**", "*.html"), recursive=True) if _redes.search(open(p, encoding="utf-8", errors="ignore").read())]
+    _redes = _rj.compile(r'(adsterra\.com/|bauval\.org|monetag|highperformanceformat|effectivegatecpm|profitableratecpm|pagead2\.googlesyndication|adsbygoogle)', _rj.I)
+    _malos = [p for p in _gj.glob(_os.path.join(_raiz, "**", "*.html"), recursive=True)
+              if _os.path.basename(p) not in ("anuncio.html", "privacidad.html", "cookies.html")
+              and _redes.search(" ".join(_rj.findall(r"<script[^>]*>[\s\S]*?</script>", open(p, encoding="utf-8", errors="ignore").read())))]
     check("ningún HTML carga scripts de anuncios directamente (deben pasar por TIKI_ANUNCIOS_OK)", not _malos, str(_malos[:3]))
+    # Adsterra (15-dic-2026): solo /anuncio.html carga la red, con las mismas comprobaciones, y cmp.js lo mete en un iframe con sandbox
+    _an = open(_os.path.join(_raiz, "anuncio.html"), encoding="utf-8").read()
+    check("anuncio.html: noindex, solo enmarcado, solo en tikitexto.com, sin robots/automatizados/titular/admin y con consentimiento",
+          all(x in _an for x in ("noindex", "window.top === window", 'h !== "tikitexto.com"', "navigator.webdriver", "TikitextoCheck", '"tikitexto:sin-anuncios"', '"tikitexto:z9"', 'leer("tikitexto:publicidad") !== "si"')))
+    check("cmp.js: publicidad solo con consentimiento, solo en páginas de lectura, sandbox sin allow-top-navigation y como mucho 3 anuncios",
+          all(x in _cmp for x in ('KP = "tikitexto:publicidad"', "TIKI_ANUNCIOS_OK()", "paginaDeLectura()", "curiosidades|articulos|historias", "allow-popups-to-escape-sandbox", 'id="cmpPub"'))
+          and "allow-top-navigation" not in _rj.search(r'setAttribute\("sandbox", "[^"]*"', _cmp).group(0) and "peques" not in _rj.search(r"function paginaDeLectura[\s\S]*?\}", _cmp).group(0))
+    check("robots.txt: /anuncio.html fuera de los buscadores", "Disallow: /anuncio.html" in open(_os.path.join(_raiz, "robots.txt"), encoding="utf-8").read())
 except Exception as _ex:
     check("anuncios: prueba estática", False, str(_ex)[:200])
 

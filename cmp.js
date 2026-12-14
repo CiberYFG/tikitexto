@@ -2,21 +2,23 @@
  * - Almacenamiento necesario: siempre activo, no necesita consentimiento.
  * - Medición de visitas SIN cookies (Cloudflare Web Analytics): activa salvo que se rechace.
  * - Google Tag Manager / Google Analytics (CON cookies): el código está en el <head> (lo añade tools/csp.py) con el consentimiento DENEGADO por defecto (Consent Mode); aquí solo se concede si el visitante acepta.
- * Elección guardada en localStorage: "tikitexto:consentimiento" (si/no, medición sin cookies) y "tikitexto:analitica" (si/no, Google).
+ * - Publicidad (Adsterra, CON cookies): solo con aceptación expresa, solo en artículos/curiosidades/historias (nunca en peques ni juegos)
+ *   y solo si window.TIKI_ANUNCIOS_OK() (nunca para tráfico propio o automático). Cada anuncio va en /anuncio.html dentro de un iframe con sandbox.
+ * Elección guardada en localStorage: "tikitexto:consentimiento" (si/no, medición sin cookies), "tikitexto:analitica" (si/no, Google) y "tikitexto:publicidad" (si/no, anuncios).
  * Cualquier otra etiqueta que se añada dentro de Tag Manager también queda bajo este consentimiento. */
 (function () {
   "use strict";
   var GTM_ID = "GTM-WN89TQCM";          // contenedor de Google Tag Manager (vacío = no se ofrece Google)
   var CF_TOKEN = "dab3fe665e7c48fb81d093154d9bd1ea"; // Cloudflare Web Analytics (token público)
-  var K = "tikitexto:consentimiento", KG = "tikitexto:analitica";
+  var K = "tikitexto:consentimiento", KG = "tikitexto:analitica", KP = "tikitexto:publicidad";
 
   var D = {
-    es: { t1: "Contamos las visitas de forma anónima y sin cookies.", t2: " Si lo aceptas, también usamos Google Analytics (mediante Google Tag Manager, con cookies) para saber qué contenidos te interesan y mejorar la web.", mas: "Más información sobre cookies", rech: "Rechazar todo", conf: "Configurar", acep: "Aceptar todo", h: "Configurar cookies", nec: "Almacenamiento necesario", necd: "Sesión, partida, tema e idioma. Siempre activo: sin él el juego no funciona.", med: "Medición de visitas sin cookies", medd: "Estadísticas anónimas y agregadas (Cloudflare Web Analytics). Activa por defecto; puedes desactivarla.", ga: "Google Analytics (con cookies)", gad: "Cookies de Google para entender qué contenidos interesan. Desactivada por defecto: solo se carga si la aceptas.", guard: "Guardar elección" },
-    en: { t1: "We count visits anonymously and without cookies.", t2: " If you accept, we also use Google Analytics (through Google Tag Manager, with cookies) to learn which content interests you and improve the site.", mas: "More about cookies", rech: "Reject all", conf: "Settings", acep: "Accept all", h: "Cookie settings", nec: "Necessary storage", necd: "Session, game, theme and language. Always on: the game does not work without it.", med: "Cookie-free visit measurement", medd: "Anonymous, aggregated statistics (Cloudflare Web Analytics). On by default; you can turn it off.", ga: "Google Analytics (with cookies)", gad: "Google cookies to understand which content is of interest. Off by default: it only loads if you accept.", guard: "Save choice" },
-    pt: { t1: "Contamos as visitas de forma anónima e sem cookies.", t2: " Se aceitar, também usamos o Google Analytics (através do Google Tag Manager, com cookies) para saber que conteúdos lhe interessam e melhorar o site.", mas: "Mais informações sobre cookies", rech: "Rejeitar tudo", conf: "Configurar", acep: "Aceitar tudo", h: "Configurar cookies", nec: "Armazenamento necessário", necd: "Sessão, partida, tema e idioma. Sempre ativo: sem ele o jogo não funciona.", med: "Medição de visitas sem cookies", medd: "Estatísticas anónimas e agregadas (Cloudflare Web Analytics). Ativa por defeito; pode desativá-la.", ga: "Google Analytics (com cookies)", gad: "Cookies da Google para perceber que conteúdos interessam. Desativada por defeito: só carrega se a aceitar.", guard: "Guardar escolha" },
-    fr: { t1: "Nous comptons les visites de façon anonyme et sans cookies.", t2: " Si vous acceptez, nous utilisons aussi Google Analytics (via Google Tag Manager, avec cookies) pour savoir quels contenus vous intéressent et améliorer le site.", mas: "Plus d'informations sur les cookies", rech: "Tout refuser", conf: "Paramétrer", acep: "Tout accepter", h: "Paramétrer les cookies", nec: "Stockage nécessaire", necd: "Session, partie, thème et langue. Toujours actif : sans lui, le jeu ne fonctionne pas.", med: "Mesure des visites sans cookies", medd: "Statistiques anonymes et agrégées (Cloudflare Web Analytics). Activée par défaut ; vous pouvez la désactiver.", ga: "Google Analytics (avec cookies)", gad: "Cookies Google pour comprendre quels contenus intéressent. Désactivé par défaut : ne se charge que si vous acceptez.", guard: "Enregistrer le choix" },
-    it: { t1: "Contiamo le visite in forma anonima e senza cookie.", t2: " Se accetti, usiamo anche Google Analytics (tramite Google Tag Manager, con cookie) per capire quali contenuti ti interessano e migliorare il sito.", mas: "Maggiori informazioni sui cookie", rech: "Rifiuta tutto", conf: "Configura", acep: "Accetta tutto", h: "Configura i cookie", nec: "Archiviazione necessaria", necd: "Sessione, partita, tema e lingua. Sempre attiva: senza di essa il gioco non funziona.", med: "Misurazione delle visite senza cookie", medd: "Statistiche anonime e aggregate (Cloudflare Web Analytics). Attiva per impostazione predefinita; puoi disattivarla.", ga: "Google Analytics (con cookie)", gad: "Cookie di Google per capire quali contenuti interessano. Disattivato per impostazione predefinita: si carica solo se accetti.", guard: "Salva la scelta" },
-    de: { t1: "Wir zählen Besuche anonym und ohne Cookies.", t2: " Wenn du zustimmst, nutzen wir außerdem Google Analytics (über den Google Tag Manager, mit Cookies), um zu erfahren, welche Inhalte dich interessieren, und die Seite zu verbessern.", mas: "Mehr über Cookies", rech: "Alle ablehnen", conf: "Einstellungen", acep: "Alle akzeptieren", h: "Cookie-Einstellungen", nec: "Notwendiger Speicher", necd: "Sitzung, Spiel, Design und Sprache. Immer aktiv: ohne ihn funktioniert das Spiel nicht.", med: "Besuchsmessung ohne Cookies", medd: "Anonyme, aggregierte Statistiken (Cloudflare Web Analytics). Standardmäßig aktiv; du kannst sie ausschalten.", ga: "Google Analytics (mit Cookies)", gad: "Google-Cookies, um zu verstehen, welche Inhalte interessieren. Standardmäßig aus: wird nur geladen, wenn du zustimmst.", guard: "Auswahl speichern" }
+    es: { t1: "Contamos las visitas de forma anónima y sin cookies.", t2: " Si lo aceptas, también usamos Google Analytics (mediante Google Tag Manager, con cookies) para saber qué contenidos te interesan y mejorar la web.", mas: "Más información sobre cookies", rech: "Rechazar todo", conf: "Configurar", acep: "Aceptar todo", h: "Configurar cookies", nec: "Almacenamiento necesario", necd: "Sesión, partida, tema e idioma. Siempre activo: sin él el juego no funciona.", med: "Medición de visitas sin cookies", medd: "Estadísticas anónimas y agregadas (Cloudflare Web Analytics). Activa por defecto; puedes desactivarla.", ga: "Google Analytics (con cookies)", gad: "Cookies de Google para entender qué contenidos interesan. Desactivada por defecto: solo se carga si la aceptas.", guard: "Guardar elección", t3: " Para mantener la web gratis, en los artículos mostramos anuncios de Adsterra (con cookies), solo si los aceptas.", pub: "Publicidad (Adsterra, con cookies)", pubd: "Anuncios en artículos y curiosidades para mantener la web gratis. La red Adsterra y sus anunciantes pueden usar cookies. Desactivada por defecto: solo se carga si la aceptas. Nunca en el rincón de los peques ni en los juegos." },
+    en: { t1: "We count visits anonymously and without cookies.", t2: " If you accept, we also use Google Analytics (through Google Tag Manager, with cookies) to learn which content interests you and improve the site.", mas: "More about cookies", rech: "Reject all", conf: "Settings", acep: "Accept all", h: "Cookie settings", nec: "Necessary storage", necd: "Session, game, theme and language. Always on: the game does not work without it.", med: "Cookie-free visit measurement", medd: "Anonymous, aggregated statistics (Cloudflare Web Analytics). On by default; you can turn it off.", ga: "Google Analytics (with cookies)", gad: "Google cookies to understand which content is of interest. Off by default: it only loads if you accept.", guard: "Save choice", t3: " To keep the site free, articles show Adsterra ads (with cookies), only if you accept.", pub: "Advertising (Adsterra, with cookies)", pubd: "Ads in articles and trivia pages to keep the site free. The Adsterra network and its advertisers may use cookies. Off by default: it only loads if you accept. Never in the kids' corner or in the games." },
+    pt: { t1: "Contamos as visitas de forma anónima e sem cookies.", t2: " Se aceitar, também usamos o Google Analytics (através do Google Tag Manager, com cookies) para saber que conteúdos lhe interessam e melhorar o site.", mas: "Mais informações sobre cookies", rech: "Rejeitar tudo", conf: "Configurar", acep: "Aceitar tudo", h: "Configurar cookies", nec: "Armazenamento necessário", necd: "Sessão, partida, tema e idioma. Sempre ativo: sem ele o jogo não funciona.", med: "Medição de visitas sem cookies", medd: "Estatísticas anónimas e agregadas (Cloudflare Web Analytics). Ativa por defeito; pode desativá-la.", ga: "Google Analytics (com cookies)", gad: "Cookies da Google para perceber que conteúdos interessam. Desativada por defeito: só carrega se a aceitar.", guard: "Guardar escolha", t3: " Para manter o site gratuito, os artigos mostram anúncios da Adsterra (com cookies), só se os aceitar.", pub: "Publicidade (Adsterra, com cookies)", pubd: "Anúncios nos artigos e curiosidades para manter o site gratuito. A rede Adsterra e os seus anunciantes podem usar cookies. Desativada por defeito: só carrega se a aceitar. Nunca no cantinho dos pequenos nem nos jogos." },
+    fr: { t1: "Nous comptons les visites de façon anonyme et sans cookies.", t2: " Si vous acceptez, nous utilisons aussi Google Analytics (via Google Tag Manager, avec cookies) pour savoir quels contenus vous intéressent et améliorer le site.", mas: "Plus d'informations sur les cookies", rech: "Tout refuser", conf: "Paramétrer", acep: "Tout accepter", h: "Paramétrer les cookies", nec: "Stockage nécessaire", necd: "Session, partie, thème et langue. Toujours actif : sans lui, le jeu ne fonctionne pas.", med: "Mesure des visites sans cookies", medd: "Statistiques anonymes et agrégées (Cloudflare Web Analytics). Activée par défaut ; vous pouvez la désactiver.", ga: "Google Analytics (avec cookies)", gad: "Cookies Google pour comprendre quels contenus intéressent. Désactivé par défaut : ne se charge que si vous acceptez.", guard: "Enregistrer le choix", t3: " Pour que le site reste gratuit, les articles affichent des publicités Adsterra (avec cookies), uniquement si vous acceptez.", pub: "Publicité (Adsterra, avec cookies)", pubd: "Publicités dans les articles et anecdotes pour que le site reste gratuit. La régie Adsterra et ses annonceurs peuvent utiliser des cookies. Désactivée par défaut : ne se charge que si vous acceptez. Jamais dans le coin des petits ni dans les jeux." },
+    it: { t1: "Contiamo le visite in forma anonima e senza cookie.", t2: " Se accetti, usiamo anche Google Analytics (tramite Google Tag Manager, con cookie) per capire quali contenuti ti interessano e migliorare il sito.", mas: "Maggiori informazioni sui cookie", rech: "Rifiuta tutto", conf: "Configura", acep: "Accetta tutto", h: "Configura i cookie", nec: "Archiviazione necessaria", necd: "Sessione, partita, tema e lingua. Sempre attiva: senza di essa il gioco non funziona.", med: "Misurazione delle visite senza cookie", medd: "Statistiche anonime e aggregate (Cloudflare Web Analytics). Attiva per impostazione predefinita; puoi disattivarla.", ga: "Google Analytics (con cookie)", gad: "Cookie di Google per capire quali contenuti interessano. Disattivato per impostazione predefinita: si carica solo se accetti.", guard: "Salva la scelta", t3: " Per mantenere il sito gratuito, negli articoli mostriamo annunci di Adsterra (con cookie), solo se accetti.", pub: "Pubblicità (Adsterra, con cookie)", pubd: "Annunci negli articoli e nelle curiosità per mantenere il sito gratuito. La rete Adsterra e i suoi inserzionisti possono usare cookie. Disattivata per impostazione predefinita: si carica solo se accetti. Mai nell'angolo dei piccoli né nei giochi." },
+    de: { t1: "Wir zählen Besuche anonym und ohne Cookies.", t2: " Wenn du zustimmst, nutzen wir außerdem Google Analytics (über den Google Tag Manager, mit Cookies), um zu erfahren, welche Inhalte dich interessieren, und die Seite zu verbessern.", mas: "Mehr über Cookies", rech: "Alle ablehnen", conf: "Einstellungen", acep: "Alle akzeptieren", h: "Cookie-Einstellungen", nec: "Notwendiger Speicher", necd: "Sitzung, Spiel, Design und Sprache. Immer aktiv: ohne ihn funktioniert das Spiel nicht.", med: "Besuchsmessung ohne Cookies", medd: "Anonyme, aggregierte Statistiken (Cloudflare Web Analytics). Standardmäßig aktiv; du kannst sie ausschalten.", ga: "Google Analytics (mit Cookies)", gad: "Google-Cookies, um zu verstehen, welche Inhalte interessieren. Standardmäßig aus: wird nur geladen, wenn du zustimmst.", guard: "Auswahl speichern", t3: " Damit die Seite kostenlos bleibt, zeigen die Artikel Werbung von Adsterra (mit Cookies) – nur wenn du zustimmst.", pub: "Werbung (Adsterra, mit Cookies)", pubd: "Anzeigen in Artikeln und Kuriositäten, damit die Seite kostenlos bleibt. Das Netzwerk Adsterra und seine Werbekunden können Cookies verwenden. Standardmäßig aus: wird nur geladen, wenn du zustimmst. Nie in der Kinderecke und nie in den Spielen." }
   };
 
   function lang() {
@@ -94,7 +96,59 @@
       consentir(false);
       if (gtmActivo || /(^|;\s*)_ga/.test(document.cookie)) { borrarCookiesGoogle(); if (gtmActivo) location.reload(); }
     }
+    if (leer(KP) === "si") cargarAnuncios(); else if (anunciosCargados) quitarAnuncios();
   }
+
+  /* ---- Anuncios (Adsterra) ----
+   * Solo en páginas de lectura: /curiosidades/, /articulos/ e /historias/ (y sus versiones en otros idiomas). Nunca en
+   * la portada (juegos), en /peques/ ni en páginas legales. Como mucho 3 por página: banner nativo en el primer hueco
+   * del texto, 300×250 en otro hueco más abajo y una franja inferior (320×50 en móvil, 728×90 en PC) con ✕.
+   * Cada anuncio es un iframe a /anuncio.html con sandbox SIN allow-top-navigation: ningún anuncio puede redirigir la página. */
+  var anunciosCargados = false, marcos = [];
+  function paginaDeLectura() {
+    return /^\/(?:(?:en|pt|fr|it|de)\/)?(?:curiosidades|articulos|historias)\//.test(location.pathname);
+  }
+  function marco(hueco, u, w, h) {
+    var f = document.createElement("iframe");
+    f.src = "/anuncio.html?u=" + u;
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    f.setAttribute("scrolling", "no"); f.setAttribute("title", hueco.getAttribute("aria-label") || "Publicidad");
+    if (hueco.getAttribute("data-hueco") !== "ancla") f.setAttribute("loading", "lazy");
+    f.style.width = w ? w + "px" : "100%"; f.style.height = h + "px";
+    hueco.classList.add("hueco--on"); hueco.appendChild(f); marcos.push(f);
+  }
+  function cargarAnuncios() {
+    if (anunciosCargados || !window.TIKI_ANUNCIOS_OK() || !paginaDeLectura()) return;
+    anunciosCargados = true;
+    var st = document.createElement("style"); st.id = "anunciosEstilo";
+    st.textContent = ".hueco.hueco--on{display:flex!important;position:static;flex-direction:column;align-items:center;gap:4px;width:auto;max-width:100%;min-height:0;margin:26px auto;padding:0;border:0;background:none;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}" +
+      ".hueco--on iframe{display:block;border:0;max-width:100%;background:transparent;overflow:hidden}" +
+      ".hueco--ancla.hueco--on{position:fixed!important;left:0;right:0;bottom:0;z-index:40;margin:0;padding:4px 0 2px;font-size:0;background:var(--fondo,#fff);box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
+      ".hueco--ancla.hueco--on button{position:absolute;right:6px;top:-28px;width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;font-size:14px;line-height:26px;background:var(--caja,#eef1f6);color:var(--texto,#10203a);box-shadow:0 1px 4px rgba(0,0,0,.2)}" +
+      "html.con-ancla body{padding-bottom:" + (matchMedia("(min-width: 768px)").matches ? 100 : 60) + "px}";
+    document.head.appendChild(st);
+    var medios = document.querySelectorAll('[data-hueco="medio"]'), ancla = document.querySelector('[data-hueco="ancla"]');
+    if (medios.length) marco(medios[0], "n", 0, 160);
+    if (medios.length > 2) marco(medios[Math.min(2, medios.length - 1)], "m", 300, 250);
+    else if (medios.length === 2) marco(medios[1], "m", 300, 250);
+    if (ancla) {
+      if (matchMedia("(min-width: 768px)").matches) marco(ancla, "l", 728, 90); else marco(ancla, "s", 320, 50);
+      document.documentElement.classList.add("con-ancla");
+    }
+  }
+  function quitarAnuncios() {
+    marcos.forEach(function (f) { if (f.parentNode) { f.parentNode.classList.remove("hueco--on"); f.parentNode.removeChild(f); } });
+    marcos = []; anunciosCargados = false;
+    document.documentElement.classList.remove("con-ancla");
+    var st = document.getElementById("anunciosEstilo"); if (st) st.parentNode.removeChild(st);
+  }
+  window.addEventListener("message", function (e) { // el banner nativo avisa de su altura
+    if (e.origin !== location.origin || !e.data || e.data.tiki !== "anuncio") return;
+    marcos.forEach(function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(60, Math.min(900, e.data.h | 0)) + "px"; });
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".hueco--ancla [data-cerrar-hueco]")) document.documentElement.classList.remove("con-ancla");
+  });
 
   /* ---- Interfaz ---- */
   function estilo() {
@@ -126,15 +180,16 @@
       '<div class="cmp__opcion"><input type="checkbox" checked disabled id="cmpNec"><label for="cmpNec"><span></span><small></small></label></div>' +
       '<div class="cmp__opcion"><input type="checkbox" id="cmpMed"><label for="cmpMed"><span></span><small></small></label></div>' +
       (GTM_ID ? '<div class="cmp__opcion"><input type="checkbox" id="cmpGa"><label for="cmpGa"><span></span><small></small></label></div>' : "") +
+      '<div class="cmp__opcion"><input type="checkbox" id="cmpPub"><label for="cmpPub"><span></span><small></small></label></div>' +
       '<div class="cmp__fila"><button type="button" id="cmpGuardar"></button><button type="button" id="cmpTodo"></button></div></div></div>';
     document.body.appendChild(c);
     var $ = function (id) { return document.getElementById(id); };
     var txt = $("cmpTitulo");
-    txt.appendChild(document.createTextNode(t.t1 + (GTM_ID ? t.t2 : "") + " "));
+    txt.appendChild(document.createTextNode(t.t1 + (GTM_ID ? t.t2 : "") + t.t3 + " "));
     var a = document.createElement("a"); a.href = "/cookies.html"; a.textContent = t.mas; txt.appendChild(a);
     $("cmpRechazar").textContent = t.rech; $("cmpConfig").textContent = t.conf; $("cmpAceptar").textContent = t.acep;
     c.querySelector("h2").textContent = t.h;
-    var ops = c.querySelectorAll(".cmp__opcion"), datos = [[t.nec, t.necd], [t.med, t.medd], [t.ga, t.gad]];
+    var ops = c.querySelectorAll(".cmp__opcion"), datos = [[t.nec, t.necd], [t.med, t.medd]].concat(GTM_ID ? [[t.ga, t.gad]] : []).concat([[t.pub, t.pubd]]);
     for (var i = 0; i < ops.length; i++) { ops[i].querySelector("span").textContent = datos[i][0]; ops[i].querySelector("small").textContent = datos[i][1]; }
     $("cmpGuardar").textContent = t.guard; $("cmpTodo").textContent = t.acep;
     return c;
@@ -147,30 +202,32 @@
     function mostrar(ajustes) {
       $("cmpMed").checked = medicion();
       if ($("cmpGa")) $("cmpGa").checked = leer(KG) === "si";
+      $("cmpPub").checked = leer(KP) === "si";
       $("cmpPrincipal").hidden = !!ajustes; $("cmpAjustes").hidden = !ajustes; c.hidden = false;
       if (ajustes) $("cmpGuardar").focus();
     }
-    function decidir(med, ga) {
+    function decidir(med, ga, pub) {
       poner(K, med ? "si" : "no");
       if (med) { try { localStorage.removeItem("tikitexto:sin-medicion"); } catch (e) { /* */ } } else poner("tikitexto:sin-medicion", "1");
       if (GTM_ID) poner(KG, ga ? "si" : "no");
+      poner(KP, pub ? "si" : "no");
       c.hidden = true;
       aplicar();
     }
-    $("cmpAceptar").addEventListener("click", function () { decidir(true, true); });
-    $("cmpTodo").addEventListener("click", function () { decidir(true, true); });
-    $("cmpRechazar").addEventListener("click", function () { decidir(false, false); });
+    $("cmpAceptar").addEventListener("click", function () { decidir(true, true, true); });
+    $("cmpTodo").addEventListener("click", function () { decidir(true, true, true); });
+    $("cmpRechazar").addEventListener("click", function () { decidir(false, false, false); });
     $("cmpConfig").addEventListener("click", function () { mostrar(true); });
-    $("cmpGuardar").addEventListener("click", function () { decidir($("cmpMed").checked, $("cmpGa") ? $("cmpGa").checked : false); });
+    $("cmpGuardar").addEventListener("click", function () { decidir($("cmpMed").checked, $("cmpGa") ? $("cmpGa").checked : false, $("cmpPub").checked); });
     document.addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("#abrirCookies, [data-abrir-cookies]");
       if (t) { e.preventDefault(); mostrar(true); }
     });
-    window.TIKI_CMP = { limpiar: borrarCookiesGoogle, abrir: function () { mostrar(true); }, estado: function () { return { medicion: medicion(), google: leer(KG) === "si" }; } };
+    window.TIKI_CMP = { limpiar: borrarCookiesGoogle, abrir: function () { mostrar(true); }, estado: function () { return { medicion: medicion(), google: leer(KG) === "si", publicidad: leer(KP) === "si", anuncios: marcos.length }; } };
 
     aplicar(); // la medición sin cookies funciona salvo rechazo; Google solo con aceptación expresa
     var sinElegir = leer(K) === null && leer("tikitexto:sin-medicion") !== "1";
-    var preguntar = sinElegir || (GTM_ID && leer(KG) === null);
+    var preguntar = sinElegir || (GTM_ID && leer(KG) === null) || leer(KP) === null; // quien eligió antes de existir la publicidad vuelve a ver el aviso una vez
     if (preguntar && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent || "")) c.hidden = false;
     if (location.hash === "#configurar-cookies") mostrar(true);
   }

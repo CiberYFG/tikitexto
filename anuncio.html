@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicidad</title>
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center;align-items:flex-start}</style>
+</head>
+<body>
+<!--
+  TIKITEXTO · contenedor de un anuncio de Adsterra.
+  Solo lo carga cmp.js (window.TIKI_ANUNCIOS_OK + consentimiento de publicidad) dentro de un iframe con sandbox
+  (sin allow-top-navigation: ningún anuncio puede redirigir la página). Abierto directamente no muestra nada.
+  Unidades permitidas (lista cerrada): n = banner nativo, m = 300×250, s = 320×50, l = 728×90.
+-->
+<script>
+(function () {
+  "use strict";
+  var U = {
+    n: { src: "https://bauval.org/21/1b14fb293a1f2c02fef19efd8eac7f86", id: "container-1b14fb293a1f2c02fef19efd8eac7f86" },
+    m: { k: "3259789926e24d8f54fa22d7604eeba9", w: 300, h: 250 },
+    s: { k: "5fbfaa3924e81962f3ad7f39aaab0660", w: 320, h: 50 },
+    l: { k: "1c641e60d42f5046fe39904e7100f170", w: 728, h: 90 }
+  };
+  var AUTO = /HeadlessChrome|TikitextoCheck|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|PTST|Electron|Claude\/|bot\/|bot;|\bbot\b|crawler|spider|slurp/i;
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var h = location.hostname, m = location.search.match(/[?&]u=([nmsl])(?:&|$)/), u = m && U[m[1]];
+  if (!u || window.top === window) return;                               // solo dentro de la web
+  if (h !== "tikitexto.com" && h !== "www.tikitexto.com") return;          // nunca en local ni en pruebas
+  if (navigator.webdriver || AUTO.test(navigator.userAgent || "")) return; // ni robots ni navegadores automáticos
+  if (leer("tikitexto:sin-anuncios") === "1" || leer("tikitexto:z9")) return; // ni el titular ni el modo admin
+  if (leer("tikitexto:publicidad") !== "si") return;                       // sin consentimiento, nada
+
+  function avisa() {
+    try { parent.postMessage({ tiki: "anuncio", h: Math.ceil(document.body.scrollHeight) }, location.origin); } catch (e) { /* */ }
+  }
+  if (u.k) {
+    window.atOptions = { key: u.k, format: "iframe", height: u.h, width: u.w, params: {} };
+    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + u.k + '"><\/script>');
+  } else {
+    var d = document.createElement("div"); d.id = u.id; document.body.appendChild(d);
+    var s = document.createElement("script"); s.async = true; s.setAttribute("data-cfasync", "false"); s.src = u.src;
+    document.body.appendChild(s);
+    if (window.ResizeObserver) new ResizeObserver(avisa).observe(document.body);
+    [800, 2000, 4000, 8000].forEach(function (t) { setTimeout(avisa, t); });
+  }
+})();
+</script>
+</body>
+</html>
