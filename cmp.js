@@ -128,8 +128,47 @@
     var pi = document.getElementById("pantallaInicio");
     if (pi && pi.hidden) return true;
     var r = document.querySelectorAll('body > [id$="Raiz"]');
-    for (var i = 0; i < r.length; i++) if (!r[i].hidden && r[i].offsetParent !== null) return true;
+    for (var i = 0; i < r.length; i++) if (!r[i].hidden && r[i].getClientRects().length) return true;
     return false;
+  }
+  function bloqueAnuncio(cont, pequeno) { // 300×250 (o 320×50 si la pantalla es baja) al final de un contenedor
+    var a = document.createElement("aside"); a.className = "hueco hueco--modal";
+    a.setAttribute("aria-label", D[lang()].pubc); a.textContent = D[lang()].pubc;
+    cont.appendChild(a);
+    if (pequeno || window.innerHeight < 560) marco(a, "s", 320, 50); else marco(a, "m", 300, 250);
+    return a;
+  }
+  var finVistos = 0;
+  function vigilaJuegos() { // menús de los juegos (cada vez que se elige uno), fin de partida (una sí y otra no) y Ajustes
+    var pend = false;
+    function visible(el) { return !el.hidden && el.getClientRects().length > 0; } // offsetParent es null en capas position:fixed
+    function revisa() {
+      pend = false;
+      var raices = document.querySelectorAll('body > [id$="Raiz"]');
+      for (var i = 0; i < raices.length; i++) {
+        var r = raices[i];
+        r.querySelectorAll("[data-menu]").forEach(function (m) {
+          if (!visible(m)) { delete m.dataset.adVisto; return; }
+          if (m.dataset.adVisto) return;
+          m.dataset.adVisto = "1";
+          var viejo = m.querySelector(":scope > .hueco--modal"); if (viejo) viejo.remove();
+          bloqueAnuncio(m);
+        });
+        r.querySelectorAll("[data-fin]").forEach(function (f) {
+          if (!visible(f)) { delete f.dataset.adVisto; return; }
+          if (f.dataset.adVisto) return;
+          f.dataset.adVisto = "1";
+          var viejo = f.querySelector(":scope > .hueco--modal"); if (viejo) viejo.remove();
+          finVistos++;
+          if (finVistos % 2 === 1) bloqueAnuncio(f); // anuncio, jugar de nuevo sin anuncio, anuncio…
+        });
+      }
+      var aj = document.querySelector(".ajustes__caja");
+      if (aj && !aj.dataset.adVisto) { aj.dataset.adVisto = "1"; bloqueAnuncio(aj); }
+    }
+    new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(revisa); } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    revisa();
   }
   function anuncioEnVentana(id) { // 300×250 al final de una ventana (tutorial, fin de partida); se renueva si han pasado 45 s
     var m = document.getElementById(id), caja = m && m.querySelector(".modal__caja");
@@ -137,6 +176,12 @@
     function abrir() {
       if (m.hidden) return;
       var a = caja.querySelector(".hueco--modal"), f = a && a.querySelector("iframe");
+      if (id === "modal") { // fin de partida del juego principal: una sí y otra no
+        if (a) a.remove();
+        finVistos++;
+        if (finVistos % 2 === 1) bloqueAnuncio(caja);
+        return;
+      }
       if (!a) {
         a = document.createElement("aside"); a.className = "hueco hueco--modal";
         a.setAttribute("aria-label", D[lang()].pubc); a.textContent = D[lang()].pubc;
@@ -160,25 +205,27 @@
       ".hueco--modal.hueco--on{margin:28px auto 0}" +
       ".hueco--lat.hueco--on{position:fixed!important;top:90px;width:160px;margin:0;z-index:5}" +
       (portada ? ".hueco--izq.hueco--on{left:calc(50% - 480px - 190px)}.hueco--der.hueco--on{right:calc(50% - 480px - 190px)}"
-               : ".hueco--izq.hueco--on{left:calc(50% - 620px - 190px)}.hueco--der.hueco--on{right:calc(50% - 620px - 190px)}") +
+               : ".hueco--izq.hueco--on{left:max(8px,calc(50% - 620px - 190px))}.hueco--der.hueco--on{right:max(8px,calc(50% - 620px - 190px))}") +
       "html.ad-jugando .hueco--ancla.hueco--on,html.ad-jugando .hueco--lat.hueco--on{display:none!important}html.ad-jugando.con-ancla body{padding-bottom:0}" +
       "html.con-ancla body{padding-bottom:" + (matchMedia("(min-width: 768px)").matches ? 100 : 60) + "px}";
     document.head.appendChild(st);
     var ancla = document.querySelector(".hueco--ancla");
     if (lectura) {
+      // nativo en el 1.er hueco del texto y 300×250 en huecos alternos (como mucho 4 en el texto: densidad segura de Better Ads)
       var medios = document.querySelectorAll('[data-hueco="medio"]');
       if (medios.length) marco(medios[0], "n", 0, 160);
-      if (medios.length > 2) marco(medios[Math.min(2, medios.length - 1)], "m", 300, 250);
-      else if (medios.length === 2) marco(medios[1], "m", 300, 250);
+      if (medios.length === 2) marco(medios[1], "m", 300, 250);
+      for (var k = 2, n = 1; k < medios.length && n < 4; k += 2, n++) marco(medios[k], "m", 300, 250);
     } else {
       var hm = document.querySelector(".hueco--medio"), hp = document.querySelector(".hueco--pie");
       if (hm) marco(hm, "n", 0, 160);
       if (hp) marco(hp, "m", 300, 250);
       ["modalTutorial", "modalTutNv", "modal"].forEach(anuncioEnVentana);
+      vigilaJuegos();
       var pj = function () { document.documentElement.classList.toggle("ad-jugando", jugando()); };
       pj(); setInterval(pj, 600);
     }
-    if (LATERAL && matchMedia(portada ? "(min-width: 1300px)" : "(min-width: 1700px)").matches) {
+    if (LATERAL && matchMedia(portada ? "(min-width: 1300px)" : "(min-width: 1600px)").matches) {
       var li = document.querySelector(".hueco--izq"), ld = document.querySelector(".hueco--der");
       if (li) marco(li, "k", 160, 600);
       if (ld) marco(ld, "k", 160, 600);
