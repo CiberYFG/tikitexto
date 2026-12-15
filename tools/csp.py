@@ -14,7 +14,9 @@ EXTRA = "https://static.cloudflareinsights.com https://www.googletagmanager.com"
 # Google Tag Manager / Analytics (solo se cargan tras el consentimiento, ver cmp.js)
 CONNECT_EXTRA = ["https://cloudflareinsights.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]
 IMG_EXTRA = ["https://*.google-analytics.com", "https://*.googletagmanager.com"]
-CMP_TAG = '<script src="/cmp.js" defer></script>'
+CMP_VER = "202612150133"  # súbelo al cambiar cmp.js: Cloudflare hace que los navegadores guarden los .js 4 horas
+CMP_TAG = '<script src="/cmp.js?v=' + CMP_VER + '" defer></script>'
+CMP_RE = re.compile(r'<script src="/cmp\.js(?:\?v=[0-9]+)?" defer></script>')
 GTM_ID = "GTM-WN89TQCM"
 # Código de Google Tag Manager con Consent Mode: todo DENEGADO hasta que cmp.js reciba el consentimiento
 GTM_TAG = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
@@ -75,7 +77,8 @@ def procesar(ruta, solo_comprobar=False):
     m = CSP_RE.search(s1)
     nuevo = completar(SCRIPT_SRC_RE.sub(directiva(s1), m.group(2), count=1))
     res = s1[:m.start(2)] + nuevo + s1[m.end(2):]
-    if CMP_TAG not in res and "</body>" in res:   # aviso de cookies/medición en todas las páginas
+    if CMP_RE.search(res): res = CMP_RE.sub(CMP_TAG, res)   # versión nueva del aviso (salta la caché del navegador)
+    elif "</body>" in res:                                   # aviso de cookies/medición en todas las páginas
         res = res.replace("</body>", CMP_TAG + "\n</body>", 1)
     if os.path.relpath(ruta, RAIZ).replace(os.sep, "/") in NOINDEX:
         res = re.sub(r'(<meta name="robots" content=")[^"]*(")', r'\1noindex, follow\2', res, count=1)
