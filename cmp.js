@@ -201,7 +201,10 @@
     st.textContent = ".hueco.hueco--on{display:flex!important;position:static;flex-direction:column;align-items:center;gap:4px;width:auto;max-width:100%;min-height:0;margin:26px auto;padding:0;border:0;background:none;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}" +
       ".hueco--on iframe{display:block;border:0;max-width:100%;background:transparent;overflow:hidden}" +
       ".hueco--ancla.hueco--on{position:fixed!important;left:0;right:0;bottom:0;z-index:40;margin:0;padding:4px 0 2px;font-size:0;background:var(--fondo,#fff);box-shadow:0 -2px 12px rgba(0,0,0,.18)}" +
-      ".hueco--ancla.hueco--on button{position:absolute;right:6px;top:-34px;width:30px;height:30px;border:0;border-radius:50%;cursor:pointer;font-size:17px;font-weight:700;line-height:30px;padding:0;background:var(--caja,#eef1f6);color:var(--texto,#10203a);box-shadow:0 1px 4px rgba(0,0,0,.2)}" +
+      ".hueco--ancla.hueco--on button{position:absolute;right:6px;top:-36px;width:32px;height:32px;padding:0;border:2px solid #fff;border-radius:50%;cursor:pointer;font-size:0;color:transparent;background:#1b2436;box-shadow:0 2px 8px rgba(0,0,0,.35)}" +
+      ".hueco--ancla.hueco--on button::before,.hueco--ancla.hueco--on button::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;border-radius:2px;background:#fff;transform:rotate(45deg)}" +
+      ".hueco--ancla.hueco--on button::after{transform:rotate(-45deg)}" +
+      ".hueco.hueco--cerrado{display:none!important}" +
       ".hueco--modal.hueco--on{margin:28px auto 0}" +
       ".hueco--lat.hueco--on{position:fixed!important;top:90px;width:160px;margin:0;z-index:5}" +
       (portada ? ".hueco--izq.hueco--on{left:calc(50% - 480px - 190px)}.hueco--der.hueco--on{right:calc(50% - 480px - 190px)}"
@@ -245,8 +248,12 @@
     if (e.origin !== location.origin || !e.data || e.data.tiki !== "anuncio") return;
     marcos.forEach(function (f) { if (f.contentWindow === e.source) f.style.height = Math.max(60, Math.min(900, e.data.h | 0)) + "px"; });
   });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".hueco--ancla [data-cerrar-hueco]")) document.documentElement.classList.remove("con-ancla");
+  document.addEventListener("click", function (e) { // ✕ de la franja inferior: la cierra en esta página
+    var b = e.target.closest && e.target.closest(".hueco--ancla [data-cerrar-hueco]");
+    if (!b) return;
+    var h = b.closest(".hueco--ancla"); h.classList.add("hueco--cerrado");
+    var f = h.querySelector("iframe"); if (f) f.remove();
+    document.documentElement.classList.remove("con-ancla");
   });
 
   /* ---- Interfaz ---- */
