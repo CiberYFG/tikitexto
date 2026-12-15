@@ -28,11 +28,19 @@
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var h = location.hostname, m = location.search.match(/[?&]u=([nmslk])(?:&|$)/), u = m && U[m[1]];
   var prueba = location.hash === "#prueba"; // prueba manual del titular: abrir /anuncio.html?u=m#prueba (sin hacer clic)
-  if (!u || (window.top === window && !prueba)) return;                    // solo dentro de la web
-  if (h !== "tikitexto.com" && h !== "www.tikitexto.com") return;          // nunca en local ni en pruebas
-  if (navigator.webdriver || AUTO.test(navigator.userAgent || "")) return; // ni robots ni navegadores automáticos
-  if (leer("tikitexto:sin-anuncios") === "1" || leer("tikitexto:z9")) return; // ni el titular ni el modo admin
-  if (leer("tikitexto:publicidad") !== "si") return;                       // sin consentimiento, nada
+  function di(t) { if (!prueba) return; var p = document.getElementById("diag") || document.createElement("p"); p.id = "diag";
+    p.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;margin:0;padding:10px;font:14px/1.4 system-ui,sans-serif;background:#10203a;color:#fff;border-radius:10px";
+    p.textContent = t; document.body.appendChild(p); }
+  var motivo = !u ? "unidad desconocida" : (window.top === window && !prueba) ? "fuera de la web"
+    : (h !== "tikitexto.com" && h !== "www.tikitexto.com") ? "no es tikitexto.com"
+    : (navigator.webdriver || AUTO.test(navigator.userAgent || "")) ? "navegador automático o robot"
+    : leer("tikitexto:sin-anuncios") === "1" ? "este dispositivo tiene ?sin-anuncios=1 (abre ?sin-anuncios=0 para probar)"
+    : leer("tikitexto:z9") ? "modo admin activo"
+    : leer("tikitexto:publicidad") !== "si" ? "no has aceptado la publicidad en el aviso de cookies" : "";
+  if (motivo) { di("PRUEBA · no se carga el anuncio: " + motivo + "."); return; }
+  di("PRUEBA · pidiendo anuncio a Adsterra…");
+  window.addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT") di("PRUEBA · el script de Adsterra no ha cargado: lo bloquea un bloqueador de anuncios o la red."); }, true);
+  if (prueba) setTimeout(function () { if (!document.querySelector("iframe, ins, img, a[href]")) di("PRUEBA · Adsterra respondió pero no ha devuelto ningún anuncio todavía (cuenta nueva o sin anunciantes para ti)."); else di("PRUEBA · ¡anuncio cargado! (no hagas clic)"); }, 7000);
 
   function avisa() {
     try { parent.postMessage({ tiki: "anuncio", h: Math.ceil(document.body.scrollHeight) }, location.origin); } catch (e) { /* */ }
