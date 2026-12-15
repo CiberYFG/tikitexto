@@ -14,7 +14,7 @@ EXTRA = "https://static.cloudflareinsights.com https://www.googletagmanager.com"
 # Google Tag Manager / Analytics (solo se cargan tras el consentimiento, ver cmp.js)
 CONNECT_EXTRA = ["https://cloudflareinsights.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"]
 IMG_EXTRA = ["https://*.google-analytics.com", "https://*.googletagmanager.com"]
-CMP_VER = "202612150133"  # súbelo al cambiar cmp.js: Cloudflare hace que los navegadores guarden los .js 4 horas
+CMP_VER = "202612150140"  # súbelo al cambiar cmp.js: Cloudflare hace que los navegadores guarden los .js 4 horas
 CMP_TAG = '<script src="/cmp.js?v=' + CMP_VER + '" defer></script>'
 CMP_RE = re.compile(r'<script src="/cmp\.js(?:\?v=[0-9]+)?" defer></script>')
 GTM_ID = "GTM-WN89TQCM"

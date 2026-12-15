@@ -283,7 +283,7 @@
     c.setAttribute("translate", "no");
     c.innerHTML =
       '<div class="cmp__caja"><div id="cmpPrincipal"><p id="cmpTitulo"></p>' +
-      '<div class="cmp__fila"><button type="button" id="cmpRechazar"></button><button type="button" id="cmpConfig"></button><button type="button" id="cmpAceptar"></button></div></div>' +
+      '<div class="cmp__fila"><button type="button" id="cmpAceptar"></button><button type="button" id="cmpRechazar"></button><button type="button" id="cmpConfig"></button></div></div>' +
       '<div id="cmpAjustes" hidden><h2></h2>' +
       '<div class="cmp__opcion"><input type="checkbox" checked disabled id="cmpNec"><label for="cmpNec"><span></span><small></small></label></div>' +
       '<div class="cmp__opcion"><input type="checkbox" id="cmpMed"><label for="cmpMed"><span></span><small></small></label></div>' +
@@ -295,7 +295,7 @@
     var txt = $("cmpTitulo");
     txt.appendChild(document.createTextNode(t.t1 + (GTM_ID ? t.t2 : "") + t.t3 + " "));
     var a = document.createElement("a"); a.href = "/cookies.html"; a.textContent = t.mas; txt.appendChild(a);
-    $("cmpRechazar").textContent = t.rech; $("cmpConfig").textContent = t.conf; $("cmpAceptar").textContent = t.acep;
+    $("cmpRechazar").textContent = t.rech; $("cmpConfig").textContent = t.conf; $("cmpAceptar").textContent = t.acep + " ⚽⚡";
     c.querySelector("h2").textContent = t.h;
     var ops = c.querySelectorAll(".cmp__opcion"), datos = [[t.nec, t.necd], [t.med, t.medd]].concat(GTM_ID ? [[t.ga, t.gad]] : []).concat([[t.pub, t.pubd]]);
     for (var i = 0; i < ops.length; i++) { ops[i].querySelector("span").textContent = datos[i][0]; ops[i].querySelector("small").textContent = datos[i][1]; }
