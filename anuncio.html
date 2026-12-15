@@ -12,7 +12,7 @@
   TIKITEXTO · contenedor de un anuncio de Adsterra.
   Solo lo carga cmp.js (window.TIKI_ANUNCIOS_OK + consentimiento de publicidad) dentro de un iframe con sandbox
   (sin allow-top-navigation: ningún anuncio puede redirigir la página). Abierto directamente no muestra nada.
-  Unidades permitidas (lista cerrada): n = banner nativo, m = 300×250, s = 320×50, l = 728×90.
+  Unidades permitidas (lista cerrada): n = banner nativo, m = 300×250, s = 320×50, l = 728×90, k = 160×600.
 -->
 <script>
 (function () {
@@ -21,12 +21,14 @@
     n: { src: "https://bauval.org/21/1b14fb293a1f2c02fef19efd8eac7f86", id: "container-1b14fb293a1f2c02fef19efd8eac7f86" },
     m: { k: "3259789926e24d8f54fa22d7604eeba9", w: 300, h: 250 },
     s: { k: "5fbfaa3924e81962f3ad7f39aaab0660", w: 320, h: 50 },
-    l: { k: "1c641e60d42f5046fe39904e7100f170", w: 728, h: 90 }
+    l: { k: "1c641e60d42f5046fe39904e7100f170", w: 728, h: 90 },
+    k: { k: "b9228ad2890f41d3fb90cba616b22bfb", w: 160, h: 600 }
   };
   var AUTO = /HeadlessChrome|TikitextoCheck|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|PTST|Electron|Claude\/|bot\/|bot;|\bbot\b|crawler|spider|slurp/i;
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  var h = location.hostname, m = location.search.match(/[?&]u=([nmsl])(?:&|$)/), u = m && U[m[1]];
-  if (!u || window.top === window) return;                               // solo dentro de la web
+  var h = location.hostname, m = location.search.match(/[?&]u=([nmslk])(?:&|$)/), u = m && U[m[1]];
+  var prueba = location.hash === "#prueba"; // prueba manual del titular: abrir /anuncio.html?u=m#prueba (sin hacer clic)
+  if (!u || (window.top === window && !prueba)) return;                    // solo dentro de la web
   if (h !== "tikitexto.com" && h !== "www.tikitexto.com") return;          // nunca en local ni en pruebas
   if (navigator.webdriver || AUTO.test(navigator.userAgent || "")) return; // ni robots ni navegadores automáticos
   if (leer("tikitexto:sin-anuncios") === "1" || leer("tikitexto:z9")) return; // ni el titular ni el modo admin
