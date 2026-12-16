@@ -68,7 +68,7 @@ CLUBES = dict(
         ]),
         ("Cómo leer los títulos de «mejor club del mundo»", [
             "Hoy conviven varios títulos y conviene saber qué significa cada uno. La Copa Intercontinental original (1960-2004) enfrentaba a europeos y sudamericanos. El Mundial de Clubes de la FIFA, en sus dos formatos, reúne a campeones de todos los continentes. Y la Copa Intercontinental renovada, desde 2024, es una competición anual en la que los campeones continentales llegan en distintas rondas a una final. La FIFA considera campeones del mundo a los ganadores de sus torneos oficiales, y reconoce también a los ganadores de la antigua Intercontinental.",
-            "Por eso, cuando veas el número de títulos mundiales de un club, merece la pena preguntar qué competiciones se están sumando. En nuestras páginas de datos y en el comparador de TIKITEXTO encontrarás los palmarés de los grandes clubes con la fecha de actualización de cada cifra.",
+            "Por eso, cuando veas el número de títulos mundiales de un club, merece la pena preguntar qué competiciones se están sumando. En nuestras páginas de datos encontrarás los palmarés de los grandes clubes con la fecha de actualización de cada cifra.",
             "Para el aficionado, la lección práctica es fijarse en el año y en la competición. Un club puede presumir de varios «mundiales» de formatos distintos, y todos son legítimos mientras se explique de qué torneo se habla. Cuando compares palmarés entre clubes, conviene comprobar la fecha de actualización de la fuente, porque estas cifras cambian cada vez que se juega una nueva edición.",
         ]),
     ],

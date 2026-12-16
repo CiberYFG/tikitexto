@@ -358,12 +358,7 @@ for _pg in _cl.PAGINAS + _clat.PAGINAS:
     _u = (DOM + "curiosidades/" + _pg["es"] + "/", DOM + "en/curiosidades/" + _pg["en"] + "/")
     _alts = '<xhtml:link rel="alternate" hreflang="es" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (_u[0], _u[1], _u[0])
     for _x in _u: sm.append("  <url><loc>%s</loc>%s</url>" % (_x, _alts))
-_cmp_alts = '<xhtml:link rel="alternate" hreflang="es" href="%scomparador/"/><xhtml:link rel="alternate" hreflang="en" href="%sen/football-comparator/"/><xhtml:link rel="alternate" hreflang="x-default" href="%scomparador/"/>' % (DOM, DOM, DOM)
-for _x in (DOM + "comparador/", DOM + "en/football-comparator/"): sm.append("  <url><loc>%s</loc>%s</url>" % (_x, _cmp_alts))
-import comparador_duelos as _DU
-for _m, _a, _b in _DU.rutas():
-    _al = '<xhtml:link rel="alternate" hreflang="es" href="%scomparador/%s-vs-%s/"/><xhtml:link rel="alternate" hreflang="en" href="%sen/football-comparator/%s-vs-%s/"/><xhtml:link rel="alternate" hreflang="x-default" href="%scomparador/%s-vs-%s/"/>' % (DOM, _a, _b, DOM, _a, _b, DOM, _a, _b)
-    for _r in ("comparador/", "en/football-comparator/"): sm.append("  <url><loc>%s%s%s-vs-%s/</loc>%s</url>" % (DOM, _r, _a, _b, _al))
+sm.append("  <url><loc>%slibros/</loc></url>" % DOM)  # libros de Tiki (solo es; lo genera tools/libros.py)
 _ah_alts = '<xhtml:link rel="alternate" hreflang="es" href="%sahorcado-futbolistas/"/><xhtml:link rel="alternate" hreflang="en" href="%sen/football-hangman/"/><xhtml:link rel="alternate" hreflang="x-default" href="%sahorcado-futbolistas/"/>' % (DOM, DOM, DOM)
 for _x in (DOM + "ahorcado-futbolistas/", DOM + "en/football-hangman/"): sm.append("  <url><loc>%s</loc>%s</url>" % (_x, _ah_alts))
 

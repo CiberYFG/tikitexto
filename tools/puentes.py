@@ -14,16 +14,22 @@ CLASES_EN = ["added-time-and-extra-time-explained", "basic-football-tactics", "b
              "football-statistics-explained", "football-transfers-loans-release-clauses", "fouls-free-kicks-and-advantage", "handball-rule-explained",
              "how-a-football-league-works", "how-a-football-tournament-is-won", "how-the-var-works", "offside-rule-explained",
              "penalty-kick-and-shootout-rules", "yellow-and-red-cards-explained"]
-DUELOS_ES = ["liverpool-vs-man-united", "argentina-vs-brasil", "argentina-vs-francia", "atletico-vs-real-madrid", "barcelona-vs-bayern", "chelsea-vs-arsenal",
-             "espana-vs-argentina", "espana-vs-portugal", "ferguson-vs-guardiola", "ferguson-vs-wenger", "flick-vs-luis-enrique", "francia-vs-inglaterra",
-             "inter-vs-milan", "italia-vs-alemania", "italia-vs-uruguay", "juventus-vs-inter", "man-city-vs-liverpool", "messi-vs-maradona", "psg-vs-barcelona",
-             "real-madrid-vs-barcelona", "real-madrid-vs-bayern", "real-madrid-vs-liverpool", "real-madrid-vs-milan"]
-DUELOS_EN = ["ancelotti-vs-zidane", "atletico-vs-real-madrid", "barcelona-vs-bayern", "barcelona-vs-man-city", "bellingham-vs-yamal", "casillas-vs-ramos",
-             "chelsea-vs-arsenal", "cristiano-vs-mbappe", "cristiano-vs-pele", "cruyff-vs-pele", "deschamps-vs-scaloni", "espana-vs-portugal", "flick-vs-luis-enrique",
-             "francia-vs-inglaterra", "guardiola-vs-ancelotti", "guardiola-vs-klopp", "guardiola-vs-mourinho", "inglaterra-vs-alemania", "inter-vs-milan",
-             "juventus-vs-inter", "liverpool-vs-man-united", "luis-enrique-vs-guardiola", "man-city-vs-arsenal", "man-city-vs-liverpool", "messi-vs-maradona",
-             "messi-vs-mbappe", "modric-vs-iniesta", "mourinho-vs-klopp", "neymar-vs-messi", "pele-vs-maradona", "psg-vs-barcelona", "real-madrid-vs-barcelona",
-             "real-madrid-vs-milan", "rodri-vs-pedri", "ronaldinho-vs-messi", "ronaldo9-vs-henry", "yamal-vs-vinicius", "zidane-vs-iniesta", "zidane-vs-luis-enrique"]
+DUELOS_ES = ["argentina-vs-brasil", "argentina-vs-francia", "atletico-vs-real-madrid", "barcelona-vs-bayern", "bayern-vs-psg", "brasil-vs-alemania",
+             "chelsea-vs-arsenal", "del-bosque-vs-deschamps", "espana-vs-argentina", "espana-vs-portugal", "ferguson-vs-guardiola",
+             "ferguson-vs-wenger", "flick-vs-luis-enrique", "francia-vs-inglaterra", "guardiola-vs-ancelotti", "inter-vs-milan",
+             "italia-vs-alemania", "italia-vs-uruguay", "juventus-vs-inter", "liverpool-vs-man-united", "man-city-vs-arsenal",
+             "man-city-vs-liverpool", "mbappe-vs-haaland", "messi-vs-cristiano", "messi-vs-maradona", "mourinho-vs-klopp", "pele-vs-maradona",
+             "portugal-vs-croacia", "psg-vs-barcelona", "real-madrid-vs-barcelona", "real-madrid-vs-bayern", "real-madrid-vs-liverpool",
+             "real-madrid-vs-milan", "xavi-vs-iniesta", "yamal-vs-vinicius", "zidane-vs-luis-enrique", "zidane-vs-ronaldinho"]
+DUELOS_EN = ["ancelotti-vs-zidane", "atletico-vs-real-madrid", "barcelona-vs-bayern", "barcelona-vs-man-city", "bayern-vs-psg",
+             "bellingham-vs-yamal", "brasil-vs-alemania", "casillas-vs-ramos", "chelsea-vs-arsenal", "cristiano-vs-mbappe", "cristiano-vs-pele",
+             "cruyff-vs-pele", "del-bosque-vs-deschamps", "deschamps-vs-scaloni", "espana-vs-argentina", "espana-vs-portugal", "ferguson-vs-wenger",
+             "flick-vs-luis-enrique", "francia-vs-inglaterra", "guardiola-vs-ancelotti", "guardiola-vs-klopp", "guardiola-vs-mourinho",
+             "inglaterra-vs-alemania", "inter-vs-milan", "italia-vs-uruguay", "juventus-vs-inter", "liverpool-vs-man-united",
+             "luis-enrique-vs-guardiola", "man-city-vs-arsenal", "man-city-vs-liverpool", "mbappe-vs-haaland", "messi-vs-cristiano",
+             "messi-vs-maradona", "messi-vs-mbappe", "modric-vs-iniesta", "mourinho-vs-klopp", "neymar-vs-messi", "pele-vs-maradona",
+             "portugal-vs-croacia", "psg-vs-barcelona", "real-madrid-vs-barcelona", "real-madrid-vs-milan", "rodri-vs-pedri", "ronaldinho-vs-messi",
+             "ronaldo9-vs-henry", "xavi-vs-iniesta", "yamal-vs-vinicius", "zidane-vs-iniesta", "zidane-vs-luis-enrique", "zidane-vs-ronaldinho"]
 
 PUENTES = {}
 PUENTES["clases/como-funciona-una-liga/"] = "articulos/formatos-de-competicion-liga-copa-y-playoff/"
@@ -35,8 +41,11 @@ PUENTES["juegos/el-que-gana-se-queda-futbol/"] = "juegos/"  # juego retirado el 
 PUENTES["en/games/football-winner-stays-on-game/"] = "en/games/"
 PUENTES["juegos/toques-futbol-malabares/"] = "juegos/"  # juego retirado el 30-nov-2026
 PUENTES["en/games/football-juggling-keepy-uppy-game/"] = "en/games/"
-for s in DUELOS_ES: PUENTES["comparador/" + s + "/"] = "comparador/"
-for s in DUELOS_EN: PUENTES["en/football-comparator/" + s + "/"] = "en/football-comparator/"
+# comparador retirado el 16-dic-2026: sus páginas y duelos llevan a Récords y rankings
+for s in DUELOS_ES: PUENTES["comparador/" + s + "/"] = "curiosidades/datos/"
+for s in DUELOS_EN: PUENTES["en/football-comparator/" + s + "/"] = "en/curiosidades/datos/"
+PUENTES["comparador/"] = "curiosidades/datos/"
+PUENTES["en/football-comparator/"] = "en/curiosidades/datos/"
 
 PLANTILLA = """<!DOCTYPE html>
 <html lang="{lang}">

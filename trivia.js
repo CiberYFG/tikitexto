@@ -1,7 +1,7 @@
 /* TRIVIA TIKITEXTO · juego de preguntas (23-nov-2026) · módulo ES, sonidos sintetizados, sin escudos, fotos ni logos
    10 preguntas de dificultad creciente (4 fáciles, 4 medias, 2 difíciles) con 4 respuestas y 15 s cada una. Las preguntas se generan
    a partir de datos ya contrastados: Champions 1956-2026, Mundiales 1930-2026 y Balón de Oro (trivia_datos.js, fuentes UEFA, FIFA y
-   France Football) y de los récords del Comparador (comparador_datos.js). «Reto de hoy»: las mismas 10 preguntas para todo el mundo
+   France Football) y de las fichas de récords (fichas_datos.js). «Reto de hoy»: las mismas 10 preguntas para todo el mundo
    (semilla = fecha local) y un solo intento al día; «Modo libre»: por categorías. */
 import { T } from "./trivia_datos.js";
 import { LAB } from "./duelo.js";
@@ -166,7 +166,7 @@ export function banco(D) {
     campL.filter((k) => nL[k] >= 2).forEach((k) => P({ id: "lib_n:" + k, cat: "am", tipo: "lib_n", d: nL[k] >= 4 ? 1 : 2, c: k, ok: { t: "num", v: nL[k] }, pool: numPool(nL[k]) }));
     P({ id: "lib_mas", cat: "am", tipo: "lib_mas", d: 0, ok: club("Independiente"), pool: ["Boca Juniors", "Peñarol", "River Plate", "Estudiantes", "Flamengo", "Palmeiras", "Santos"].map(club) });
   }
-  /* récords del Comparador */
+  /* récords de las fichas de datos */
   if (D) ["jugadores", "equipos", "selecciones", "entrenadores"].forEach((cat) => {
     const bl = D[cat]; if (!bl) return;
     bl.stats.filter((s) => s.g === 1).forEach((st) => bl.items.forEach((it) => {
@@ -387,10 +387,10 @@ export function abrir(api, raiz) {
     try { if (ctx) ctx.close(); } catch (e) { /* opcional */ }
     raiz.innerHTML = ""; if (api.salir) api.salir();
   }
-  /* los récords salen del Comparador (se carga una vez como script de la propia web); si falla, la trivia sigue sin esa categoría */
+  /* los récords salen de las fichas de datos (se carga una vez como script de la propia web); si falla, la trivia sigue sin esa categoría */
   function listo(D) { CP = D || null; B = banco(CP); S.fase = "menu"; if (vivo) pintaMenu(); }
   pintaHud(); pintaPuntos();
-  if (window.CP_DATA) listo(window.CP_DATA);
-  else { const s = document.createElement("script"); s.src = "comparador_datos.js"; s.onload = function () { listo(window.CP_DATA); }; s.onerror = function () { listo(null); }; document.head.appendChild(s); }
+  if (window.TK_FICHAS) listo(window.TK_FICHAS);
+  else { const s = document.createElement("script"); s.src = "fichas_datos.js"; s.onload = function () { listo(window.TK_FICHAS); }; s.onerror = function () { listo(null); }; document.head.appendChild(s); }
   return { cerrar: cerrar, S: S, empezar: empezar, responder: responder, comodin: comodin, avanza: avanza, banco: () => B, partida: (c, r) => partida(B, c, r || Math.random), montar: montar, enunciado: enunciado, rotulo: rotulo, ficha: ficha, T: T, hoy: hoy, UI: UI, Q: Q };
 }

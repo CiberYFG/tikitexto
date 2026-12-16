@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-Vo3II2D+Hr3eV9XY8+irCFbvreoT8Johu3QkebPhfcY=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-yKrP65oqj6+gH4nL9ih1PCov/UiCKkYYccYO7S/xX98=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-K7TetaM6aMMfF3RGf9AxYtneaw/BDnKKoskwANEEDYk=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-Vo3II2D+Hr3eV9XY8+irCFbvreoT8Johu3QkebPhfcY=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1945,21 +1945,22 @@ html.vs-abierto { overflow: hidden; }
 .vd-pizarra { position: absolute; right: 40px; top: 26px; width: 46%; max-width: 230px; transform: rotate(6deg); filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); opacity: .96; }
 .vd-play { position: absolute; right: 56px; bottom: 54px; width: 84px; filter: drop-shadow(0 0 18px rgba(255,31,75,.9)); animation: vdLate 1.8s ease-in-out infinite; }
 @keyframes vdLate { 50% { transform: scale(1.1); } }
-.portal__card--cmp { text-decoration: none; background: radial-gradient(120% 100% at 15% 0%, #19e6ff 0%, #3b2bd6 30%, #2a0f6b 62%, #05030f 100%); box-shadow: 0 18px 40px rgba(60, 90, 255, .4), inset 0 0 0 1px rgba(255,255,255,.22); }
-.portal__card--cmp .portal__ir { background: #fff; color: #2a0f9b; }
-.portal__card--cmp > :not(.cm-fondo) { position: relative; z-index: 3; }
-.cm-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.cm-anillo { position: absolute; right: 12%; top: 14%; width: 118px; aspect-ratio: 1; border-radius: 50%; border: 3px solid transparent; border-top-color: #19e6ff; border-bottom-color: #ff2fd6; filter: drop-shadow(0 0 8px #19e6ff); animation: cmGira 2.4s linear infinite; }
-.cm-anillo--2 { width: 86px; right: calc(12% + 16px); top: calc(14% + 16px); border-top-color: transparent; border-bottom-color: transparent; border-left-color: #ffd23a; border-right-color: #8a4dff; animation-direction: reverse; animation-duration: 3.4s; }
-@keyframes cmGira { to { transform: rotate(360deg); } }
-.cm-vs { position: absolute; right: calc(12% + 31px); top: calc(14% + 40px); font: italic 900 1.9rem/1 var(--fuente); color: #fff; text-shadow: -2px 0 #19e6ff, 2px 0 #ff2fd6, 0 0 18px #fff; animation: cmLate 1.6s ease-in-out infinite; }
-@keyframes cmLate { 50% { transform: scale(1.12); } }
-.cm-barra { position: absolute; right: 10%; height: 9px; border-radius: 9px; opacity: .9; animation: cmBarra 3s ease-in-out infinite; }
-.cm-barra--a { bottom: 72px; width: 46%; background: linear-gradient(90deg, transparent, #19e6ff); box-shadow: 0 0 14px #19e6ff; }
-.cm-barra--b { bottom: 54px; width: 32%; background: linear-gradient(90deg, transparent, #ff2fd6); box-shadow: 0 0 14px #ff2fd6; animation-delay: .5s; }
-@keyframes cmBarra { 50% { transform: scaleX(.7); transform-origin: right; } }
-@media (min-width: 760px) { .cm-anillo { top: auto; bottom: 36px; right: 8%; width: 96px; } .cm-anillo--2 { width: 68px; bottom: 50px; right: calc(8% + 14px); top: auto; } .cm-vs { top: auto; bottom: 68px; right: calc(8% + 25px); font-size: 1.4rem; } .cm-barra--a { bottom: 22px; right: 26%; } .cm-barra--b { bottom: 10px; right: 26%; } }
-@media (prefers-reduced-motion: reduce) { .cm-anillo, .cm-vs, .cm-barra { animation: none; } }
+.portal__card--lib { text-decoration: none; background: radial-gradient(120% 110% at 88% 8%, #ffd23a 0%, #ff8a1f 26%, #d12a5e 58%, #3a0b4a 100%); box-shadow: 0 18px 40px rgba(255, 110, 40, .38), inset 0 0 0 1px rgba(255,255,255,.24); }
+.portal__card--lib .portal__ir { background: #fff; color: #b3123b; }
+.portal__card--lib > :not(.lbp-fondo) { position: relative; z-index: 3; }
+.portal__card--lib .portal__texto { max-width: 58%; }
+.portal__card--lib .portal__titulo { max-width: 62%; }
+.lbp-fondo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.lbp-fondo::before { content: ""; position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg at 75% 40%, rgba(255,255,255,.09) 0 7deg, transparent 7deg 18deg); animation: lbpGira 40s linear infinite; }
+.lbp-libro { position: absolute; top: 14px; width: 56px; border-radius: 2px 5px 5px 2px; box-shadow: inset 4px 0 6px rgba(0,0,0,.28), 0 10px 20px rgba(0,0,0,.45); animation: lbpFlota 4s ease-in-out infinite; }
+.lbp-libro--1 { right: 96px; transform: rotate(-10deg); top: 22px; animation-delay: -1.2s; }
+.lbp-libro--2 { right: 54px; z-index: 2; width: 64px; top: 10px; }
+.lbp-libro--3 { right: 16px; transform: rotate(9deg); top: 22px; animation-delay: -2.4s; }
+.portal__card--lib > .lbp-sello { position: absolute; right: 20px; bottom: 26px; z-index: 3; padding: 6px 11px; font: 900 .8rem/1 var(--fuente); color: #3a0b4a; background: #fff; border-radius: 999px; transform: rotate(-6deg); box-shadow: 0 6px 14px rgba(0,0,0,.3); }
+@keyframes lbpFlota { 50% { translate: 0 -6px; } }
+@keyframes lbpGira { to { transform: rotate(360deg); } }
+@media (min-width: 760px) { .lbp-libro { width: 62px; } .lbp-libro--1 { right: 110px; } .lbp-libro--2 { right: 62px; width: 72px; } }
+@media (prefers-reduced-motion: reduce) { .lbp-libro, .lbp-fondo::before { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .vd-tira::before, .vd-haz, .vd-play { animation: none; } }
 .portal__card--juegos { background: #04140c; animation: none; box-shadow: 0 0 0 3px transparent, 0 18px 44px rgba(0, 0, 0, .45); }
 .portal__card--juegos::before { content: ""; position: absolute; z-index: -1; inset: -60%; background: conic-gradient(from 0deg, #ff2d6f, #ff9f1a, #ffe600, #2ee66b, #19b8ff, #8a4dff, #ff2d6f); animation: jgGira 6s linear infinite; }
@@ -2547,12 +2548,13 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
         <span class="portal__texto">Clases animadas con profe, pizarra y voz</span>
         <span class="portal__ir">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
-      <a class="portal__card portal__card--cmp" id="portalComparador" data-cmp data-solo-es-en href="comparador/">
-        <span class="cm-fondo" aria-hidden="true"><span class="cm-anillo cm-anillo--1"></span><span class="cm-anillo cm-anillo--2"></span><span class="cm-vs">VS</span><span class="cm-barra cm-barra--a"></span><span class="cm-barra cm-barra--b"></span></span>
-        <span class="portal__icono" aria-hidden="true">⚡</span>
-        <span class="portal__titulo">Comparador</span>
-        <span class="portal__texto">Cara a cara: jugadores, equipos, selecciones y entrenadores</span>
-        <span class="portal__ir">Comparar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <a class="portal__card portal__card--lib" id="portalLibros" data-libros data-solo-es href="libros/">
+        <span class="lbp-fondo" aria-hidden="true"><img class="lbp-libro lbp-libro--1" src="img/libros/futbol-mundial/portada-s.webp" alt="" width="74" height="96" loading="lazy" decoding="async"><img class="lbp-libro lbp-libro--2" src="img/libros/navidad-futbolera/portada-s.webp" alt="" width="84" height="109" loading="lazy" decoding="async"><img class="lbp-libro lbp-libro--3" src="img/libros/mega-libro/portada-s.webp" alt="" width="74" height="96" loading="lazy" decoding="async"></span>
+        <span class="lbp-sello" aria-hidden="true">📦 En Amazon</span>
+        <span class="portal__icono" aria-hidden="true">📖</span>
+        <span class="portal__titulo">Libros de Tiki</span>
+        <span class="portal__texto">Nuestros libros de fútbol en papel: hojéalos y juega con ellos</span>
+        <span class="portal__ir">Ver libros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
 
@@ -2644,7 +2646,7 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
       <span class="ch-card__dib" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="6" width="108" height="108" rx="14" fill="#14123f" stroke="#ffd23a" stroke-width="3"/><circle cx="34" cy="48" r="21" fill="#2f7bff" stroke="#fff" stroke-width="2"/><circle cx="86" cy="48" r="21" fill="#e2336b" stroke="#fff" stroke-width="2"/><g font-family="system-ui,Arial" font-weight="900" text-anchor="middle" fill="#fff"><text x="34" y="54" font-size="16">LM</text><text x="86" y="54" font-size="16">CR</text><text x="60" y="30" font-size="12" fill="#ffd23a">VS</text></g><rect x="14" y="80" width="44" height="22" rx="7" fill="#1a8f4f" stroke="#41ff8a" stroke-width="2"/><rect x="62" y="80" width="44" height="22" rx="7" fill="#243066" stroke="#7a8cd6" stroke-width="2"/><text x="36" y="96" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="14" fill="#fff">8</text><text x="84" y="96" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="14" fill="#fff">5</text></svg></span>
       <span>
         <span class="ch-card__titulo">DUELO DE DATOS</span>
-        <span class="ah-card__desc">Dos nombres frente a frente: ¿quién tiene más Balones de Oro, Champions o goles? Con las cifras reales del Comparador y cada ronda más ajustada.</span>
+        <span class="ah-card__desc">Dos nombres frente a frente: ¿quién tiene más Balones de Oro, Champions o goles? Con cifras reales y cada ronda más ajustada.</span>
         <span class="ah-card__accion">Jugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
     </button>
@@ -9846,7 +9848,6 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
   try {
     var l = localStorage.getItem("tikitexto:idioma"), as = document.querySelectorAll("a[data-curio]");
     if (l && l !== "es" && /^(en|pt|fr|it|de)$/.test(l)) as.forEach(function (a) { a.setAttribute("href", l + "/curiosidades/" + ((l === "en" && a.getAttribute("data-curio-en")) || a.getAttribute("data-curio"))); });
-    if (l === "en") document.querySelectorAll("[data-cmp]").forEach(function (a) { a.setAttribute("href", "en/football-comparator/"); });
     if (l === "en") document.querySelectorAll("[data-clases-guia]").forEach(function (a) { a.setAttribute("href", "en/classes/"); });
     if (l === "en") document.querySelectorAll("[data-juegos-guia]").forEach(function (a) { a.setAttribute("href", "en/games/"); });
     if (l && !/^(es|en)$/.test(l)) document.querySelectorAll("[data-solo-es-en]").forEach(function (x) { x.hidden = true; });

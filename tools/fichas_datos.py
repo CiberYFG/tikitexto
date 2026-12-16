@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Datos del COMPARADOR TIKITEXTO (16-nov-2026). Se exportan a /comparador_datos.js (lo lee comparador.js) y se usan para las tablas estáticas de las páginas.
+"""Fichas de datos de TIKITEXTO: jugadores, equipos, selecciones y entrenadores (16-nov-2026). tools/fichas_js.py las exporta a /fichas_datos.js,
+que leen los juegos «Duelo de datos» y «Trivia».
 Reglas: solo cifras que se pueden contrastar (UEFA, FIFA, RSSSF, France Football, webs de clubes/federaciones). Si una cifra no está clara, va a None
 (se muestra «—» y no cuenta para el marcador). Los títulos de Champions de los clubes, los Mundiales y las finales se CALCULAN desde hist_data.py.
 Sin escudos, fotos ni logos: cada ficha lleva solo dos colores para el brillo.

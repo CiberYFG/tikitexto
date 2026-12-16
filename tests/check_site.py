@@ -30,7 +30,7 @@ with sync_playwright() as p:
         br.new_context = _nc
     ctx = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
     # Las pruebas del juego van en español; el selector de idioma se prueba aparte (3d)
-    ctx.add_init_script("if(!localStorage.getItem('tikitexto:idioma'))localStorage.setItem('tikitexto:idioma','es');if(!localStorage.getItem('tikitexto:consentimiento'))localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:vista','juegos');")
+    ctx.add_init_script("if(!localStorage.getItem('tikitexto:idioma'))localStorage.setItem('tikitexto:idioma','es');if(!localStorage.getItem('tikitexto:consentimiento'))localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:vista','juegos');")
     api = ctx.request
 
     print("1) Archivos publicados")
@@ -100,7 +100,7 @@ with sync_playwright() as p:
         pg2 = ctx2.new_page()
         pg2.route("**/rest/v1/rpc/*", lambda r: r.abort())
         pg2.add_init_script(
-            "if(!sessionStorage.getItem('tt')){sessionStorage.setItem('tt','1');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');}")
+            "if(!sessionStorage.getItem('tt')){sessionStorage.setItem('tt','1');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');}")
         pg2.goto(BASE, wait_until="networkidle", timeout=60000)
         pg2.wait_for_timeout(800)
         check("tutorial: no aparece nada más entrar", not pg2.is_visible("#modalTutorial"))
@@ -317,7 +317,7 @@ with sync_playwright() as p:
         cf.clear()
         br_ = pc.locator("#cmpRechazar").bounding_box(); ba_ = pc.locator("#cmpAceptar").bounding_box()
         check("«Rechazar todo» y «Aceptar todo» se ven y tienen el mismo peso (tamaño igual)", br_["height"] >= 30 and ba_["height"] >= 30 and abs(br_["width"] - ba_["width"]) < 4 and abs(br_["height"] - ba_["height"]) < 4)
-        check("los textos de los botones son «Rechazar todo» y «Aceptar todo»", pc.inner_text("#cmpRechazar") == "Rechazar todo" and pc.inner_text("#cmpAceptar") == "Aceptar todo")
+        check("los textos de los botones son «Rechazar todo» y «Aceptar todo»", pc.inner_text("#cmpRechazar") == "Rechazar todo" and pc.inner_text("#cmpAceptar").startswith("Aceptar todo"))
         pc.click("#cmpRechazar")
         check("rechazar todo guarda 'no' en ambas elecciones y oculta el aviso", pc.evaluate("localStorage.getItem('tikitexto:consentimiento')+localStorage.getItem('tikitexto:analitica')") == "nono" and not pc.is_visible("#cmp"))
         pc.reload(wait_until="networkidle")
@@ -356,7 +356,7 @@ with sync_playwright() as p:
             p4 = _pag(c4, [], g4, [])
             p4.goto(BASE + ruta, wait_until="networkidle", timeout=60000); p4.wait_for_timeout(400)
             ok4 = p4.is_visible("#cmp") and not g4 and p4.locator("#cmpAceptar").count() == 1
-            if idi == "en": ok4 = ok4 and p4.inner_text("#cmpAceptar") == "Accept all"
+            if idi == "en": ok4 = ok4 and p4.inner_text("#cmpAceptar").startswith("Accept all")
             ok4 = ok4 and "gtm.js?id=GTM-WN89TQCM" in p4.content()
             check("aviso de cookies y código de Google (denegado) presentes en /" + ruta, ok4)
             c4.close()
@@ -373,7 +373,7 @@ with sync_playwright() as p:
         pgg.route("**/rest/v1/rpc/*", lambda r: r.abort())
         perf = {"pts": 0, "jugadas": 0, "aciertos": 0, "racha": 0, "mejor": 0, "dist": [0] * 6, "diario": "", "token": "T" * 24, "online": True, "pend": 0, "diaD": 2, "diaMejor": 2, "diaUlt": "AYER"}
         pgg.add_init_script("var d=new Date();d.setDate(d.getDate()-1);var a=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var p=" + json.dumps(perf) + ";p.diaUlt=a;"
-            "localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');"
+            "localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');"
             "localStorage.setItem('tikitexto:jugadores',JSON.stringify({actual:'BotRacha',perfiles:{BotRacha:p}}));")
         pgg.goto(BASE, wait_until="networkidle", timeout=60000)
         pgg.click('[data-modo="diario"]')
@@ -421,7 +421,7 @@ with sync_playwright() as p:
         pi2 = ci.new_page()
         errs_i = []
         pi2.on("pageerror", lambda e: errs_i.append(str(e)))
-        pi2.add_init_script("sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');")
+        pi2.add_init_script("sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
         pi2.goto(BASE, wait_until="networkidle", timeout=60000)
         check("instalar app: oculto por defecto", pi2.evaluate("document.getElementById('instalarCaja').hidden"))
         pi2.evaluate("(()=>{const e=new Event('beforeinstallprompt');e.prompt=()=>{window.__p=1};window.dispatchEvent(e)})()")
@@ -442,7 +442,7 @@ with sync_playwright() as p:
         pu = cu.new_page()
         errs_u = []
         pu.on("pageerror", lambda e: errs_u.append(str(e)))
-        pu.add_init_script("sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');")
+        pu.add_init_script("sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
         pu.goto(BASE + "?modo=estadios_us", wait_until="networkidle", timeout=60000)
         pu.wait_for_timeout(800)
         check("estadios EE. UU.: el modo arranca sin errores", not errs_u and pu.locator("#tablero, .tablero, .fila").count() > 0, "; ".join(errs_u)[:120])
@@ -461,7 +461,7 @@ with sync_playwright() as p:
         pa.route("**/rest/v1/rpc/*", lambda r: r.abort())
         perfil_a = dict(perfil, nv={"t": 0, "f": 0, "tut": {}})
         pa.add_init_script(
-            "if(!sessionStorage.getItem('aht')){sessionStorage.setItem('aht','1');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');"
+            "if(!sessionStorage.getItem('aht')){sessionStorage.setItem('aht','1');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');"
             "localStorage.setItem('tikitexto:jugadores'," + json.dumps(json.dumps({"actual": "BotAh", "perfiles": {"BotAh": perfil_a}})) + ");}")
         pa.goto(BASE, wait_until="networkidle", timeout=60000)
         pa.wait_for_timeout(500)
@@ -515,7 +515,7 @@ with sync_playwright() as p:
             cuerpo = {"estado": "ok", "pts": 0, "puesto": 7} if n_ in ("reclamar_nombre", "registrar_acierto") else []
             r.fulfill(status=200, content_type="application/json", body=json.dumps(cuerpo))
         pgi.route("**/rest/v1/rpc/*", _rpc)
-        pgi.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');")
+        pgi.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
         pgi.goto(BASE, wait_until="domcontentloaded", timeout=60000)
         pgi.wait_for_selector("#intro", state="attached")
         check("intro: arranca sola (sin «Toca para empezar»)", pgi.evaluate("document.getElementById('intro').classList.contains('intro--play')") and "Toca para empezar" not in pgi.content())
@@ -760,7 +760,7 @@ with sync_playwright() as p:
         cv = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         pv = cv.new_page(); errs_v = []
         pv.on("pageerror", lambda e: errs_v.append(str(e)))
-        pv.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');")
+        pv.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pv.goto(BASE, wait_until="networkidle", timeout=60000); pv.wait_for_timeout(300)
         check("portada: tarjeta Juegos con campo de fútbol y balón", pv.locator(".portal__card--juegos .jg-campo").count() == 1 and pv.locator(".portal__card--juegos .jg-balon").count() == 1)
         pv.fill(".bus__in", "fuera de juego"); pv.wait_for_timeout(500)
@@ -788,7 +788,7 @@ with sync_playwright() as p:
         cw = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         pw = cw.new_page(); errs_w = []
         pw.on("pageerror", lambda e: errs_w.append(str(e)))
-        pw.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
+        pw.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
         pw.goto(BASE, wait_until="networkidle", timeout=60000); pw.wait_for_timeout(300)
         check("portada: tarjeta de Chapas", pw.locator("[data-chapas]").count() == 1)
         pw.goto(BASE + "?modo=chapas", wait_until="networkidle", timeout=60000); pw.wait_for_timeout(600)
@@ -842,7 +842,7 @@ with sync_playwright() as p:
         for (vw, vh) in [(390, 844), (360, 640), (1280, 720)]:
             cc = br.new_context(viewport={"width": vw, "height": vh}, service_workers="block")
             pc = cc.new_page()
-            pc.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');")
+            pc.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
             pc.goto(BASE + "?modo=chapas", wait_until="networkidle", timeout=60000); pc.wait_for_timeout(500)
             for _ in range(5):
                 if pc.is_visible("#modalTutorial"): pc.click("#tutSiguiente"); pc.wait_for_timeout(120)
@@ -869,7 +869,7 @@ with sync_playwright() as p:
         cx = br.new_context(viewport={"width": 844, "height": 390}, service_workers="block")
         px = cx.new_page(); errs_x = []
         px.on("pageerror", lambda e: errs_x.append(str(e)))
-        px.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
+        px.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
         px.goto(BASE, wait_until="networkidle", timeout=60000); px.wait_for_timeout(300)
         check("penaltis: tarjeta en Dinámicos", px.locator("[data-penaltis]").count() == 1)
         px.evaluate("document.querySelector('[data-penaltis]').click()"); px.wait_for_timeout(2500)
@@ -891,7 +891,7 @@ with sync_playwright() as p:
         cy = br.new_context(viewport={"width": 420, "height": 860}, service_workers="block")
         py = cy.new_page(); errs_y = []
         py.on("pageerror", lambda e: errs_y.append(str(e)))
-        py.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
+        py.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
         py.goto(BASE, wait_until="networkidle", timeout=60000); py.wait_for_timeout(300)
         check("pinball: tarjeta en Dinámicos", py.locator("[data-pinball]").count() == 1)
         py.evaluate("document.querySelector('[data-pinball]').click()"); py.wait_for_timeout(1500)
@@ -925,7 +925,7 @@ with sync_playwright() as p:
         cz = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pz = cz.new_page(); errs_z = []
         pz.on("pageerror", lambda e: errs_z.append(str(e)))
-        pz.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
+        pz.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
         pz.goto(BASE, wait_until="networkidle", timeout=60000); pz.wait_for_timeout(300)
         check("cracks ocultos: tarjeta en Letras", pz.locator("[data-serpiente]").count() == 1)
         pz.evaluate("document.querySelector('[data-serpiente]').click()"); pz.wait_for_timeout(1500)
@@ -962,7 +962,7 @@ with sync_playwright() as p:
         cl = br.new_context(viewport={"width": 844, "height": 390}, service_workers="block")
         pl = cl.new_page(); errs_l = []
         pl.on("pageerror", lambda e: errs_l.append(str(e)))
-        pl.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
+        pl.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','dinamicos');")
         pl.goto(BASE, wait_until="networkidle", timeout=60000); pl.wait_for_timeout(300)
         check("tiros libres: tarjeta en Dinámicos", pl.locator("[data-tirolibre]").count() == 1)
         pl.evaluate("document.querySelector('[data-tirolibre]').click()"); pl.wait_for_timeout(3500)
@@ -995,7 +995,7 @@ with sync_playwright() as p:
         csl = br.new_context(viewport={"width": 844, "height": 390}, service_workers="block")
         psl = csl.new_page(); errs_sl = []
         psl.on("pageerror", lambda e: errs_sl.append(str(e)))
-        psl.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','dinamicos')")
+        psl.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','dinamicos')")
         psl.goto(BASE, wait_until="networkidle", timeout=60000); psl.wait_for_timeout(300)
         check("slalom: tarjeta en Dinámicos", psl.locator("[data-slalom]").count() == 1)
         psl.evaluate("document.querySelector('[data-slalom]').click()"); psl.wait_for_timeout(3500)
@@ -1096,7 +1096,7 @@ with sync_playwright() as p:
         cpe = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         ppe = cpe.new_page(); errs_pe = []
         ppe.on("pageerror", lambda e: errs_pe.append(str(e)))
-        ppe.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        ppe.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         ppe.goto(BASE, wait_until="networkidle", timeout=60000); ppe.wait_for_timeout(300)
         check("pertenece: tarjeta en Letras", ppe.locator("[data-pertenece]").count() == 1)
         ppe.evaluate("document.querySelector('[data-pertenece]').click()"); ppe.wait_for_timeout(1500)
@@ -1131,7 +1131,7 @@ with sync_playwright() as p:
         cpp = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         ppp = cpp.new_page(); errs_pp = []
         ppp.on("pageerror", lambda e: errs_pp.append(str(e)))
-        ppp.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        ppp.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         ppp.goto(BASE, wait_until="networkidle", timeout=60000); ppp.wait_for_timeout(300)
         check("pasapalabra: tarjeta en Letras", ppp.locator("[data-pasapalabra]").count() == 1)
         ppp.evaluate("document.querySelector('[data-pasapalabra]').click()"); ppp.wait_for_timeout(1500)
@@ -1176,7 +1176,7 @@ with sync_playwright() as p:
         cb2 = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pb2 = cb2.new_page(); errs_b2 = []
         pb2.on("pageerror", lambda e: errs_b2.append(str(e)))
-        pb2.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
+        pb2.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');")
         pb2.goto(BASE, wait_until="networkidle", timeout=60000); pb2.wait_for_timeout(300)
         check("cuartetos: tarjeta en Letras", pb2.locator("[data-cuartetos]").count() == 1)
         pb2.evaluate("document.querySelector('[data-cuartetos]').click()"); pb2.wait_for_timeout(1500)
@@ -1225,7 +1225,7 @@ with sync_playwright() as p:
         ca = br.new_context(viewport={"width": 1000, "height": 760}, service_workers="block")
         pa = ca.new_page(); errs_a = []
         pa.on("pageerror", lambda e: errs_a.append(str(e)))
-        pa.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');")
+        pa.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pa.goto(BASE + "?modo=clases", wait_until="networkidle", timeout=60000); pa.wait_for_timeout(1200)
         check("vídeos: se abre con enlace directo y muestra 18 miniaturas", pa.locator(".cl-raiz [data-leccion]").count() == 18 and pa.locator("canvas[data-mini]").count() == 18)
         check("vídeos: botón «Personalizar profesor» siempre visible", pa.locator("[data-cl=profe]").is_visible())
@@ -1267,7 +1267,7 @@ with sync_playwright() as p:
         cdd = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pdd = cdd.new_page(); errs_dd = []
         pdd.on("pageerror", lambda e: errs_dd.append(str(e)))
-        pdd.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        pdd.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         pdd.goto(BASE, wait_until="networkidle", timeout=60000); pdd.wait_for_timeout(300)
         check("duelo: tarjeta en Letras", pdd.locator("[data-duelo]").count() == 1)
         pdd.evaluate("document.querySelector('[data-duelo]').click()"); pdd.wait_for_timeout(2000)
@@ -1306,7 +1306,7 @@ with sync_playwright() as p:
         ctv = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         ptv = ctv.new_page(); errs_tv = []
         ptv.on("pageerror", lambda e: errs_tv.append(str(e)))
-        ptv.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        ptv.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         ptv.goto(BASE, wait_until="networkidle", timeout=60000); ptv.wait_for_timeout(300)
         check("trivia: tarjeta en Letras", ptv.locator("[data-trivia]").count() == 1)
         ptv.evaluate("document.querySelector('[data-trivia]').click()"); ptv.wait_for_timeout(2500)
@@ -1356,7 +1356,7 @@ with sync_playwright() as p:
         clt = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         plt = clt.new_page(); errs_lt = []
         plt.on("pageerror", lambda e: errs_lt.append(str(e)))
-        plt.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        plt.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         plt.goto(BASE, wait_until="networkidle", timeout=60000); plt.wait_for_timeout(300)
         check("línea del tiempo: tarjeta en Letras", plt.locator("[data-lineatiempo]").count() == 1)
         plt.evaluate("document.querySelector('[data-lineatiempo]').click()"); plt.wait_for_timeout(2000)
@@ -1394,7 +1394,7 @@ with sync_playwright() as p:
         cso = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pso = cso.new_page(); errs_so = []
         pso.on("pageerror", lambda e: errs_so.append(str(e)))
-        pso.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        pso.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         pso.goto(BASE, wait_until="networkidle", timeout=60000); pso.wait_for_timeout(300)
         check("sopa: tarjeta en Letras", pso.locator("[data-sopa]").count() == 1)
         pso.evaluate("document.querySelector('[data-sopa]').click()"); pso.wait_for_timeout(2000)
@@ -1441,7 +1441,7 @@ with sync_playwright() as p:
         cmp_ = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pmp = cmp_.new_page(); errs_mp = []
         pmp.on("pageerror", lambda e: errs_mp.append(str(e)))
-        pmp.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        pmp.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         pmp.goto(BASE, wait_until="networkidle", timeout=60000); pmp.wait_for_timeout(300)
         check("parejas: tarjeta en Letras", pmp.locator("[data-parejas]").count() == 1)
         pmp.evaluate("document.querySelector('[data-parejas]').click()"); pmp.wait_for_timeout(2000)
@@ -1498,7 +1498,7 @@ with sync_playwright() as p:
         cbb = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pbb = cbb.new_page(); errs_bb = []
         pbb.on("pageerror", lambda e: errs_bb.append(str(e)))
-        pbb.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')")
+        pbb.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')")
         pbb.goto(BASE, wait_until="networkidle", timeout=60000); pbb.wait_for_timeout(400)
         # --- Racha global (lógica sin interfaz) ---
         pbb.evaluate("document.querySelector('[data-cruces]').click()"); pbb.wait_for_timeout(2000)
@@ -1561,7 +1561,7 @@ with sync_playwright() as p:
                 if pg.evaluate("!!(window.TIKI && TIKI.mapas && TIKI.mapas.juego() && TIKI.mapas.juego().S.listo)"): return True
                 pg.wait_for_timeout(300)
             raise Exception("el mapa no terminó de cargar")
-        _init_mc = "localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')"
+        _init_mc = "localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')"
         cmc = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pmc = cmc.new_page(); errs_mc = []
         pmc.on("pageerror", lambda e: errs_mc.append(str(e)))
@@ -1653,7 +1653,7 @@ with sync_playwright() as p:
             cl.close()
         # --- pantalla dividida y pestañas en escritorio ---
         cdm = br.new_context(viewport={"width": 1280, "height": 720}, service_workers="block"); pdm = cdm.new_page()
-        pdm.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pdm.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1')")
         pdm.goto(BASE, wait_until="networkidle", timeout=60000); pdm.wait_for_timeout(400)
         pdm.evaluate("document.querySelector('#portalJuegos').click()"); pdm.wait_for_timeout(700)
         check("mapas: la pantalla dividida ofrece también «Mapas»", pdm.locator("#vistaSplit [data-vs=mapas]").count() == 1)
@@ -1665,7 +1665,7 @@ with sync_playwright() as p:
 
     print("3bd) Pantalla «mundo» al entrar en Juegos: globo con tres reinos (Letras, Videojuegos, Mapas)")
     try:
-        _INIT_S = "localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')"
+        _INIT_S = "localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1')"
         def _espera_oculta(pg, ms=5000):
             for _ in range(ms // 100):
                 if pg.evaluate("document.getElementById('vistaSplit').hidden"): return True
@@ -1909,7 +1909,7 @@ with sync_playwright() as p:
         pty = cty.new_page(); errs_ty = []
         pty.on("pageerror", lambda e: errs_ty.append(str(e)))
         pty.on("console", lambda m: errs_ty.append(m.text) if m.type == "error" and re.search(r"Content Security Policy|Refused|tycoon|cantera", m.text, re.I) else None)
-        pty.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pty.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1')")
         pty.goto(BASE + "#juegos", wait_until="networkidle", timeout=60000); pty.wait_for_timeout(500)
         pty.evaluate("document.querySelector('[data-grupo-btn=dinamicos]').click()"); pty.wait_for_timeout(200)
         check("tycoon: tarjeta Cantera Tycoon en Videojuegos", pty.is_visible("[data-tycoon=cantera]"))
@@ -2021,7 +2021,7 @@ with sync_playwright() as p:
         pes = ces.new_page(); errs_es = []
         pes.on("pageerror", lambda e: errs_es.append(str(e)))
         pes.on("console", lambda m: errs_es.append(m.text) if m.type == "error" and re.search(r"Content Security Policy|Refused|tycoon|estadio", m.text, re.I) else None)
-        pes.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pes.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1')")
         pes.goto(BASE + "#juegos", wait_until="networkidle", timeout=60000); pes.wait_for_timeout(500)
         pes.evaluate("document.querySelector('[data-grupo-btn=dinamicos]').click()"); pes.wait_for_timeout(200)
         check("estadio: tarjeta Estadio Tycoon en Videojuegos", pes.is_visible("[data-tycoon=estadio]"))
@@ -2103,7 +2103,7 @@ with sync_playwright() as p:
         pes.keyboard.press("Escape"); pes.keyboard.press("Escape"); pes.wait_for_timeout(300)
         ces.close()
         cen = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); pen = cen.new_page()
-        pen.add_init_script("localStorage.setItem('tikitexto:idioma','en');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1')")
+        pen.add_init_script("localStorage.setItem('tikitexto:idioma','en');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1')")
         pen.goto(BASE + "?modo=estadio&lang=en", wait_until="networkidle", timeout=60000)
         for _i in range(60):
             if pen.locator("[data-es=construir]").count(): break
@@ -2117,7 +2117,7 @@ with sync_playwright() as p:
 
     print("3be) Minijuegos de mapas (Zoom out, Brújula, Ruta del crack, Encuentra el país)")
     try:
-        _INIT_MJ = "localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')"
+        _INIT_MJ = "localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','juegos');sessionStorage.setItem('tikitexto:grupo','letras')"
         def _espera_mj(pg, t=45000):
             for _i in range(int(t / 300)):
                 if pg.evaluate("!!(window.TIKI && TIKI.mapasj && TIKI.mapasj.juego() && TIKI.mapasj.juego().S.listo)"): return True
@@ -2379,7 +2379,7 @@ with sync_playwright() as p:
         cau = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         pau = cau.new_page(); errs_au = []
         pau.on("pageerror", lambda e: errs_au.append(str(e)))
-        pau.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');")
+        pau.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pau.goto(BASE, wait_until="networkidle", timeout=60000); pau.wait_for_timeout(500)
         alto = pau.evaluate("document.documentElement.scrollHeight")
         check("portada: compacta (menos de 2.300 px de alto en móvil)", alto < 2300, str(alto))
@@ -2407,7 +2407,7 @@ with sync_playwright() as p:
         for idi, txt in (("en", "Tutorial and help"), ("de", "Tutorial und Hilfe"), ("fr", "Tutoriel et aide"), ("it", "Tutorial e aiuto"), ("pt", "Tutorial e ajuda")):
             cl = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
             pl = cl.new_page()
-            pl.add_init_script("localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');" % idi)
+            pl.add_init_script("localStorage.setItem('tikitexto:idioma','%s');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');" % idi)
             pl.goto(BASE + "?lang=" + idi, wait_until="networkidle", timeout=60000); pl.wait_for_timeout(1200)
             check("ayuda (%s): el botón del pie y el resumen están traducidos" % idi, txt in pl.inner_text("#abrirAyuda") and "TIKITEXTO" in pl.inner_text("#infoTitulo") and "De qué va" not in pl.inner_text(".info--c"), pl.inner_text("#abrirAyuda"))
             cl.close()
@@ -2440,11 +2440,11 @@ with sync_playwright() as p:
         check("portada: el degradado del título es oscuro en tema claro (contraste)", "rgb(10, 122, 80)" in d["grad"] and "rgb(255, 200, 61)" not in d["grad"], d["grad"][:80])
         pav.goto(BASE + "curiosidades/", wait_until="domcontentloaded", timeout=60000); pav.wait_for_selector(".cmp__caja", state="visible", timeout=8000)
         alto = pav.evaluate("document.querySelector('.cmp__caja').getBoundingClientRect().height")
-        check("cookies: el aviso es compacto en móvil (menos de 250 px de alto)", alto < 250, str(alto))
+        check("cookies: el aviso es compacto en móvil (menos de 300 px de alto)", alto < 300, str(alto))
         cav.close()
         clz = br.new_context(viewport={"width": 390, "height": 800}, service_workers="block", color_scheme="light")
         plz = clz.new_page()
-        plz.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');")
+        plz.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
         plz.goto(BASE + "aviso-legal.html", wait_until="domcontentloaded", timeout=60000)
         col = plz.evaluate("getComputedStyle(document.querySelector('main a[href]')).color")
         check("legales: los enlaces tienen contraste suficiente en tema claro", col == "rgb(7, 114, 74)", col)
@@ -2458,7 +2458,7 @@ with sync_playwright() as p:
         clg = br.new_context(viewport={"width": 400, "height": 820}, service_workers="block")
         plg = clg.new_page(); errs_lg = []
         plg.on("pageerror", lambda e: errs_lg.append(str(e)))
-        plg.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
+        plg.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','letras')")
         plg.goto(BASE, wait_until="networkidle", timeout=60000); plg.wait_for_timeout(300)
         check("logros: banner en la vista de juegos", plg.locator("[data-logros]").count() == 1)
         # lógica pura del catálogo
@@ -2503,7 +2503,7 @@ with sync_playwright() as p:
         ccg = br.new_context(viewport={"width": 1100, "height": 760}, service_workers="block")
         pcg = ccg.new_page(); errs_cg = []
         pcg.on("pageerror", lambda e: errs_cg.append(str(e)))
-        pcg.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','dinamicos')")
+        pcg.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');sessionStorage.setItem('tikitexto:grupo','dinamicos')")
         pcg.route("**/slalom.js", lambda r: r.abort())
         pcg.goto(BASE, wait_until="networkidle", timeout=60000); pcg.wait_for_timeout(300)
         pcg.evaluate("document.querySelector('[data-slalom]').click()"); pcg.wait_for_timeout(2500)
@@ -2637,53 +2637,27 @@ _ci = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").re
 check("curiosidades: el índice enlaza las 4 estadísticas propias", all(x in _ci for x in ("estadisticas-finales-champions", "estadisticas-mundiales", "estadisticas-copa-de-europa-champions-1956-2026", "estadisticas-eurocopa-1960-2024")))
 check("tabla_filtro.js existe y no carga recursos externos", "http" not in open(_os.path.join(_raiz, "tabla_filtro.js"), encoding="utf-8").read())
 
-# 3ak) comparador (es/en): carga, 4 modos, marcador coherente, URL compartible, sin errores JS
-for _r in ("comparador/", "en/football-comparator/"):
-    _fp = _os.path.join(_raiz, _r, "index.html"); _hh = open(_fp, encoding="utf-8").read() if _os.path.exists(_fp) else ""
-    check("comparador %s: FAQ, hreflang, datos y sitemap" % _r, "FAQPage" in _hh and 'hreflang="en"' in _hh and "/comparador_datos.js" in _hh and "/" + _r in open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read())
-try:
-  from playwright.sync_api import sync_playwright as _spw
-  with _spw() as _pw:
-    _br = _pw.chromium.launch(); _pc = _br.new_page(viewport={"width": 1100, "height": 800}); _errs = []
-    _pc.on("pageerror", lambda e: _errs.append(str(e)))
-    _pc.goto(BASE + "comparador/?m=selecciones&a=brasil&b=alemania", wait_until="networkidle", timeout=60000); _pc.wait_for_timeout(1500)
-    _r = _pc.evaluate("TIKI_CP.res")
-    check("comparador: duelo por URL pinta marcador y veredicto", _r and _r["pa"] + _r["pb"] > 0 and "GANA" in _r["ver"].upper() or "EMPATE" in _r["ver"], str(_r))
-    _ok = True
-    for _m in ("jugadores", "equipos", "selecciones", "entrenadores"):
-        _pc.evaluate("TIKI_CP.modo('%s')" % _m); _pc.wait_for_timeout(300)
-        _ok = _ok and _pc.evaluate("document.querySelectorAll('.cp-fila').length") >= 4 and _pc.evaluate("!!document.querySelector('.cp-radar canvas')")
-    check("comparador: los 4 modos muestran filas y radar", _ok)
-    _pc.evaluate("document.querySelector('.cp-holo').click()"); _pc.wait_for_timeout(200)
-    check("comparador: el selector se abre y filtra", _pc.evaluate("!document.querySelector('.cp-picker').hidden && document.querySelectorAll('.cp-op').length > 3"))
-    check("comparador: sin errores de JavaScript", not _errs, str(_errs[:2]))
-    _pc.close(); _br.close()
-except Exception as _ex:
-    check("comparador: prueba de navegador", False, str(_ex)[:200])
-
-# 3al) duelos estáticos del comparador (es/en): páginas, hreflang, FAQ, sitemap y enlaces
-import re as _re3al
-_sm3 = open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read()
-_n3 = 0; _mal3 = []
+# 3ak/3al) el comparador se retiró el 16-dic-2026: sus URL son solo páginas puente y nada lo enlaza ni lo carga
+_cmp_mal = []
 for _r in ("comparador/", "en/football-comparator/"):
     _dd = _os.path.join(_raiz, _r)
-    for _s in sorted(_os.listdir(_dd)):
-        if "-vs-" not in _s: continue
-        _h = open(_os.path.join(_dd, _s, "index.html"), encoding="utf-8").read()
-        if 'http-equiv="refresh"' in _h: continue   # página puente de una URL retirada (tools/puentes.py)
-        _n3 += 1
-        _wc = len(_re3al.sub(r"<[^>]+>", " ", _h).split())
-        _noidx = 'name="robots" content="noindex' in _h   # los duelos con poco texto no se indexan ni van al sitemap
-        if _wc < 250 or "FAQPage" not in _h or "<table>" not in _h or 'hreflang="x-default"' not in _h or ((("https://tikitexto.com/" + _r + _s + "/") in _sm3) == _noidx):
-            _mal3.append(_r + _s)
-check("duelos del comparador: >=40 páginas con tabla, FAQ, hreflang; las indexables en el sitemap y las delgadas con noindex", _n3 >= 40 and not _mal3, str(_mal3[:3]) + " n=" + str(_n3))
+    for _b, _ds, _fs in _os.walk(_dd):
+        for _f in _fs:
+            if 'http-equiv="refresh"' not in open(_os.path.join(_b, _f), encoding="utf-8").read(): _cmp_mal.append(_os.path.join(_b, _f))
+for _f in ("comparador.js", "comparador.css", "comparador_datos.js"):
+    if _os.path.exists(_os.path.join(_raiz, _f)): _cmp_mal.append(_f)
+for _f in ("index.html", "curiosidades/index.html", "articulos/index.html", "sitemap.xml", "buscador.json", "duelo.js", "trivia.js", "sobre-tikitexto.html"):
+    _t = open(_os.path.join(_raiz, _f), encoding="utf-8").read()
+    if "comparador/" in _t or "football-comparator" in _t or "comparador_datos" in _t or "Comparador" in _t: _cmp_mal.append(_f)
+check("comparador retirado: solo páginas puente, ningún enlace ni archivo", not _cmp_mal, str(_cmp_mal[:4]))
+check("fichas_datos.js (Duelo de datos y Trivia) existe", "window.TK_FICHAS=" in open(_os.path.join(_raiz, "fichas_datos.js"), encoding="utf-8").read())
 
 print("3ay) Saber como estudio: banco de trabajo, tablas interactivas, enfoque y laboratorio")
 try:
   from playwright.sync_api import sync_playwright as _spw2
   with _spw2() as _pw2:
     _b2 = _pw2.chromium.launch(); _c2 = _b2.new_context(viewport={"width": 1366, "height": 800}, service_workers="block")
-    _c2.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');")
+    _c2.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
     _p2 = _c2.new_page(); _e2 = []; _p2.on("pageerror", lambda e: _e2.append(str(e)))
     _p2.goto(BASE + "curiosidades/estadisticas-copa-de-europa-champions-1956-2026/", wait_until="networkidle", timeout=60000); _p2.wait_for_timeout(500)
     check("estudio: panel lateral con índice y secciones plegables", _p2.locator(".est-rail .est-toc a").count() >= 6 and _p2.locator(".est-sec").count() >= 6)
@@ -2724,7 +2698,7 @@ else:
  try:
    with _spw() as _pw:
      _br = _pw.chromium.launch(); _cx = _br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
-     _cx.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');")
+     _cx.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
      _pa = _cx.new_page(); _errs = []; _reqs = []
      _pa.on("pageerror", lambda e: _errs.append(str(e))); _pa.on("request", lambda r: _reqs.append(r.url) if "/rpc/" in r.url else None)
      _pa.goto(BASE, wait_until="networkidle", timeout=60000); _pa.wait_for_timeout(800)
@@ -2790,7 +2764,7 @@ try:
   from playwright.sync_api import sync_playwright as _spz
   with _spz() as _pwz:
     _bz = _pwz.chromium.launch(); _cz = _bz.new_context(viewport={"width": 1280, "height": 800}, service_workers="block")
-    _cz.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:saber:ultimo', JSON.stringify({u:'/articulos/balon-de-oro/',t:'Prueba',n:2,m:9}));")
+    _cz.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');localStorage.setItem('tikitexto:saber:ultimo', JSON.stringify({u:'/articulos/balon-de-oro/',t:'Prueba',n:2,m:9}));")
     _pzp = _cz.new_page(); _ez = []; _pzp.on("pageerror", lambda e: _ez.append(str(e)))
     _pzp.goto(BASE + "curiosidades/", wait_until="networkidle", timeout=60000); _pzp.wait_for_timeout(800)
     check("hub de Saber: «Sigue donde lo dejaste» enlaza al artículo a medias", _pzp.locator(".est-sig[href='/articulos/balon-de-oro/']").count() == 1)
@@ -2807,7 +2781,7 @@ try:
     with sync_playwright() as _pw:
         _bb = _pw.chromium.launch(); _cb = _bb.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         _pb = _cb.new_page()
-        _pb.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');Object.defineProperty(navigator,'share',{value:()=>Promise.resolve(),configurable:true})")
+        _pb.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');sessionStorage.setItem('tikitexto:vista','j');Object.defineProperty(navigator,'share',{value:()=>Promise.resolve(),configurable:true})")
         _filas = json.dumps([{"nombre": "Jug%02d" % i, "pts": 100 - i} for i in range(15)])
         _pb.route("**/rest/v1/rpc/ranking_top", lambda r: r.fulfill(status=200, content_type="application/json", body=_filas))
         _pb.route("**/rest/v1/rpc/registrar*", lambda r: r.fulfill(status=200, content_type="application/json", body="{}"))
@@ -2904,6 +2878,45 @@ try:
     check("robots.txt: /anuncio.html fuera de los buscadores", "Disallow: /anuncio.html" in open(_os.path.join(_raiz, "robots.txt"), encoding="utf-8").read())
 except Exception as _ex:
     check("anuncios: prueba estática", False, str(_ex)[:200])
+
+print("3bk) Libros de Tiki: página libros/, enlaces a Amazon y juegos con páginas de los libros (16-dic-2026)")
+try:
+    _lb = open(_os.path.join(_raiz, "libros/index.html"), encoding="utf-8").read()
+    _asins = ("B0HVKKFQ4T", "B0HVDV7D72", "B0HVLZLMZ5")
+    check("libros: página con los 3 libros, enlaces a Amazon.es, FAQ, ItemList de Book, menú y sitemap",
+          all(("https://www.amazon.es/dp/" + a) in _lb for a in _asins) and "FAQPage" in _lb and '"@type": "Book"' in _lb
+          and 'aria-current="page"' in _lb and "/libros.js" in _lb and "libros/" in open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read())
+    _imgs = ["img/libros/%s/%s" % (b, f) for b in ("futbol-mundial", "navidad-futbolera", "mega-libro") for f in ["portada.webp", "portada-s.webp"] + ["p%02d.webp" % i for i in range(1, 13)]]
+    _imgs += ["img/libros/colorear/%s-%d.png" % (b, i) for b in ("navidad", "mega") for i in (1, 2, 3)] + ["img/libros/laberintos/l%d.png" % i for i in (1, 2, 3)] + ["img/libros/tiki.webp", "img/og/libros-de-tiki.jpg"]
+    _falt = [f for f in _imgs if not _os.path.exists(_os.path.join(_raiz, f))]
+    check("libros: están todas las imágenes (portadas, 12 páginas por libro, dibujos y laberintos)", not _falt, str(_falt[:3]))
+    _ix = open(_os.path.join(_raiz, "index.html"), encoding="utf-8").read()
+    check("portada: tarjeta «Libros de Tiki» en el portal (en lugar del comparador)", 'id="portalLibros"' in _ix and 'href="libros/"' in _ix)
+    from playwright.sync_api import sync_playwright as _spwl
+    with _spwl() as _pwl:
+        _bl = _pwl.chromium.launch(); _pl = _bl.new_page(viewport={"width": 390, "height": 844}); _el = []
+        _pl.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
+        _pl.on("pageerror", lambda e: _el.append(str(e)))
+        _pl.goto(BASE + "libros/", wait_until="networkidle", timeout=60000); _pl.wait_for_timeout(600)
+        for _i in range(8):
+            _pl.click("#appVF [data-vf=f]"); _pl.wait_for_timeout(60); _pl.click("#appVF [data-vf=sig]")
+        check("libros: verdadero o falso de 8 preguntas con resultado", _pl.locator("#appVF .vf__fin b").inner_text().endswith("/8"))
+        _pl.click("[data-tab=colorear]"); _pl.wait_for_timeout(900)
+        _c = _pl.evaluate("""() => { const L = TIKI_LIBROS.CO, cv = L.cv; let x = Math.round(cv.width / 2), y = Math.round(cv.height * .1);
+            while (L.linea[y * cv.width + x] && y < cv.height - 1) y++; L.col = '#1e88e5'; L.pinta(x, y); return Array.from(L.cx.getImageData(x, y, 1, 1).data).slice(0, 3).join(','); }""")
+        check("libros: colorear pinta la zona tocada", _c == "30,136,229", _c)
+        _pl.click("[data-tab=laberinto]"); _pl.wait_for_timeout(900)
+        _b = _pl.evaluate("() => { const A = TIKI_LIBROS.LA; A.obj = {x: A.cv.width - 4, y: A.y}; for (let i = 0; i < 120; i++) A.paso(); return {fin: A.fin, x: A.x, m: !!A.muro}; }")
+        check("libros: el laberinto tiene paredes (no se puede ir en línea recta a la portería)", _b["m"] and not _b["fin"] and _b["x"] < 300, str(_b))
+        for _k in (0, 1, 0): _pl.click("#appTest [data-op='%d']" % _k)
+        check("libros: «¿Qué libro es para ti?» recomienda un libro con enlace a Amazon", _pl.locator("#appTest h3").count() == 1 and _pl.locator("#appTest a[href*='amazon.es/dp/']").count() == 1)
+        _pl.click("#libro-mega .lb-ficha__tapa"); _pl.wait_for_timeout(400); _pl.click(".vi__nav--next"); _pl.wait_for_timeout(700)
+        check("libros: «Hojear» abre el visor y pasa de página", "Página 1" in _pl.locator(".vi__num").inner_text())
+        _pl.keyboard.press("Escape"); _pl.wait_for_timeout(100)
+        check("libros: el visor se cierra con Esc y no hay errores de JavaScript", _pl.evaluate("document.getElementById('visor').hidden") and not _el, str(_el[:2]))
+        _bl.close()
+except Exception as _ex:
+    check("libros: prueba", False, str(_ex)[:200])
 
 print(f"\n{len(ok)} correctas, {len(fallos)} con fallo")
 if fallos:

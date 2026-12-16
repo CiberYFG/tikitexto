@@ -1,6 +1,6 @@
 /* DUELO DE DATOS · TIKITEXTO (21-nov-2026) · juego de datos
    Dos jugadores, equipos, selecciones o entrenadores frente a frente: hay que pulsar quién tiene más Balones de Oro,
-   Champions, goles, Mundiales… Usa las cifras del Comparador (comparador_datos.js). Cada ronda es más difícil (la diferencia
+   Champions, goles, Mundiales… Usa las fichas de datos de TIKITEXTO (fichas_datos.js). Cada ronda es más difícil (la diferencia
    entre los dos se estrecha y el tiempo baja). 3 fallos y se acaba. Módulo ES; sonidos sintetizados; sin escudos, fotos ni logos. */
 const VIDAS = 3, T0 = 12, T_MIN = 5, PAUSA = 2100, UMBRALES_TIKI = [10, 25];
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -17,7 +17,7 @@ const LANGS = ["es", "en", "pt", "fr", "it", "de"];
 const UI = {
   kicker: ["Juego de datos", "Data game", "Jogo de dados", "Jeu de données", "Gioco di dati", "Datenspiel"],
   t1: ["DUELO", "DATA", "DUELO", "DUEL", "DUELLO", "DATEN-"], t2: ["DE DATOS", "DUEL", "DE DADOS", "DE DONNÉES", "DI DATI", "DUELL"],
-  sub: ["Dos nombres frente a frente: elige quién tiene más. Las cifras salen del Comparador de TIKITEXTO.", "Two names face to face: pick who has more. The figures come from the TIKITEXTO Comparator.", "Dois nomes frente a frente: escolha quem tem mais. Os números vêm do Comparador do TIKITEXTO.", "Deux noms face à face : choisis qui en a le plus. Les chiffres viennent du Comparateur TIKITEXTO.", "Due nomi uno di fronte all'altro: scegli chi ne ha di più. I numeri vengono dal Comparatore di TIKITEXTO.", "Zwei Namen im Duell: Wähle, wer mehr hat. Die Zahlen stammen aus dem TIKITEXTO-Vergleicher."],
+  sub: ["Dos nombres frente a frente: elige quién tiene más. Las cifras son reales, contrastadas con fuentes oficiales.", "Two names face to face: pick who has more. The figures are real, checked against official sources.", "Dois nomes frente a frente: escolha quem tem mais. Os números são reais, verificados em fontes oficiais.", "Deux noms face à face : choisis qui en a le plus. Les chiffres sont réels, vérifiés auprès de sources officielles.", "Due nomi uno di fronte all'altro: scegli chi ne ha di più. I numeri sono reali, verificati con fonti ufficiali.", "Zwei Namen im Duell: Wähle, wer mehr hat. Die Zahlen sind echt und mit offiziellen Quellen geprüft."],
   p1: ["Lee la pregunta: por ejemplo, ¿quién tiene más Balones de Oro?", "Read the question, e.g. who has more Ballons d'Or?", "Leia a pergunta, por exemplo: quem tem mais Bolas de Ouro?", "Lis la question, par exemple : qui a le plus de Ballons d'Or ?", "Leggi la domanda, ad esempio: chi ha più Palloni d'Oro?", "Lies die Frage, z. B.: Wer hat mehr Ballons d'Or?"],
   p2: ["Pulsa a uno de los dos antes de que se acabe el tiempo (o usa ← →).", "Tap one of the two before time runs out (or use ← →).", "Toque em um dos dois antes que o tempo acabe (ou use ← →).", "Touche l'un des deux avant la fin du temps (ou utilise ← →).", "Tocca uno dei due prima che finisca il tempo (o usa ← →).", "Tippe auf einen der beiden, bevor die Zeit abläuft (oder nutze ← →)."],
   p3: ["Cada ronda la diferencia es menor. Con 3 fallos termina.", "Each round the gap gets smaller. 3 mistakes and it's over.", "A cada rodada a diferença diminui. Com 3 erros acaba.", "À chaque manche l'écart se réduit. À 3 erreurs, c'est fini.", "A ogni round il divario si riduce. Con 3 errori finisce.", "Jede Runde wird der Abstand kleiner. Nach 3 Fehlern ist Schluss."],
@@ -34,7 +34,7 @@ const UI = {
   cat: { jugadores: ["Jugadores", "Players", "Jogadores", "Joueurs", "Giocatori", "Spieler"], equipos: ["Equipos", "Clubs", "Clubes", "Clubs", "Club", "Vereine"], selecciones: ["Selecciones", "National teams", "Seleções", "Sélections", "Nazionali", "Nationalteams"], entrenadores: ["Entrenadores", "Managers", "Treinadores", "Entraîneurs", "Allenatori", "Trainer"] },
   fuente: ["Datos a", "Data as of", "Dados de", "Données au", "Dati al", "Stand"],
 };
-/* etiquetas de cada estadística (clave = texto en español del Comparador) */
+/* etiquetas de cada estadística (clave = texto en español de las fichas de datos) */
 export const LAB = {
   "Balones de Oro": ["Balones de Oro", "Ballons d'Or", "Bolas de Ouro", "Ballons d'Or", "Palloni d'Oro", "Ballons d'Or"],
   "Champions League ganadas": ["Champions League ganadas", "Champions League titles", "títulos de Champions League", "titres de Ligue des champions", "titoli di Champions League", "Champions-League-Titeln"],
@@ -235,10 +235,10 @@ export function abrir(api, raiz) {
     try { if (ctx) ctx.close(); } catch (e) { /* opcional */ }
     raiz.innerHTML = ""; if (api.salir) api.salir();
   }
-  /* datos del Comparador (se cargan una vez como script de la propia web) */
-  function listo() { D = window.CP_DATA; Q = preparar(D); S.fase = "menu"; if (vivo) pintaStats(); }
+  /* fichas de datos (se cargan una vez como script de la propia web) */
+  function listo() { D = window.TK_FICHAS; Q = preparar(D); S.fase = "menu"; if (vivo) pintaStats(); }
   pintaVidas(); pintaHud(); pintaStats();
-  if (window.CP_DATA) listo();
-  else { const s = document.createElement("script"); s.src = "comparador_datos.js"; s.onload = listo; s.onerror = function () { info(tr("cargando"), "mal"); }; document.head.appendChild(s); }
+  if (window.TK_FICHAS) listo();
+  else { const s = document.createElement("script"); s.src = "fichas_datos.js"; s.onload = listo; s.onerror = function () { info(tr("cargando"), "mal"); }; document.head.appendChild(s); }
   return { cerrar: cerrar, S: S, empezar: empezar, responder: responder, generar: (r, u) => generar(Q, r || 1, u || new Set()), dificultad: dificultad, tiempo: tiempo, siguiente: siguiente, preparar: () => Q };
 }

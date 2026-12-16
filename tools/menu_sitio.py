@@ -8,8 +8,8 @@ SALTAR = {"es": "Saltar al contenido", "en": "Skip to content", "pt": "Saltar pa
 
 # (clave, etiqueta, ruta relativa a la raíz; "" = portada)
 _ES = [("home", "Inicio", ""), ("cur", "Curiosidades", "curiosidades/"), ("his", "😂 Historias", "historias/"), ("art", "Artículos", "articulos/"), ("rec", "Récords", "curiosidades/datos/"),
-       ("cmp", "Comparador", "comparador/"), ("cla", "Clases", "clases/"), ("gui", "Guías", "juegos/"), ("sobre", "Sobre", "sobre-tikitexto.html")]
-_EN = [("home", "Home", ""), ("cur", "Trivia", "en/curiosidades/"), ("rec", "Records", "en/curiosidades/datos/"), ("cmp", "Comparator", "en/football-comparator/"),
+       ("lib", "📚 Libros", "libros/"), ("cla", "Clases", "clases/"), ("gui", "Guías", "juegos/"), ("sobre", "Sobre", "sobre-tikitexto.html")]
+_EN = [("home", "Home", ""), ("cur", "Trivia", "en/curiosidades/"), ("rec", "Records", "en/curiosidades/datos/"),
        ("cla", "Classes", "en/classes/"), ("gui", "Guides", "en/games/")]
 _OTROS = {"pt": "Curiosidades", "fr": "Curiosités", "it": "Curiosità", "de": "Kuriositäten"}
 _INICIO = {"pt": "Início", "fr": "Accueil", "it": "Home", "de": "Start"}
@@ -29,7 +29,7 @@ def clave_de_ruta(ruta, defecto="cur"):
     if r.startswith("historias") or r.startswith("peques"): return "his"
     if r.startswith("articulos"): return "art"
     if r.startswith("curiosidades/datos"): return "rec"
-    if r.startswith("comparador") or r.startswith("football-comparator"): return "cmp"
+    if r.startswith("libros"): return "lib"
     if r.startswith("clases") or r.startswith("classes"): return "cla"
     if r.startswith("juegos") or r.startswith("games"): return "gui"
     if r.startswith("sobre"): return "sobre"
@@ -62,6 +62,8 @@ CSS = """
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 .menu-pag { max-width: 760px; margin: 6px auto 0; padding: 0 6px 4px; }
 .menu a[href$="historias/"] { color: #a3165f; background: linear-gradient(100deg, #fff1b8, #ffd6ea); border-color: #f3a3c9; }
+.menu a[href$="libros/"] { color: #0b4a8f; background: linear-gradient(100deg, #dff1ff, #fff0c2); border-color: #9ccaf3; }
+:root[data-tema="oscuro"] .menu a[href$="libros/"] { color: #9fd3ff; background: linear-gradient(100deg, rgba(64,160,255,.18), rgba(255,210,63,.14)); border-color: rgba(120,190,255,.5); }
 :root[data-tema="oscuro"] .menu a[href$="historias/"] { color: #ffd23f; background: linear-gradient(100deg, rgba(255,210,63,.16), rgba(255,111,181,.2)); border-color: rgba(255,111,181,.5); }
 """
 
