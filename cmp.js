@@ -113,6 +113,9 @@
   function paginaDeLectura() {
     return /^\/(?:(?:en|pt|fr|it|de)\/)?(?:curiosidades|articulos|historias)\//.test(location.pathname);
   }
+  function paginaGuia() { // guías de los juegos (es: /juegos/…, en: /en/games/…): solo la franja inferior
+    return /^\/(?:juegos|en\/games)\//.test(location.pathname);
+  }
   function marco(hueco, u, w, h) {
     var f = document.createElement("iframe");
     f.src = "/anuncio.html?u=" + u;
@@ -194,8 +197,8 @@
     abrir();
   }
   function cargarAnuncios() {
-    var lectura = paginaDeLectura(), portada = esPortada();
-    if (anunciosCargados || !window.TIKI_ANUNCIOS_OK() || !(lectura || portada)) return;
+    var lectura = paginaDeLectura(), portada = esPortada(), guia = paginaGuia();
+    if (anunciosCargados || !window.TIKI_ANUNCIOS_OK() || !(lectura || portada || guia)) return;
     anunciosCargados = true;
     var st = document.createElement("style"); st.id = "anunciosEstilo";
     st.textContent = ".hueco.hueco--on{display:flex!important;position:static;flex-direction:column;align-items:center;gap:4px;width:auto;max-width:100%;min-height:0;margin:26px auto;padding:0;border:0;background:none;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}" +
@@ -213,7 +216,17 @@
       "html.con-ancla body{padding-bottom:" + (matchMedia("(min-width: 768px)").matches ? 100 : 60) + "px}";
     document.head.appendChild(st);
     var ancla = document.querySelector(".hueco--ancla");
-    if (lectura) {
+    if (guia && !ancla && document.body) { // las guías no traen el hueco: se crea aquí (y se quita en quitarAnuncios)
+      var en = /^en/.test(document.documentElement.lang || "");
+      ancla = document.createElement("aside");
+      ancla.className = "hueco hueco--ancla"; ancla.setAttribute("data-hueco", "ancla"); ancla.setAttribute("data-dinamico", "");
+      ancla.setAttribute("aria-label", en ? "Advertisement" : "Publicidad");
+      var bx = document.createElement("button"); bx.type = "button"; bx.setAttribute("data-cerrar-hueco", ""); bx.setAttribute("aria-label", "✕"); bx.textContent = "✕";
+      ancla.appendChild(bx); document.body.appendChild(ancla);
+    }
+    if (guia) {
+      // solo la franja inferior: nada dentro del texto de la guía
+    } else if (lectura) {
       // nativo en el 1.er hueco del texto y 300×250 en huecos alternos (como mucho 4 en el texto: densidad segura de Better Ads)
       var medios = document.querySelectorAll('[data-hueco="medio"]');
       if (medios.length) marco(medios[0], "n", 0, 160);
@@ -242,6 +255,7 @@
     marcos.forEach(function (f) { if (f.parentNode) { f.parentNode.classList.remove("hueco--on"); f.parentNode.removeChild(f); } });
     marcos = []; anunciosCargados = false;
     document.documentElement.classList.remove("con-ancla");
+    var dn = document.querySelector(".hueco--ancla[data-dinamico]"); if (dn) dn.parentNode.removeChild(dn);
     var st = document.getElementById("anunciosEstilo"); if (st) st.parentNode.removeChild(st);
   }
   window.addEventListener("message", function (e) { // el banner nativo avisa de su altura

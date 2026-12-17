@@ -2875,6 +2875,8 @@ try:
     check("cmp.js: publicidad solo con consentimiento, solo en páginas de lectura, sandbox sin allow-top-navigation y como mucho 3 anuncios",
           all(x in _cmp for x in ('KP = "tikitexto:publicidad"', "TIKI_ANUNCIOS_OK()", "paginaDeLectura()", "curiosidades|articulos|historias", "allow-popups-to-escape-sandbox", 'id="cmpPub"'))
           and "allow-top-navigation" not in _rj.search(r'setAttribute\("sandbox", "[^"]*"', _cmp).group(0) and "peques" not in _rj.search(r"function paginaDeLectura[\s\S]*?\}", _cmp).group(0))
+    check("cmp.js: en las guías de juegos solo la franja inferior (creada al vuelo y retirada sin consentimiento)",
+          all(x in _cmp for x in ("function paginaGuia()", "(?:juegos|en\\/games)", "data-dinamico")))
     check("robots.txt: /anuncio.html fuera de los buscadores", "Disallow: /anuncio.html" in open(_os.path.join(_raiz, "robots.txt"), encoding="utf-8").read())
 except Exception as _ex:
     check("anuncios: prueba estática", False, str(_ex)[:200])
