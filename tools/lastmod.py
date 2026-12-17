@@ -30,8 +30,12 @@ def historial():
     return primero, ultimo
 
 
+RE_RUIDO = re.compile(r'(/cmp\.js\?v=)\d+|(<meta http-equiv="Content-Security-Policy" content=")[^"]*')  # cambian sin que cambie el contenido
+
+
 def huella(txt):
-    return hashlib.sha1(RE_FECHAS.sub("", txt).encode("utf-8")).hexdigest()[:16]
+    txt = RE_RUIDO.sub(lambda m: (m.group(1) or m.group(2)), RE_FECHAS.sub("", txt))
+    return hashlib.sha1(txt.encode("utf-8")).hexdigest()[:16]
 
 
 def ruta_html(loc):

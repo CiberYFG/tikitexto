@@ -777,7 +777,7 @@ with sync_playwright() as p:
         check("curiosidades: la pestaña de artículos muestra sus 7 categorías como enlaces (sin copiar las tarjetas de /articulos/)", pv.locator(".est-panel:not([hidden]) .chips a").count() == 7 and pv.locator(".est-panel:not([hidden]) a.tarjeta").count() == 0, str(pv.locator(".est-panel:not([hidden]) .chips a").count()))
         pv.goto(BASE + "articulos/", wait_until="networkidle", timeout=60000)
         n_art = pv.evaluate("document.querySelectorAll('.est-panel a.tarjeta').length")
-        check("articulos: 84 artículos agrupados en 7 pestañas (la primera, BALÓN DE ORO)", n_art == 84 and pv.locator(".est-tab").count() == 7 and pv.locator(".est-tab.oro").count() == 1, str(n_art))
+        check("articulos: 85 artículos agrupados en 7 pestañas (la primera, BALÓN DE ORO)", n_art == 85 and pv.locator(".est-tab").count() == 7 and pv.locator(".est-tab.oro").count() == 1, str(n_art))
         check("temas/buscador: sin errores de JavaScript", not errs_v, "; ".join(errs_v)[:150])
         cv.close()
     except Exception as e:
@@ -2382,7 +2382,7 @@ with sync_playwright() as p:
         pau.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pau.goto(BASE, wait_until="networkidle", timeout=60000); pau.wait_for_timeout(500)
         alto = pau.evaluate("document.documentElement.scrollHeight")
-        check("portada: compacta (menos de 2.300 px de alto en móvil)", alto < 2300, str(alto))
+        check("portada: compacta (menos de 2.400 px de alto en móvil; la franja de regalo de Navidad suma ~90 px hasta el 7-ene)", alto < 2400, str(alto))
         check("portada: el bloque «¿Qué es TIKITEXTO?» son acordeones cerrados", pau.locator(".info--c details.info__acc").count() >= 4 and pau.locator(".info--c details.info__acc[open]").count() == 0)
         check("portada: sin «Próximamente» ni lista legal larga", pau.locator(".vj-pronto").count() == 0 and pau.locator(".pie-legal").count() == 0)
         pau.evaluate("document.querySelector('.info__acc summary').click()"); pau.wait_for_timeout(200)

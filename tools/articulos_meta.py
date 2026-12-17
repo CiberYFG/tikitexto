@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Color y emoji de cada artículo (sin dependencias). c = (acento claro, acento oscuro)."""
 META = {
+    "regalos-para-futboleros-ideas-por-edades-navidad-y-reyes": dict(c=("#b91c1c", "#fca5a5"), e="🎁"),
     "historia-de-la-bundesliga-de-1963-a-hoy-bayern-gladbach-dortmund-y-leverkusen": dict(c=('#b91c1c', '#fca5a5'), e="🇩🇪"),
     "historia-de-la-ligue-1-del-stade-de-reims-al-psg-saint-etienne-marsella-y-lyon": dict(c=('#0e7490', '#67e8f9'), e="🇫🇷"),
     "como-funcionan-las-cinco-grandes-ligas-equipos-descensos-plazas-europeas-y-calendario": dict(c=('#be123c', '#fda4af'), e="🏟️"),
@@ -182,6 +183,7 @@ CATS = [
         'los-clubes-de-futbol-mas-antiguos-del-mundo-sheffield-notts-county-y-los-pioneros',
         'apodos-de-clubes-y-selecciones-de-futbol-origen-de-merengues-colchoneros-gunners-y-azzurri',
         'quien-es-el-dueno-de-un-club-de-futbol-socios-regla-50-1-sad-y-multipropiedad',
+        'regalos-para-futboleros-ideas-por-edades-navidad-y-reyes',
     ]),
     ('juego', '🎮', 'Juega mejor a TIKITEXTO', 'Estadística propia de las letras y trucos para adivinar el futbolista en 6 intentos.', '#16a34a', [
         'letras-mas-frecuentes-nombres-futbolistas',
@@ -191,5 +193,5 @@ CATS = [
 
 def todos():
     """Todos los artículos (dicts) en orden de publicación."""
-    import articulos_a, articulos_b, articulos_c, articulos_d, articulos_e, articulos_f, articulos_g, articulos_h, articulos_i, articulos_j, articulos_k, articulos_l, articulos_m, articulos_n, articulos_o, articulos_p
-    return (articulos_a.ARTICULOS_A + articulos_b.ARTICULOS_B + articulos_c.ARTICULOS_C + articulos_d.ARTICULOS_D + articulos_e.ARTICULOS_E + articulos_f.ARTICULOS_F + articulos_g.ARTICULOS_G + articulos_h.ARTICULOS_H + articulos_i.ARTICULOS_I + articulos_j.ARTICULOS_J + articulos_k.ARTICULOS_K + articulos_l.ARTICULOS_L + articulos_m.ARTICULOS_M + articulos_n.ARTICULOS_N + articulos_o.ARTICULOS_O + articulos_p.ARTICULOS_P)
+    import articulos_a, articulos_b, articulos_c, articulos_d, articulos_e, articulos_f, articulos_g, articulos_h, articulos_i, articulos_j, articulos_k, articulos_l, articulos_m, articulos_n, articulos_o, articulos_p, articulos_q
+    return (articulos_a.ARTICULOS_A + articulos_b.ARTICULOS_B + articulos_c.ARTICULOS_C + articulos_d.ARTICULOS_D + articulos_e.ARTICULOS_E + articulos_f.ARTICULOS_F + articulos_g.ARTICULOS_G + articulos_h.ARTICULOS_H + articulos_i.ARTICULOS_I + articulos_j.ARTICULOS_J + articulos_k.ARTICULOS_K + articulos_l.ARTICULOS_L + articulos_m.ARTICULOS_M + articulos_n.ARTICULOS_N + articulos_o.ARTICULOS_O + articulos_p.ARTICULOS_P + articulos_q.ARTICULOS_Q)
