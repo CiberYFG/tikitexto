@@ -2,7 +2,7 @@
 <html lang="es" data-tema="claro" translate="no">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-K7TetaM6aMMfF3RGf9AxYtneaw/BDnKKoskwANEEDYk=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-Vo3II2D+Hr3eV9XY8+irCFbvreoT8Johu3QkebPhfcY=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CsDDi/yLeUSwPSel6vpSPpb6ei30Gzun58n7Qqb3iN8=' 'sha256-OePUUsC1M/wMD1ozJdtm5REZK5I+iKPpmpWmN4rhbM0=' 'sha256-PgH5EQF4/s2wLsm7R6RBSJnb2D9OaAZ8h5Sb9HNFO1c=' 'sha256-Q4DNc5dFFJiuKYDV00M/c+l8IGecYTkotvVctW9aob8=' 'sha256-QuFKx5dzAO5095xkJNjNI9ZhcXkxyXlqzvciKSpjyNg=' 'sha256-Vo3II2D+Hr3eV9XY8+irCFbvreoT8Johu3QkebPhfcY=' 'sha256-YyRqnmVGgWo3JA5aYcoapceVk0W90PmtD20TbTqEVB8=' 'sha256-jbQncaR08Ldkp2/QY93pk0O97ka2wOQCWYYbxLJILoA=' 'sha256-sZLRAQYKKrOicQ4QE931zS6lG6yjCMG8BtoKwwqkkGQ=' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; media-src 'self' data:; connect-src 'self' https://dvybttkqvrpzrvpnszxc.supabase.co https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WN89TQCM"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1930,6 +1930,20 @@ html.vs-abierto { overflow: hidden; }
 @keyframes risaBote { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-12deg) translateY(-3px); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(0); } }
 @keyframes risaFondo { from { background-position: 0 0; } to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .risa-ini, .risa-ini__e { animation: none; } }
+.regalo-ini { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; max-width: 980px; margin: -4px auto 16px; padding: 14px 18px; border-radius: 22px; text-decoration: none; color: #fff; text-align: left;
+  background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.55) 0 1.5px, transparent 2px) 0 0 / 46px 46px, radial-gradient(circle at 60% 70%, rgba(255,255,255,.4) 0 1.2px, transparent 1.8px) 0 0 / 38px 38px, linear-gradient(100deg, #a3001a, #d62839 45%, #13703a);
+  animation: regaloNieve 9s linear infinite; box-shadow: 0 12px 30px rgba(163, 0, 26, .32), inset 0 0 0 2px #ffd23f; transition: transform .18s, box-shadow .18s; }
+.regalo-ini:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(163, 0, 26, .45), inset 0 0 0 2px #fff; }
+.regalo-ini:focus-visible { outline: 4px solid var(--texto); outline-offset: 3px; }
+.regalo-ini__e { flex: none; font-size: 2.6rem; line-height: 1; display: inline-block; animation: risaBote 2.6s ease-in-out infinite; }
+.regalo-ini__t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.regalo-ini__t b { font-size: 1.2rem; font-weight: 900; line-height: 1.2; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.regalo-ini__t span { font-size: .9rem; line-height: 1.35; color: #ffe9ec; }
+.regalo-ini__libro { flex: none; width: 46px; border-radius: 2px 5px 5px 2px; transform: rotate(-6deg); box-shadow: inset 3px 0 5px rgba(0,0,0,.3), 0 8px 16px rgba(0,0,0,.4); }
+.regalo-ini__ir { margin-left: auto; flex: none; font-weight: 900; padding: 9px 16px; border-radius: 999px; background: #ffd23f; color: #7a0012; white-space: nowrap; box-shadow: 0 4px 0 #c99a00; }
+@keyframes regaloNieve { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 92px, 0 76px, 0 0; } }
+@media (max-width: 560px) { .regalo-ini { gap: 10px; padding: 12px 14px; border-radius: 18px; } .regalo-ini__t span, .regalo-ini__libro { display: none; } .regalo-ini__e { font-size: 2rem; } .regalo-ini__t b { font-size: 1.02rem; } .regalo-ini__ir { padding: 8px 12px; font-size: .86rem; } }
+@media (prefers-reduced-motion: reduce) { .regalo-ini, .regalo-ini__e { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .portal__card--juegos, .portal__card--saber::before { animation: none; } }
 /* ===== Tarjeta Juegos: noche de estadio con neón RGB ===== */
 .portal__card--videos { background: radial-gradient(120% 100% at 85% 0%, #ff3d6e 0%, #9a1f63 32%, #34114f 66%, #0c0720 100%); box-shadow: 0 18px 40px rgba(255, 45, 100, .35), inset 0 0 0 1px rgba(255,255,255,.2); }
@@ -2499,6 +2513,12 @@ html[data-idioma]:not([data-idioma="es"]) [data-solo-es], html[data-idioma]:not(
       <span class="risa-ini__e" aria-hidden="true">😂</span>
       <span class="risa-ini__t"><b>Historias graciosas del fútbol</b><span>Un jeque que anuló un gol, un portero olvidado en la niebla, un partido de 203 minutos… Historias reales para reírse.</span></span>
       <span class="risa-ini__ir">Leer historias</span>
+    </a>
+    <a class="vp regalo-ini" data-solo-es data-regalo-nav href="libros/">
+      <span class="regalo-ini__e" aria-hidden="true">🎁</span>
+      <span class="regalo-ini__t"><b>Regala un libro de fútbol esta Navidad</b><span>Los libros de Tiki: un cuento navideño con retos en familia, curiosidades del fútbol mundial y más de 100 actividades. Los envía Amazon.</span></span>
+      <img class="regalo-ini__libro" src="img/libros/navidad-futbolera/portada-s.webp" alt="" width="46" height="60" loading="lazy" decoding="async">
+      <span class="regalo-ini__ir">Ver libros</span>
     </a>
     <div class="vp portal" id="portal">
       <button type="button" class="portal__card portal__card--juegos" id="portalJuegos">
@@ -9843,6 +9863,8 @@ NISSAN STADIUM|mu|Yokohama · Final del Mundial de 2002`.split("\n").map(functio
     if (localStorage.getItem("tikitexto:huecos") === "1") document.documentElement.classList.add("huecos");
   } catch (e) { /* sin almacenamiento */ }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-cerrar-hueco]"); if (b) b.parentNode.style.display = "none"; });
+  /* franja «Regala un libro esta Navidad»: se quita sola después de Reyes (7-ene-2027) */
+  if (Date.now() >= Date.UTC(2027, 0, 7)) document.querySelectorAll("[data-regalo-nav]").forEach(function (a) { a.remove(); });
 })();
 (function () {
   try {
