@@ -519,6 +519,7 @@ Tests: `BASE_URL=http://localhost:8000/ SKIP_RANKING=1 python tests/check_site.p
 
 ## Vídeos para redes (`videos/`, 30-nov-2026)
 - `videos/tiki-0N-*.mp4` (1080×1920, 17-41 s) son los vídeos de Tiki para publicar en YouTube, Instagram y Facebook. Están aquí solo para tener un **enlace público** que las plataformas puedan descargar (`https://tikitexto.com/videos/…`); **no se enlazan desde ninguna página** ni van al sitemap ni al buscador. Se generan fuera del repositorio (herramientas del proyecto, voz Kokoro con licencia Apache 2.0). Para retirar uno, borrarlo de aquí.
+- **Límite de peso (23-dic-2026):** GitHub Pages admite 1 GB por sitio. Con los vídeos 36 y 37 la web pesa unos 981 MB (954 MB son `videos/`), así que **no cabe ningún vídeo más de ~30 MB sin liberar sitio antes**. Medirlo antes de subir: `git ls-files -z | xargs -0 stat -c %s | awk '{s+=$1} END {print s/1e6}'`. Los ya publicados solo se quitan con el sí expreso del titular (siguen en el historial de git).
 
 ## La luna del globo · mundo Tycoon (30-nov-2026)
 - En la pantalla del globo (`#vistaSplit`, `split.js`) hay una **luna** (`.vs__luna`, botón con un `<canvas>`) con su etiqueta `.vs__chip` («Tycoon · Gestiona tu club · NUEVO»). **No es un reino del globo** (siguen siendo 3 cuñas de 120°): es un cuarto destino aparte. **Tocarla o pulsar la tecla `4` abre el Mundo Tycoon tras su cinemática** (`avisoLuna()` → `empiezaCine("luna")` → `window.TIKI_TYCOON("hub")`; el aviso `.vs__aviso` solo sale si el lanzador no existe).
