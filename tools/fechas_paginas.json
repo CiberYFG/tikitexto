@@ -1386,8 +1386,8 @@
 },
 "index.html": {
 "pub": "2026-10-30",
-"mod": "2026-12-16",
-"h": "526fdafb4d27d5ef"
+"mod": "2026-12-23",
+"h": "6dd6d7beea206050"
 },
 "it/curiosidades/campeones/index.html": {
 "pub": "2026-10-31",
@@ -1524,10 +1524,35 @@
 "mod": "2026-12-16",
 "h": "071f3f574239da14"
 },
+"libros/cuaderno-de-repaso/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "590c7effbaa1c8bf"
+},
+"libros/futbol-mundial/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "1c475bb8ded4b133"
+},
 "libros/index.html": {
 "pub": "2026-12-16",
-"mod": "2026-12-18",
-"h": "921a86d8494926fa"
+"mod": "2026-12-23",
+"h": "0448b2c3c36b7810"
+},
+"libros/mega-libro/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "e771e087f916bfe6"
+},
+"libros/navidad-futbolera/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "53b40776f4dc0851"
+},
+"libros/planificador-de-oposiciones/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "d1b6ce1022fdd091"
 },
 "peques/adivinanzas-de-futbol/index.html": {
 "pub": "2026-11-05",

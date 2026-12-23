@@ -2382,7 +2382,7 @@ with sync_playwright() as p:
         pau.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pau.goto(BASE, wait_until="networkidle", timeout=60000); pau.wait_for_timeout(500)
         alto = pau.evaluate("document.documentElement.scrollHeight")
-        check("portada: compacta (menos de 2.400 px de alto en móvil; la franja de regalo de Navidad suma ~90 px hasta el 7-ene)", alto < 2400, str(alto))
+        check("portada: compacta (menos de 2.600 px de alto en móvil; la estantería LIBROS suma ~230 px y la franja de regalo de Navidad ~90 px hasta el 7-ene)", alto < 2600, str(alto))
         check("portada: el bloque «¿Qué es TIKITEXTO?» son acordeones cerrados", pau.locator(".info--c details.info__acc").count() >= 4 and pau.locator(".info--c details.info__acc[open]").count() == 0)
         check("portada: sin «Próximamente» ni lista legal larga", pau.locator(".vj-pronto").count() == 0 and pau.locator(".pie-legal").count() == 0)
         pau.evaluate("document.querySelector('.info__acc summary').click()"); pau.wait_for_timeout(200)
@@ -2881,44 +2881,98 @@ try:
 except Exception as _ex:
     check("anuncios: prueba estática", False, str(_ex)[:200])
 
-print("3bk) Libros de Tiki: página libros/, enlaces a Amazon y juegos con páginas de los libros (16-dic-2026)")
+print("3bk) LIBROS: índice, una página por libro, test «¿Cuál te conviene más?» y las once pruebas (23-dic-2026)")
 try:
-    _lb = open(_os.path.join(_raiz, "libros/index.html"), encoding="utf-8").read()
-    _asins = ("B0HVKKFQ4T", "B0HVDV7D72", "B0HVLZLMZ5")
-    check("libros: página con los 3 libros, enlaces a Amazon.es, FAQ, ItemList de Book, menú y sitemap",
-          all(("https://www.amazon.es/dp/" + a) in _lb for a in _asins) and "FAQPage" in _lb and '"@type": "Book"' in _lb
-          and 'aria-current="page"' in _lb and "/libros.js" in _lb and "libros/" in open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read())
-    _imgs = ["img/libros/%s/%s" % (b, f) for b in ("futbol-mundial", "navidad-futbolera", "mega-libro") for f in ["portada.webp", "portada-s.webp"] + ["p%02d.webp" % i for i in range(1, 13)]]
-    _imgs += ["img/libros/colorear/%s-%d.png" % (b, i) for b in ("navidad", "mega") for i in (1, 2, 3)] + ["img/libros/laberintos/l%d.png" % i for i in (1, 2, 3)] + ["img/libros/tiki.webp", "img/og/libros-de-tiki.jpg"]
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location("libros_datos", _os.path.join(_raiz, "tools/libros_datos.py")); _LD = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_LD)
+    _lee = lambda f: open(_os.path.join(_raiz, f), encoding="utf-8").read()
+    _lb, _sm, _ix = _lee("libros/index.html"), _lee("sitemap.xml"), _lee("index.html")
+    _venta = [L for L in _LD.LIBROS if L["asin"]]
+    check("libros: el índice lleva todos los libros, enlaces a Amazon.es de los que están a la venta, FAQ, ItemList de Book y menú",
+          all('href="/libros/%s/"' % L["slug"] in _lb for L in _LD.LIBROS) and all(("https://www.amazon.es/dp/" + L["asin"]) in _lb for L in _venta)
+          and "FAQPage" in _lb and '"@type": "Book"' in _lb and 'aria-current="page"' in _lb and "/libros.js" in _lb and "/libros/</loc>" in _sm)
+    _mal = []
+    for L in _LD.LIBROS:
+        _h = _lee("libros/%s/index.html" % L["slug"]); _ns = "noindex" in _h; _en = ("/libros/%s/</loc>" % L["slug"]) in _sm
+        if bool(L["asin"]) == _ns or bool(L["asin"]) != _en or (L["asin"] and "amazon.es/dp/" + L["asin"] not in _h) or 'data-demo="%s"' % L["demo"] not in _h or "BreadcrumbList" not in _h: _mal.append(L["slug"])
+    check("libros: página de cada libro (a la venta = indexable, en el sitemap y con Amazon; «muy pronto» = noindex y fuera del sitemap)", not _mal, str(_mal))
+    _imgs = ["img/libros/%s/%s" % (L["slug"], f) for L in _LD.LIBROS for f in ["portada.webp", "portada-m.webp", "portada-s.webp"] + ["p%02d.webp" % i for i in range(1, 13)]] + ["img/og/libro-%s.jpg" % L["slug"] for L in _LD.LIBROS]
+    _imgs += ["img/libros/colorear/%s-%d.png" % (b, i) for b in ("navidad", "mega") for i in (1, 2, 3)] + ["img/libros/laberintos/l%d.png" % i for i in (1, 2, 3)] + ["img/libros/tiki.webp", "img/og/libros.jpg", "lib/fuentes/bricolage.woff2"]
     _falt = [f for f in _imgs if not _os.path.exists(_os.path.join(_raiz, f))]
-    check("libros: están todas las imágenes (portadas, 12 páginas por libro, dibujos y laberintos)", not _falt, str(_falt[:3]))
-    _ix = open(_os.path.join(_raiz, "index.html"), encoding="utf-8").read()
-    check("portada: tarjeta «Libros de Tiki» en el portal (en lugar del comparador)", 'id="portalLibros"' in _ix and 'href="libros/"' in _ix)
+    check("libros: están todas las imágenes (portadas, 12 páginas por libro, dibujos, laberintos e imágenes para compartir)", not _falt, str(_falt[:3]))
+    check("portada: tarjeta «Libros» en el portal y estantería con los once y el test", 'id="portalLibros"' in _ix and "data-estanteria" in _ix and 'href="libros/#test"' in _ix and all('href="libros/%s/"' % L["slug"] in _ix for L in _LD.LIBROS))
     from playwright.sync_api import sync_playwright as _spwl
     with _spwl() as _pwl:
         _bl = _pwl.chromium.launch(); _pl = _bl.new_page(viewport={"width": 390, "height": 844}); _el = []
         _pl.add_init_script("localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');")
         _pl.on("pageerror", lambda e: _el.append(str(e)))
-        _pl.goto(BASE + "libros/", wait_until="networkidle", timeout=60000); _pl.wait_for_timeout(600)
+        _pl.goto(BASE + "libros/", wait_until="load", timeout=60000); _pl.wait_for_timeout(700)
+        check("libros: sin desplazamiento horizontal en móvil", _pl.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        _pl.click("[data-cf-ir='1']"); _pl.click("[data-cf-ir='1']")
+        check("libros: el carrusel avanza y cambia la ficha", _pl.inner_text(".cf__tit") == _LD.LIBROS[2]["titulo"], _pl.inner_text(".cf__tit"))
+        _pl.click("[data-cat=futbol]"); _nf = _pl.locator(".ficha:visible").count(); _pl.click("[data-cat=todos]")
+        check("libros: los filtros del catálogo funcionan", _nf == sum("futbol" in L["cats"] for L in _LD.LIBROS) and _pl.locator(".ficha:visible").count() == len(_LD.LIBROS), str(_nf))
+        # test: todas las combinaciones de respuestas
+        _t = _pl.evaluate("""() => { const T = TIKI_LIB.test, C = TIKI_LIBROS.TE.calcula, g = {}; let mal = [], n = 0;
+            const rec = r => { if (r.length === T.length) { n++; const R = C(r), id = R[0].id; g[id] = 1; if (R.length < 3) mal.push('pocos ' + r); if (r[2] === 2 && R.some(x => ['fm','mega','nav'].includes(x.id))) mal.push('futbol ' + r); if (r[4] === 2 && id !== 'com') mal.push('comunion ' + r); return; }
+              T[r.length].o.forEach((_, k) => rec(r.concat(k))); }; rec([]); return {n, g: Object.keys(g).length, mal: mal.slice(0, 3)}; }""")
+        check("libros: en el test pueden salir todos los libros, sin fútbol si no gusta el fútbol y el de comunión si es para una comunión", _t["g"] == len(_LD.LIBROS) and not _t["mal"], str(_t))
+        for _q in (0, 3, 0, 0, 3): _pl.click("#appTest [data-op='%d']" % _q)
+        check("libros: «¿Cuál te conviene más?» termina con un libro, dos alternativas y Amazon", _pl.locator("#appTest h3").count() == 1 and _pl.locator("#appTest .te__alt").count() == 2 and _pl.locator("#appTest a[href*='amazon.es/dp/']").count() >= 1)
+        _dm = lambda i: (_pl.evaluate("i => TIKI_LIBROS.demo(i)", i), _pl.wait_for_timeout(150))
+        _dm("fm")
         for _i in range(8):
-            _pl.click("#appVF [data-vf=f]"); _pl.wait_for_timeout(60); _pl.click("#appVF [data-vf=sig]")
-        check("libros: verdadero o falso de 8 preguntas con resultado", _pl.locator("#appVF .vf__fin b").inner_text().endswith("/8"))
-        _pl.click("[data-tab=colorear]"); _pl.wait_for_timeout(900)
+            _pl.click("[data-demo] [data-vf=f]"); _pl.wait_for_timeout(60); _pl.click("[data-demo] [data-vf=sig]")
+        check("libros: verdadero o falso de 8 preguntas con resultado", _pl.locator(".vf__fin b").inner_text().endswith("/8"))
+        _dm("nav"); _pl.wait_for_timeout(900)
         _c = _pl.evaluate("""() => { const L = TIKI_LIBROS.CO, cv = L.cv; let x = Math.round(cv.width / 2), y = Math.round(cv.height * .1);
             while (L.linea[y * cv.width + x] && y < cv.height - 1) y++; L.col = '#1e88e5'; L.pinta(x, y); return Array.from(L.cx.getImageData(x, y, 1, 1).data).slice(0, 3).join(','); }""")
         check("libros: colorear pinta la zona tocada", _c == "30,136,229", _c)
-        _pl.click("[data-tab=laberinto]"); _pl.wait_for_timeout(900)
+        _dm("mega"); _pl.wait_for_timeout(900)
         _b = _pl.evaluate("() => { const A = TIKI_LIBROS.LA; A.obj = {x: A.cv.width - 4, y: A.y}; for (let i = 0; i < 120; i++) A.paso(); return {fin: A.fin, x: A.x, m: !!A.muro}; }")
         check("libros: el laberinto tiene paredes (no se puede ir en línea recta a la portería)", _b["m"] and not _b["fin"] and _b["x"] < 300, str(_b))
-        for _k in (0, 1, 0): _pl.click("#appTest [data-op='%d']" % _k)
-        check("libros: «¿Qué libro es para ti?» recomienda un libro con enlace a Amazon", _pl.locator("#appTest h3").count() == 1 and _pl.locator("#appTest a[href*='amazon.es/dp/']").count() == 1)
-        _pl.click("#libro-mega .lb-ficha__tapa"); _pl.wait_for_timeout(400); _pl.click(".vi__nav--next"); _pl.wait_for_timeout(700)
-        check("libros: «Hojear» abre el visor y pasa de página", "Página 1" in _pl.locator(".vi__num").inner_text())
+        _dm("rep")
+        _pl.click("[data-demo] [data-o='1']"); _pl.click("[data-re=sig]"); _pl.click("[data-demo] [data-o='2']"); _pl.click("[data-re=sig]")
+        for _v in ("18", "56"): _pl.fill(".re__num input", _v); _pl.click(".re__num button"); _pl.click("[data-re=sig]")
+        for _v in ("balón", "banquillo", "bota", "brazo"): _pl.click("[data-w='%s']" % _v)
+        _pl.click("[data-re=sig]"); _pl.click(".re__sil [data-o='2']"); _pl.click("[data-re=sig]")
+        check("libros: un día de repaso completo, 6 de 6", "6 de 6" in _pl.inner_text(".re--fin"))
+        _dm("plan"); _r1 = _pl.inner_text("[data-ri=s]"), _pl.inner_text("[data-ri=v] b"); _pl.click("[data-seg=d][data-v='1']")
+        check("libros: la calculadora da 3,8 temas por semana y la misma decisión que la tabla del cuaderno", _r1[0] == "3,8" and _r1[1] == "Da igual" and _pl.inner_text("[data-ri=v] b") == "Arriesga", str(_r1))
+        _dm("ref")
+        for _i in range(8):
+            _r = _pl.evaluate("() => { const a = document.querySelector('.rf__a').textContent; return TIKI_LIB_DEMOS.refranes.find(r => a.indexOf('«' + r[0] + ' ') === 0)[1]; }")
+            _pl.click('[data-r="%s"]' % _r); _pl.click("[data-rf=sig]")
+        check("libros: ocho refranes completados", _pl.inner_text(".rf__n") == "8/8")
+        _dm("com"); [_pl.click("[data-b='%d']" % _k) for _k in (0, 1, 2)]; _l1 = _pl.inner_text(".bi .dm__av"); [_pl.click("[data-b='%d']" % _k) for _k in range(3, 9)]
+        check("libros: el bingo canta línea y bingo", "LÍNEA" in _l1 and "BINGO" in _pl.inner_text(".bi .dm__av"))
+        _dm("cro"); _ok = 0
+        for _k in range(4):
+            _pl.click("[data-caso='%d']" % _k); _cs = _pl.evaluate("k => TIKI_LIB_DEMOS.casos[k]", _k); _pl.click("[data-ac=%s]" % [x for x in _cs["per"] if x != _cs["cul"]][0])
+            _m1 = "ofendido" in _pl.inner_text(".cr__fin"); _pl.click("[data-ac=%s]" % _cs["cul"]); _ok += _m1 and "Caso cerrado" in _pl.inner_text(".cr__fin")
+        check("libros: los cuatro casos se resuelven acusando al culpable y no a otro", _ok == 4, str(_ok))
+        _dm("gano"); _pl.click("[data-r=nora]")
+        _g = _pl.evaluate("""() => { const mv = TIKI_LIBROS.D._gano.mejorP; let g = 0; for (let n = 0; n < 200; n++) { let h = [1, 3, 5, 7], t = 0; while (true) { const m = mv(h); h[m[0]] -= m[1]; if (!h.some(Boolean)) { g += t === 0; break; } t ^= 1; } } return g; }""")
+        _pl.click("[data-pl='3-0']"); _pl.click("[data-gn=tacha]"); _pl.wait_for_timeout(1300)
+        check("libros: Nora juega perfecto al último palito (gana quien va segundo) y contesta a la jugada", _g == 200 and "He tachado" in _pl.inner_text(".gn__di"), str(_g))
+        _dm("email")
+        for _k in range(5): _pl.click("[data-a='%d']" % _k); _pl.click("[data-z='%d']" % _k)
+        _e1 = _pl.inner_text(".em .dm__av"); _pl.click("[data-sub=sil]"); _s = 0
+        for _k in range(3):
+            _pl.click("[data-n='%d']" % _k); _S = _pl.evaluate("n => TIKI_LIB_DEMOS.sillas[n]", _k)
+            for _f, _cc in enumerate(_S["s"]): _pl.click("[data-s='%d']" % (_f * _S["n"] + _cc)); _pl.click("[data-s='%d']" % (_f * _S["n"] + _cc))
+            _s += "montada" in _pl.inner_text(".si .dm__av")
+        check("libros: traductor de correos sin fallos y los tres tableros de sillas con solución", "Sin un solo fallo" in _e1 and _s == 3, _e1 + str(_s))
+        _dm("cena"); _pl.click("[data-ni='0']"); _pl.click("[data-ci]")
+        check("libros: la nevera propone cenas con lo que hay y abre la receta", "Necesitas" in _pl.inner_text(".ce__card") and "huevo" in _pl.inner_text(".ce__card").lower())
+        _pl.goto(BASE + "libros/mega-libro/", wait_until="load", timeout=60000); _pl.wait_for_timeout(500)
+        _pl.click(".lp-tapa"); _pl.wait_for_timeout(400); _pl.click(".vi__nav--next"); _pl.wait_for_timeout(700)
+        check("libros: «Ábrelo» muestra las páginas y pasa de una a otra", "Página 1" in _pl.locator(".vi__num").inner_text())
         _pl.keyboard.press("Escape"); _pl.wait_for_timeout(100)
         check("libros: el visor se cierra con Esc y no hay errores de JavaScript", _pl.evaluate("document.getElementById('visor').hidden") and not _el, str(_el[:2]))
         _bl.close()
 except Exception as _ex:
-    check("libros: prueba", False, str(_ex)[:200])
+    check("libros: prueba", False, str(_ex)[:300])
 
 print(f"\n{len(ok)} correctas, {len(fallos)} con fallo")
 if fallos:
