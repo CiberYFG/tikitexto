@@ -1526,33 +1526,43 @@
 },
 "libros/cuaderno-de-repaso/index.html": {
 "pub": "2026-12-23",
-"mod": "2026-12-23",
-"h": "590c7effbaa1c8bf"
+"mod": "2026-12-29",
+"h": "c5f58b988ab3c2e3"
 },
 "libros/futbol-mundial/index.html": {
 "pub": "2026-12-23",
-"mod": "2026-12-23",
-"h": "1c475bb8ded4b133"
+"mod": "2026-12-29",
+"h": "6e53a3e35d2ded4b"
 },
 "libros/index.html": {
 "pub": "2026-12-16",
-"mod": "2026-12-23",
-"h": "12332ab4ad5b2fa0"
+"mod": "2026-12-29",
+"h": "1c20ee99881cd945"
 },
 "libros/mega-libro/index.html": {
 "pub": "2026-12-23",
-"mod": "2026-12-23",
-"h": "e771e087f916bfe6"
+"mod": "2026-12-29",
+"h": "b61d6ffdbe8e91f9"
 },
 "libros/navidad-futbolera/index.html": {
 "pub": "2026-12-23",
-"mod": "2026-12-23",
-"h": "53b40776f4dc0851"
+"mod": "2026-12-29",
+"h": "fb3f5fe1757a0e3e"
 },
 "libros/planificador-de-oposiciones/index.html": {
 "pub": "2026-12-23",
+"mod": "2026-12-29",
+"h": "f4beac6bb957730d"
+},
+"libros/primera-comunion/index.html": {
+"pub": "2026-12-23",
 "mod": "2026-12-23",
-"h": "d1b6ce1022fdd091"
+"h": "8e41f3aa1f3e6ce6"
+},
+"libros/refranes-de-toda-la-vida/index.html": {
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"h": "24859ddd9f612edc"
 },
 "peques/adivinanzas-de-futbol/index.html": {
 "pub": "2026-11-05",
