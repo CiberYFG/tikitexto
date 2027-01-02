@@ -58,6 +58,7 @@ CSS = """
 .menu::-webkit-scrollbar { display: none; }
 .menu a { flex: none; padding: 7px 12px; font-size: .86rem; font-weight: 700; line-height: 1.2; color: var(--suave); text-decoration: none; border: 1px solid transparent; border-radius: 999px; white-space: nowrap; }
 .menu a:hover { color: var(--texto); background: var(--caja); }
+@media (min-width: 760px) { .menu-pag a { padding-inline: 8px; } }
 .menu a:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 .menu-pag { max-width: 760px; margin: 6px auto 0; padding: 0 6px 4px; }

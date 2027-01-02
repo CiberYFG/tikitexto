@@ -10,6 +10,10 @@
   "use strict";
   var GTM_ID = "GTM-WN89TQCM";          // contenedor de Google Tag Manager (vacío = no se ofrece Google)
   var CF_TOKEN = "dab3fe665e7c48fb81d093154d9bd1ea"; // Cloudflare Web Analytics (token público)
+  /* INTERRUPTOR DE LOS ANUNCIOS. false = apagados en toda la web (desde el 2-ene-2027, decisión del titular mientras busca colaboradores):
+   * no se carga nada de Adsterra, no se pregunta por la publicidad y el aviso no la menciona. Para volver a encenderlos: true,
+   * subir CMP_VER en tools/csp.py, ejecutar tools/csp.py y devolver los textos de cookies.html y privacidad.html. */
+  var ANUNCIOS_ACTIVOS = false;
   var K = "tikitexto:consentimiento", KG = "tikitexto:analitica", KP = "tikitexto:publicidad";
 
   var D = {
@@ -38,6 +42,7 @@
    * y no cargar nada si devuelve false. window.TIKI_ANUNCIOS_MOTIVO dice por qué ("" = se pueden mostrar). */
   var AUTO = /HeadlessChrome|TikitextoCheck|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot|PTST|Electron|Claude\/|bot\/|bot;|\bbot\b|crawler|spider|slurp/i;
   var anunciosMotivo = (function () {
+    if (!ANUNCIOS_ACTIVOS) return "apagados";
     try {
       var q = new URLSearchParams(location.search).get("sin-anuncios");
       if (q === "1") poner("tikitexto:sin-anuncios", "1");
@@ -302,12 +307,12 @@
       '<div class="cmp__opcion"><input type="checkbox" checked disabled id="cmpNec"><label for="cmpNec"><span></span><small></small></label></div>' +
       '<div class="cmp__opcion"><input type="checkbox" id="cmpMed"><label for="cmpMed"><span></span><small></small></label></div>' +
       (GTM_ID ? '<div class="cmp__opcion"><input type="checkbox" id="cmpGa"><label for="cmpGa"><span></span><small></small></label></div>' : "") +
-      '<div class="cmp__opcion"><input type="checkbox" id="cmpPub"><label for="cmpPub"><span></span><small></small></label></div>' +
+      '<div class="cmp__opcion"' + (ANUNCIOS_ACTIVOS ? "" : ' style="display:none"') + '><input type="checkbox" id="cmpPub"><label for="cmpPub"><span></span><small></small></label></div>' +
       '<div class="cmp__fila"><button type="button" id="cmpGuardar"></button><button type="button" id="cmpTodo"></button></div></div></div>';
     document.body.appendChild(c);
     var $ = function (id) { return document.getElementById(id); };
     var txt = $("cmpTitulo");
-    txt.appendChild(document.createTextNode(t.t1 + (GTM_ID ? t.t2 : "") + t.t3 + " "));
+    txt.appendChild(document.createTextNode((ANUNCIOS_ACTIVOS ? t.t1 : "⚽ " + t.t1.slice(t.t1.indexOf(". ") + 2)) + (GTM_ID ? t.t2 : "") + (ANUNCIOS_ACTIVOS ? t.t3 : "") + " "));
     var a = document.createElement("a"); a.href = "/cookies.html"; a.textContent = t.mas; txt.appendChild(a);
     $("cmpRechazar").textContent = t.rech; $("cmpConfig").textContent = t.conf; $("cmpAceptar").textContent = t.acep + " ⚽⚡";
     c.querySelector("h2").textContent = t.h;
@@ -332,7 +337,7 @@
       poner(K, med ? "si" : "no");
       if (med) { try { localStorage.removeItem("tikitexto:sin-medicion"); } catch (e) { /* */ } } else poner("tikitexto:sin-medicion", "1");
       if (GTM_ID) poner(KG, ga ? "si" : "no");
-      poner(KP, pub ? "si" : "no");
+      if (ANUNCIOS_ACTIVOS) poner(KP, pub ? "si" : "no"); // apagados: no se guarda ninguna elección sobre publicidad
       c.hidden = true;
       aplicar();
     }
@@ -349,7 +354,7 @@
 
     aplicar(); // la medición sin cookies funciona salvo rechazo; Google solo con aceptación expresa
     var sinElegir = leer(K) === null && leer("tikitexto:sin-medicion") !== "1";
-    var preguntar = sinElegir || (GTM_ID && leer(KG) === null) || leer(KP) === null; // quien eligió antes de existir la publicidad vuelve a ver el aviso una vez
+    var preguntar = sinElegir || (GTM_ID && leer(KG) === null) || (ANUNCIOS_ACTIVOS && leer(KP) === null); // quien eligió antes de existir la publicidad vuelve a ver el aviso una vez
     if (preguntar && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent || "")) c.hidden = false;
     if (location.hash === "#configurar-cookies") mostrar(true);
   }

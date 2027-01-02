@@ -41,6 +41,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
 .menu::-webkit-scrollbar { display: none; }
 .menu a { flex: none; padding: 7px 12px; font-size: .86rem; font-weight: 700; line-height: 1.2; color: var(--suave); text-decoration: none; border: 1px solid transparent; border-radius: 999px; white-space: nowrap; }
 .menu a:hover { color: var(--texto); background: var(--caja); }
+@media (min-width: 760px) { .menu-pag a { padding-inline: 8px; } }
 .menu a:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 
@@ -61,10 +62,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
 <main id="contenido">
 <p class="nota-idioma" translate="no" style="margin:0 0 14px;padding:8px 12px;border-radius:10px;background:rgba(127,127,127,.12);font-size:.8rem">🌐 Solo en español (versión oficial) · Spanish only: use your browser's translate feature · Seulement en espagnol · Só em espanhol · Solo in spagnolo · Nur auf Spanisch.</p>
   <h1>Contacto</h1>
-  <p class="fecha">Última actualización: 31 de octubre de 2026</p>
+  <p class="fecha">Última actualización: 2 de enero de 2027</p>
   <div class="caja">Escríbenos a <a href="mailto:admin.tikitexto@gmail.com">admin.tikitexto@gmail.com</a> para cualquier asunto: dudas, sugerencias, errores, colaboraciones o ejercicio de tus derechos de privacidad.</div>
   <h2>Qué puedes pedirnos</h2>
   <ul>
+    <li><strong>Marcas y tiendas:</strong> si quieres colaborar con TIKITEXTO, aquí te contamos <a href="colabora.html">cómo hacerlo</a>.</li>
     <li><strong>Privacidad:</strong> acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos. Respondemos en un plazo máximo de un mes. Puedes eliminar tu cuenta tú mismo desde el juego (<em>Estadísticas y ranking → Eliminar mi cuenta</em>).</li>
     <li><strong>Errores o sugerencias:</strong> cuéntanos qué ha pasado y en qué dispositivo y navegador.</li>
     <li><strong>Accesibilidad:</strong> si encuentras una barrera, avísanos y lo revisaremos.</li>
@@ -76,15 +78,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
   <nav class="legal-nav" aria-label="Información legal">
     <a href="./#tutorial">Tutorial: ¿cómo se juega?</a>
     <a href="sobre-tikitexto.html">Sobre TIKITEXTO</a>
+    <a href="colabora.html">Colabora</a>
     <a href="aviso-legal.html">Aviso legal</a>
     <a href="privacidad.html">Privacidad</a>
     <a href="cookies.html">Cookies</a>
     <a href="accesibilidad.html">Accesibilidad</a>
     <a href="contacto.html">Contacto</a>
     <a href="cookies.html#configurar">Configurar cookies</a>
+    <a href="https://www.instagram.com/tikitexto.app/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" target="_blank" rel="noopener">YouTube</a>
   </nav>
   <p class="fecha">TIKITEXTO no está afiliado a clubes, jugadores, federaciones ni competiciones. Los nombres se usan solo como referencia informativa.</p>
 </main>
-<script src="/cmp.js?v=202612172050" defer></script>
+<script src="/cmp.js?v=202701021800" defer></script>
 </body>
 </html>

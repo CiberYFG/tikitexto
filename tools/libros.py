@@ -102,7 +102,7 @@ def abajo():
     return f"""<footer class="lb-pie">
 <p>Los libros se venden en Amazon. Los enlaces de esta página llevan a sus fichas en Amazon.es; TIKITEXTO no recibe datos de tu compra.</p>
 <p>{e(_FS.texto("es"))}</p>
-<p><a href="/sobre-tikitexto.html">Sobre TIKITEXTO</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/contacto.html">Contacto</a></p>
+<p><a href="/sobre-tikitexto.html">Sobre TIKITEXTO</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/contacto.html">Contacto</a> · <a href="/colabora.html">Colabora</a> · <a href="https://www.instagram.com/tikitexto.app/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" target="_blank" rel="noopener">YouTube</a></p>
 </footer>
 <div class="lb-visor" id="visor" role="dialog" aria-modal="true" aria-label="Páginas de muestra del libro" hidden></div>
 <script src="{v('libros_datos.js')}" defer></script>

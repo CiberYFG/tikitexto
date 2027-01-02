@@ -42,6 +42,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
 .menu::-webkit-scrollbar { display: none; }
 .menu a { flex: none; padding: 7px 12px; font-size: .86rem; font-weight: 700; line-height: 1.2; color: var(--suave); text-decoration: none; border: 1px solid transparent; border-radius: 999px; white-space: nowrap; }
 .menu a:hover { color: var(--texto); background: var(--caja); }
+@media (min-width: 760px) { .menu-pag a { padding-inline: 8px; } }
 .menu a:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
 .menu a[aria-current] { color: var(--acento); background: color-mix(in srgb, var(--acento) 12%, var(--caja)); border-color: color-mix(in srgb, var(--acento) 38%, transparent); }
 
@@ -62,7 +63,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
 <main id="contenido">
 <p class="nota-idioma" translate="no" style="margin:0 0 14px;padding:8px 12px;border-radius:10px;background:rgba(127,127,127,.12);font-size:.8rem">🌐 Solo en español (versión oficial) · Spanish only: use your browser's translate feature · Seulement en espagnol · Só em espanhol · Solo in spagnolo · Nur auf Spanisch.</p>
   <h1>Política de cookies</h1>
-  <p class="fecha">Última actualización: 15 de diciembre de 2026</p>
+  <p class="fecha">Última actualización: 2 de enero de 2027</p>
 
   <div class="caja">Resumen: TIKITEXTO guarda en tu dispositivo lo imprescindible para que el juego funcione. Para saber cuánta gente lo visita usa una medición de audiencia <strong>sin cookies y sin identificar a nadie</strong> (Cloudflare Web Analytics), que <strong>puedes desactivar</strong>. Además, <strong>solo si lo aceptas</strong>, usa Google Analytics a través de Google Tag Manager, que sí instala cookies de analítica. El código de Google Tag Manager se carga en todas las páginas con el consentimiento <strong>denegado por defecto</strong> (modo de consentimiento de Google): no instala cookies ni mide tu visita hasta que aceptes. Puedes <strong>aceptar todo, rechazar todo o configurarlo</strong> y cambiar tu elección cuando quieras en el apartado «Configurar cookies».</div>
 
@@ -70,7 +71,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
   <p>Las cookies y tecnologías similares (como el almacenamiento local del navegador) son pequeños datos que un sitio guarda en tu dispositivo. Según la normativa (art. 22.2 LSSI y RGPD), las que son <strong>estrictamente necesarias</strong> para prestar el servicio que pides están exentas de consentimiento.</p>
 
   <h2>2. Qué usa TIKITEXTO exactamente</h2>
-  <p>Casi todo es de <strong>primera parte</strong> (lo crea este sitio, no terceros) y se queda en tu dispositivo. Las únicas cookies de terceros son las de Google Analytics y las de publicidad, y solo se instalan si las aceptas:</p>
+  <p>Casi todo es de <strong>primera parte</strong> (lo crea este sitio, no terceros) y se queda en tu dispositivo. Las únicas cookies de terceros son las de Google Analytics, y solo se instalan si las aceptas:</p>
   <table>
     <thead><tr><th>Nombre</th><th>Finalidad</th><th>Tipo</th><th>Duración</th></tr></thead>
     <tbody>
@@ -85,16 +86,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
       <tr><td><code>tikitexto:analitica</code></td><td>Recuerda tu elección sobre Google Analytics (sí/no).</td><td>Necesaria (registro de tu elección) · almacenamiento local</td><td>Hasta que la borres</td></tr>
       <tr><td><code>tikitexto:publicidad</code></td><td>Recuerda tu elección sobre la publicidad (sí/no).</td><td>Necesaria (registro de tu elección) · almacenamiento local</td><td>Hasta que la borres</td></tr>
       <tr><td><code>_ga</code> y <code>_ga_&lt;identificador&gt;</code></td><td>Google Analytics (mediante Google Tag Manager): distinguen visitantes de forma pseudónima y cuentan visitas, páginas vistas y tiempo en la página para saber qué contenidos interesan.</td><td>Analítica · cookie de tercero (Google) · <strong>solo si la aceptas</strong></td><td>Hasta 2 años (por defecto)</td></tr>
-      <tr><td>Cookies y tecnologías similares de Adsterra y de sus anunciantes</td><td>Mostrar anuncios en la web (portada, juegos, artículos, curiosidades e historias; nunca en el rincón de los peques ni en las páginas legales), limitar cuántas veces ves el mismo anuncio, medir impresiones y clics y prevenir el fraude. Los anuncios se cargan desde los servidores de Adsterra (por ejemplo, <code>bauval.org</code>) y de los anunciantes que sirve.</td><td>Publicidad · cookies de terceros · <strong>solo si las aceptas</strong></td><td>La que fije cada proveedor (consulta su política)</td></tr>
+      <tr><td>Cookies de Adsterra (publicidad)</td><td><strong>No se usan ahora mismo.</strong> Los anuncios están desactivados en toda la web desde el 2 de enero de 2027.</td><td>Publicidad · desactivada</td><td>—</td></tr>
       <tr><td>Medición de visitas (Cloudflare Web Analytics)</td><td>Cuenta de forma agregada visitas, países, páginas y tipo de dispositivo.</td><td>No guarda cookies ni datos en tu dispositivo · activa salvo que la desactives</td><td>—</td></tr>
     </tbody>
   </table>
   <p>Los proveedores de alojamiento y de base de datos (GitHub Pages y Supabase) pueden registrar datos técnicos de conexión, como se explica en la <a href="privacidad.html">política de privacidad</a>.</p>
 
   <h2 id="configurar">3. Configurar cookies</h2>
-  <p>TIKITEXTO <strong>no usa cookies</strong> de redes sociales. Hay dos mediciones opcionales: la de visitas sin cookies (Cloudflare Web Analytics, activa salvo que la desactives) y Google Analytics mediante Google Tag Manager (con cookies, <strong>desactivada hasta que la aceptes</strong>). Además, para mantener la web gratis, puede haber <strong>publicidad de Adsterra</strong> (con cookies, <strong>desactivada hasta que la aceptes</strong>) en la portada, en los juegos (menús, ventanas de ayuda y pantallas de fin de partida) y en los artículos, curiosidades e historias. Nunca hay anuncios en el rincón de los peques ni en las páginas legales, ni ventanas de anuncios que salten por encima del contenido. Al entrar verás un aviso con «Aceptar todo», «Rechazar todo» y «Configurar», con el mismo peso visual. Puedes cambiar tu elección aquí cuando quieras; si retiras el consentimiento, las cookies de Google se borran.</p>
+  <p>TIKITEXTO <strong>no usa cookies</strong> de redes sociales. Hay dos mediciones opcionales: la de visitas sin cookies (Cloudflare Web Analytics, activa salvo que la desactives) y Google Analytics mediante Google Tag Manager (con cookies, <strong>desactivada hasta que la aceptes</strong>). Ahora mismo <strong>no mostramos publicidad</strong>: los anuncios de Adsterra que hubo en diciembre de 2026, siempre con consentimiento, están desactivados. Si volvieran, te pediríamos permiso antes y nunca estarían en el rincón de los peques ni en las páginas legales.</p>
   <div class="caja">
-    <p style="margin-top:0"><strong>Estado actual:</strong> almacenamiento necesario → siempre activo · medición de visitas sin cookies → <strong id="medicion-estado">activa</strong> · Google Analytics → <strong id="google-estado">desactivado</strong> · publicidad → <strong id="publicidad-estado">desactivada</strong>.</p>
+    <p style="margin-top:0"><strong>Estado actual:</strong> almacenamiento necesario → siempre activo · medición de visitas sin cookies → <strong id="medicion-estado">activa</strong> · Google Analytics → <strong id="google-estado">desactivado</strong> · publicidad → <strong>no hay</strong><span id="publicidad-estado" hidden></span>.</p>
     <p style="margin-top:0"><button type="button" id="medicion-boton">Cambiar mi elección</button></p>
     <p>Si quieres borrar lo que TIKITEXTO guarda en este dispositivo, pulsa el botón. <strong>Se cerrará tu sesión y se borrarán tus estadísticas locales</strong> en este dispositivo (tu cuenta del ranking seguirá existiendo; podrás recuperarla con tu código de recuperación). Para eliminar la cuenta del ranking, usa «Eliminar mi cuenta» dentro del juego.</p>
     <button type="button" id="borrar-local">Borrar datos de este dispositivo</button>
@@ -107,18 +108,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
     <a href="https://support.microsoft.com/es-es/microsoft-edge" target="_blank" rel="noopener">Edge</a>.</p>
 
   <h2>4. Cambios</h2>
-  <p>El 15 de diciembre de 2026 se incorporó la <strong>publicidad de Adsterra</strong> con consentimiento previo, en la portada, los juegos y las páginas de lectura: los anuncios y sus cookies solo se cargan si los aceptas en el aviso («Aceptar todo» o «Configurar») y puedes retirar el consentimiento cuando quieras desde «Configurar cookies». Cada anuncio se muestra dentro de un marco aislado que no puede redirigir la página. Adsterra y sus anunciantes tratan los datos según sus propias políticas (más información en <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener">adsterra.com/privacy-policy</a>) y pueden transferirlos fuera del Espacio Económico Europeo.</p>
+  <p>El 15 de diciembre de 2026 se incorporó la publicidad de Adsterra con consentimiento previo, y el 2 de enero de 2027 se desactivó en toda la web. Si la aceptaste y quieres borrar sus cookies, puedes hacerlo desde los ajustes de tu navegador.</p>
   <p>El 8 de noviembre de 2026 se incorporó Google Analytics mediante Google Tag Manager con consentimiento previo. Al cargar el script de Google Tag Manager, tu navegador se conecta a servidores de Google, que reciben datos técnicos de la conexión (como la dirección IP y el navegador) aunque no hayas aceptado; no se instalan cookies ni se registra tu actividad en las páginas hasta que lo aceptes. Si en el futuro se añaden otras cookies que requieran consentimiento, se actualizará esta página y se mostrará antes un aviso para que puedas aceptarlas o rechazarlas. Google trata los datos como responsable o encargado según el caso y puede transferirlos fuera del Espacio Económico Europeo; más información en la <a href="privacidad.html">política de privacidad</a>.</p>
 
   <nav class="legal-nav" aria-label="Información legal">
     <a href="./#tutorial">Tutorial: ¿cómo se juega?</a>
     <a href="sobre-tikitexto.html">Sobre TIKITEXTO</a>
+    <a href="colabora.html">Colabora</a>
     <a href="aviso-legal.html">Aviso legal</a>
     <a href="privacidad.html">Privacidad</a>
     <a href="cookies.html">Cookies</a>
     <a href="accesibilidad.html">Accesibilidad</a>
     <a href="contacto.html">Contacto</a>
     <a href="cookies.html#configurar">Configurar cookies</a>
+    <a href="https://www.instagram.com/tikitexto.app/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" target="_blank" rel="noopener">YouTube</a>
   </nav>
   <p class="fecha">TIKITEXTO no está afiliado a clubes, jugadores, federaciones ni competiciones. Los nombres se usan solo como referencia informativa.</p>
 </main>
@@ -148,6 +152,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--acento); outlin
   });
 })();
 </script>
-<script src="/cmp.js?v=202612172050" defer></script>
+<script src="/cmp.js?v=202701021800" defer></script>
 </body>
 </html>

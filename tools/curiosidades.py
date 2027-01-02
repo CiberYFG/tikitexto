@@ -412,7 +412,7 @@ def pie(L, extra="", con_seguir=False):
 <p><a class="jugar" href="{L.play()}">{e(u['play'])}</a></p>
 {hueco(L)}{seguir(L) if con_seguir else ""}{hueco(L, "ancla")}
 <nav class="legal-nav" aria-label="Info">
-<a href="{L.url('curiosidades/')}">{e(n[0])}</a><a href="/sobre-tikitexto.html">{e(SOBRE[L.lang])}</a><a href="/aviso-legal.html">{e(n[1])}</a><a href="/privacidad.html">{e(n[2])}</a><a href="/cookies.html">{e(n[3])}</a><a href="/accesibilidad.html">{e(n[4])}</a><a href="/contacto.html">{e(n[5])}</a>
+<a href="{L.url('curiosidades/')}">{e(n[0])}</a><a href="/sobre-tikitexto.html">{e(SOBRE[L.lang])}</a><a href="/aviso-legal.html">{e(n[1])}</a><a href="/privacidad.html">{e(n[2])}</a><a href="/cookies.html">{e(n[3])}</a><a href="/accesibilidad.html">{e(n[4])}</a><a href="/contacto.html">{e(n[5])}</a>{'<a href="/colabora.html">Colabora</a>' if L.lang == "es" else ""}<a href="https://www.instagram.com/tikitexto.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" target="_blank" rel="noopener">YouTube</a>
 </nav>
 <p class="fecha"><time datetime="{_FS.iso()}">{e(_FS.texto(L.lang))}</time></p>
 <p class="fecha">{e(u['disc'])}</p>

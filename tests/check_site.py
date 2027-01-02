@@ -2382,7 +2382,7 @@ with sync_playwright() as p:
         pau.add_init_script("localStorage.setItem('tikitexto:idioma','es');localStorage.setItem('tikitexto:consentimiento','no');localStorage.setItem('tikitexto:analitica','no');localStorage.setItem('tikitexto:publicidad','no');sessionStorage.setItem('tikitexto:intro','1');")
         pau.goto(BASE, wait_until="networkidle", timeout=60000); pau.wait_for_timeout(500)
         alto = pau.evaluate("document.documentElement.scrollHeight")
-        check("portada: compacta (menos de 2.600 px de alto en móvil; la estantería LIBROS suma ~230 px y la franja de regalo de Navidad ~90 px hasta el 7-ene)", alto < 2600, str(alto))
+        check("portada: menos de 3.350 px de alto en móvil (portada 2027: enseña seis juegos)", alto < 3350, str(alto))
         check("portada: el bloque «¿Qué es TIKITEXTO?» son acordeones cerrados", pau.locator(".info--c details.info__acc").count() >= 4 and pau.locator(".info--c details.info__acc[open]").count() == 0)
         check("portada: sin «Próximamente» ni lista legal larga", pau.locator(".vj-pronto").count() == 0 and pau.locator(".pie-legal").count() == 0)
         pau.evaluate("document.querySelector('.info__acc summary').click()"); pau.wait_for_timeout(200)
@@ -2437,7 +2437,7 @@ with sync_playwright() as p:
         d = pav.evaluate("""(()=>{const s=document.querySelector('a.saltar'); return {s:!!s, dest:s&&s.getAttribute('href'), main:!!document.querySelector('main#contenidoInicio'), chip:getComputedStyle(document.getElementById('chipInvitado')).display, grad:getComputedStyle(document.querySelector('.inicio__titulo span')).backgroundImage};})()""")
         check("portada: enlace «Saltar al contenido» y destino", d["s"] and d["dest"] == "#contenidoInicio" and d["main"], str(d))
         check("portada: el aviso de invitado no se muestra en la portada", d["chip"] == "none", d["chip"])
-        check("portada: el degradado del título es oscuro en tema claro (contraste)", "rgb(10, 122, 80)" in d["grad"] and "rgb(255, 200, 61)" not in d["grad"], d["grad"][:80])
+        check("portada: el título va en blanco y amarillo liso sobre el azul (sin degradado)", d["grad"] == "none", d["grad"][:80])
         pav.goto(BASE + "curiosidades/", wait_until="domcontentloaded", timeout=60000); pav.wait_for_selector(".cmp__caja", state="visible", timeout=8000)
         alto = pav.evaluate("document.querySelector('.cmp__caja').getBoundingClientRect().height")
         check("cookies: el aviso es compacto en móvil (menos de 300 px de alto)", alto < 300, str(alto))
@@ -2844,8 +2844,16 @@ try:
     _orden = _rh.findall(r'href="/historias/([a-z0-9-]+)/"', _hx)
     check("historias: el índice destaca primero las graciosas e insólitas", _hx.count('class="risa-c') == 2 and _orden[:2] == ["historias-graciosas-del-futbol", "historias-insolitas-del-futbol"], str(_orden[:3]))
     _ix2 = open(_os.path.join(_raiz, "index.html"), encoding="utf-8").read()
-    check("portada: franja de historias graciosas (solo es) y chip en el cuadro Saber",
-          _rh.search(r'class="vp risa-ini" data-solo-es href="historias/historias-graciosas-del-futbol/"', _ix2) is not None and 'class="chip-risa" href="historias/"' in _ix2)
+    check("portada: historias graciosas en «Para leer» y chip a todas las historias",
+          'class="lee--risa" data-solo-es href="historias/historias-graciosas-del-futbol/"' in _ix2 and 'class="chip-risa" href="historias/"' in _ix2)
+    # portada 2027 (2-ene-2027): menú, héroe, seis juegos con captura, redes, página para marcas y anuncios apagados
+    check("portada 2027: menú, seis juegos destacados con imagen, redes y Colabora",
+          _ix2.count('<a href="?modo=') >= 7 and all(_os.path.exists(_os.path.join(_raiz, "img/juegos/%s.webp" % _j)) and "img/juegos/%s.webp" % _j in _ix2 for _j in ("penaltis", "trivia", "pasapalabra", "mapas", "cantera", "slalom"))
+          and "instagram.com/tikitexto.app" in _ix2 and "youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" in _ix2 and 'href="colabora.html"' in _ix2)
+    _co = open(_os.path.join(_raiz, "colabora.html"), encoding="utf-8").read()
+    check("colabora.html: un h1, correo de contacto, redes y en el sitemap", _co.count("<h1") == 1 and "mailto:admin.tikitexto@gmail.com" in _co and "instagram.com/tikitexto.app" in _co and "colabora.html" in open(_os.path.join(_raiz, "sitemap.xml"), encoding="utf-8").read())
+    _cm2 = open(_os.path.join(_raiz, "cmp.js"), encoding="utf-8").read()
+    check("anuncios apagados: interruptor en cmp.js y textos legales coherentes", "var ANUNCIOS_ACTIVOS = false" in _cm2 and "desactivad" in open(_os.path.join(_raiz, "cookies.html"), encoding="utf-8").read())
     _cu = open(_os.path.join(_raiz, "curiosidades/index.html"), encoding="utf-8").read()
     _tm = _rh.findall(r'<(?:details|a) class="tema( [a-z]+)?"', _cu)
     check("curiosidades: franja de historias y la pestaña de historias es la segunda (clase risa)", 'class="risa-ban"' in _cu and len(_tm) > 2 and _tm[0] == " lab" and _tm[1] == " risa", str(_tm[:3]))
@@ -2900,7 +2908,7 @@ try:
     _imgs += ["img/libros/colorear/%s-%d.png" % (b, i) for b in ("navidad", "mega") for i in (1, 2, 3)] + ["img/libros/laberintos/l%d.png" % i for i in (1, 2, 3)] + ["img/libros/tiki.webp", "img/og/libros.jpg", "lib/fuentes/bricolage.woff2"]
     _falt = [f for f in _imgs if not _os.path.exists(_os.path.join(_raiz, f))]
     check("libros: están todas las imágenes (portadas, 12 páginas por libro, dibujos, laberintos e imágenes para compartir)", not _falt, str(_falt[:3]))
-    check("portada: tarjeta «Libros» en el portal y estantería con los once y el test", 'id="portalLibros"' in _ix and "data-estanteria" in _ix and 'href="libros/#test"' in _ix and all('href="libros/%s/"' % L["slug"] in _ix for L in _LD.LIBROS))
+    check("portada: tarjeta «Libros» en el portal (sin segunda franja de libros)", 'id="portalLibros"' in _ix and "data-estanteria" not in _ix)
     from playwright.sync_api import sync_playwright as _spwl
     with _spwl() as _pwl:
         _bl = _pwl.chromium.launch(); _pl = _bl.new_page(viewport={"width": 390, "height": 844}); _el = []

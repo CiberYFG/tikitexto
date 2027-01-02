@@ -158,13 +158,13 @@ def pagina(lang, ruta, titulo, desc, h1, lead, modo_cta, bloques, faq, hreflang_
 %(faq)s
 </main>
 <footer>
-<p><a href="%(curhref)s">%(curlabel)s</a><a href="%(guiahref)s">%(guialabel)s</a><a href="%(clhref)s">%(cllabel)s</a><a href="%(base)saviso-legal.html">%(legal)s</a><a href="%(base)sprivacidad.html">%(priv)s</a><a href="%(base)scookies.html">%(cook)s</a><a href="%(base)saccesibilidad.html">%(acc)s</a></p>
+<p><a href="%(curhref)s">%(curlabel)s</a><a href="%(guiahref)s">%(guialabel)s</a><a href="%(clhref)s">%(cllabel)s</a><a href="%(base)saviso-legal.html">%(legal)s</a><a href="%(base)sprivacidad.html">%(priv)s</a><a href="%(base)scookies.html">%(cook)s</a><a href="%(base)saccesibilidad.html">%(acc)s</a>%(colab)s<a href="https://www.instagram.com/tikitexto.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCrOVqO6o0bFym6hmsabiRZA" target="_blank" rel="noopener">YouTube</a></p>
 <p>%(nota)s</p>
 <p><time datetime="%(fsiso)s">%(fstxt)s</time></p>
 </footer>
 </body>
 </html>
-""" % dict(lang=HREFLANG[lang] if lang != "es" else "es", titulo=esc(titulo), desc=esc(desc), canon=canon, alts=hreflang_html, loc=HREFLANG[lang].replace("-", "_") if lang != "es" else "es_ES",
+""" % dict(colab=('<a href="' + base + 'colabora.html">Colabora</a>') if lang == "es" else "", lang=HREFLANG[lang] if lang != "es" else "es", titulo=esc(titulo), desc=esc(desc), canon=canon, alts=hreflang_html, loc=HREFLANG[lang].replace("-", "_") if lang != "es" else "es_ES",
            base=base, fsiso=_FS.iso(), fstxt=_FS.texto(lang), ld=ldj, css=CSS, sel=selector, saltar=MS.saltar(lang), menu=MS.nav(lang, base, MS.clave_de_ruta(ruta, None), "menu-pag"), h1=esc(h1), lead=esc(lead), cta=cta, jugar=esc(u["jugar"]), como=esc(u["como"]),
            pasos="".join("<li>%s</li>" % esc(p) for p in u["pasos"]), bloques=bloques, faqt=esc(u["faq"]), faq=faq_html,
            clhref=base + ("clases/" if lang == "es" else "en/classes/"), cllabel=("Clases de fútbol" if lang == "es" else "Football lessons"), guiahref=base + ("juegos/" if lang == "es" else "en/games/"), guialabel=("Guías de los juegos" if lang == "es" else "Game guides"), curhref=base + ("" if lang == "es" else lang + "/") + "curiosidades/", curlabel=esc(CUR_LABEL[lang]), legal=esc(u["legal"]), priv=esc(u["priv"]), cook=esc(u["cook"]), acc=esc(u["acc"]), nota=esc(u["nota"]))
@@ -369,7 +369,7 @@ for _g in _jd.J:
     for _x in (DOM + "juegos/" + _g["es"] + "/", DOM + "en/games/" + _g["en"] + "/"): sm.append("  <url><loc>%s</loc>%s</url>" % (_x, _a))
 
 for _x in (DOM + "clases/", DOM + "en/classes/"): sm.append("  <url><loc>%s</loc>%s</url>" % (_x, '<xhtml:link rel="alternate" hreflang="es" href="%sclases/"/><xhtml:link rel="alternate" hreflang="en" href="%sen/classes/"/><xhtml:link rel="alternate" hreflang="x-default" href="%sclases/"/>' % (DOM, DOM, DOM)))
-for p in ("privacidad.html", "aviso-legal.html", "cookies.html", "accesibilidad.html", "contacto.html", "sobre-tikitexto.html"):
+for p in ("privacidad.html", "aviso-legal.html", "cookies.html", "accesibilidad.html", "contacto.html", "sobre-tikitexto.html", "colabora.html"):
     sm.append("  <url><loc>%s%s</loc></url>" % (DOM, p))
 sm.append("</urlset>")
 open(os.path.join(RAIZ, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")

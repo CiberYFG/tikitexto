@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fecha de la última actualización REAL del sitio (se muestra en el pie de las páginas generadas).
 Cambiar solo cuando se publiquen cambios de verdad; NO sustituye a «Datos revisados el…», que indica cuándo se contrastaron los datos de cada página."""
-DIA, MES, ANO = 24, 11, 2026
+DIA, MES, ANO = 2, 1, 2027
 _M = {"es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
       "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
       "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
